@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://amarch321-code.github.io/kgk-campus-model/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231A2042%22/%3E%3Crect x=%227%22 y=%2214%22 width=%2210%22 height=%2211%22 fill=%22%23fff%22/%3E%3Crect x=%2217%22 y=%227%22 width=%228%22 height=%2218%22 fill=%22%23D8452A%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/kgk-badge.png">
+<link rel="apple-touch-icon" href="img/kgk-badge.png">
 <style>body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +75,7 @@ body.video .tag.lvl{font-size:19px;padding:6px 9px}
 .panel-scroll{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 16px;display:flex;flex-direction:column;gap:18px}
 .sheet-handle{display:none}
 .titleblock{padding:16px 16px 14px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.brandlogo{display:block;height:44px;width:auto;margin:0 0 12px;background:#fff;padding:6px 10px;border-radius:8px;box-sizing:content-box}
 .eyebrow{font:500 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .byline{font:600 13.5px/1.2 var(--f-display);letter-spacing:.02em;color:var(--ink)}
 .byline span{font-weight:500;color:var(--muted)}
@@ -262,6 +264,7 @@ body.shot .hudbtns{display:none!important}
   <button class="sheet-handle" id="sheetToggle" aria-expanded="true">Controls <span>tap to hide</span></button>
   <div class="panel-scroll">
     <div class="titleblock">
+      <img class="brandlogo" src="img/kgk-logo.png" alt="KGK Global School" width="1243" height="604">
       <div class="eyebrow">KGK Global School · Malviya Nagar, Jaipur</div>
       <div class="byline"><span>Made by</span> Amarjeet Choudhary</div>
       <h1>Two arched sandstone blocks on the old <em>Merryland School</em> site</h1>
@@ -1274,20 +1277,16 @@ const GROUTES=new THREE.Group(); G.after.add(GROUTES);
 }
 
 /* ---------------- signage ---------------- */
-function kgkLogo(g,x,cy,r){
-  g.save(); const gr=g.createLinearGradient(x,cy-r,x+2*r,cy+r); gr.addColorStop(0,'#D8402A'); gr.addColorStop(.45,'#F08A3A'); gr.addColorStop(1,'#EC74A8');
-  g.lineWidth=r*.13; g.strokeStyle=gr; g.beginPath(); g.ellipse(x+r,cy,r*.95,r*.86,0,0,7); g.stroke();
-  g.fillStyle='#232823'; g.font=`700 ${r*.95}px "Barlow Condensed", Arial, sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('KGK',x+r,cy+r*.05); g.restore(); return 2*r;
-}
+const LOGO=new Image(); LOGO.src='img/kgk-logo.png';   // the school's official logo (transparent background)
+function kgkLogo(g,x,y,w){ if(!(LOGO.complete&&LOGO.naturalWidth)) return 0; const h=w*LOGO.naturalHeight/LOGO.naturalWidth; g.drawImage(LOGO,x,y,w,h); return h; }
 function buildSigns(){
-  const tex=ctex(2048,512,(g,w,h)=>{ g.clearRect(0,0,w,h); const r=200; kgkLogo(g,90,h/2,r);
-    g.fillStyle='#232823'; g.font='700 190px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; g.textBaseline='alphabetic'; g.fillText('GLOBAL',600,h/2-14); g.fillText('SCHOOL',600,h/2+170); });
+  const tex=ctex(2048,1024,(g,w,h)=>{ g.clearRect(0,0,w,h); const lh=w*LOGO.naturalHeight/Math.max(1,LOGO.naturalWidth); kgkLogo(g,0,(h-lh)/2,w); });
   const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.3,roughness:.4,metalness:.3});
   STYLE.push({m:mat,real:new THREE.Color('#ffffff'),map:tex,model:new THREE.Color('#ffffff'),keepMap:true});
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(5.0,1.25),mat); s.position.set(WALL_W-.37,1.35,2.5); s.rotation.y=-Math.PI/2; G.after.add(s);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(4.2,2.1),mat); s.position.set(WALL_W-.37,1.2,2.5); s.rotation.y=-Math.PI/2; G.after.add(s);
   const s3=s.clone(); s3.position.set(PORCH.x1-.1,LV.L0+4.6,0); s3.scale.set(.7,.7,.7); PF[0].g.add(s3);
   const board=ctex(1024,512,(g,w,h)=>{ g.fillStyle='#F4F1EA'; g.fillRect(0,0,w,h); g.fillStyle='#D8402A'; g.fillRect(0,0,w,70); g.fillStyle='#fff'; g.font='600 46px "Barlow", Arial'; g.fillText('PROJECT SITE',30,50);
-    kgkLogo(g,40,250,110); g.fillStyle='#232823'; g.font='700 92px "Barlow Condensed", Arial'; g.fillText('KGK GLOBAL SCHOOL',290,230); g.font='500 42px "Barlow", Arial'; g.fillText('Opening April 2027 · Hans Marg, Malviya Nagar',290,300); g.fillText('Experience Centre from 15 Jan 2027',290,360); });
+    kgkLogo(g,40,105,460); g.fillStyle='#232823'; g.font='500 40px "Barlow", Arial'; g.fillText('Opening April 2027',540,190); g.fillText('Hans Marg, Malviya Nagar',540,245); g.fillText('Experience Centre',540,330); g.fillText('from 15 Jan 2027',540,385); });
   const bm=new THREE.MeshStandardMaterial({map:board,roughness:.6}); STYLE.push({m:bm,real:new THREE.Color('#ffffff'),map:board,model:new THREE.Color('#ffffff'),keepMap:true});
   const bd=new THREE.Mesh(new THREE.PlaneGeometry(6,3),bm); bd.position.set(WALL_W-.4,3.1,6); bd.rotation.y=-Math.PI/2; G.now.add(bd);
   const bb=new Batch(); bb.bb(MAT.blk,WALL_W-.3,0,3.2,WALL_W-.1,4.6,3.4); bb.bb(MAT.blk,WALL_W-.3,0,8.6,WALL_W-.1,4.6,8.8); bb.build(G.now);
@@ -1832,6 +1831,7 @@ function addPlaces(list){
 async function start(){
   $('loadMsg').textContent='Loading satellite ground and neighbourhood…';
   try{ await Promise.race([Promise.all(['700 150px "Barlow Condensed"','600 150px "Barlow"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
+  try{ await Promise.race([LOGO.decode(),new Promise(r=>setTimeout(r,4000))]); }catch(e){}
   buildSigns();
   const wideP=texFromImg(PRE_IMG[1],MAT.sat).then(w=>{
     if(w){ MAT.ctxRoof.map=MAT.sat.map; MAT.ctxRoof.needsUpdate=true; const s=STYLE.find(x=>x.m===MAT.ctxRoof); if(s) s.map=MAT.sat.map; } else satWide.visible=false; return w; });
