@@ -342,6 +342,10 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
 .tag.place.road{background:rgba(37,45,35,.84);color:#F4EFE6;font:italic 400 13px/1 var(--f-serif);padding:5px 8px}
 .tag.place.park{background:rgba(176,186,156,.96);color:#252D23}
 .tag.place.park::after{background:rgba(176,186,156,.96)}
+.tag.room{background:rgba(255,255,255,.94);color:#252D23;font:600 11px/1 var(--f-body);letter-spacing:.02em;border-radius:6px;padding:5px 7px}
+.tag.room::after{background:rgba(255,255,255,.94)}
+.tag.room.ax{background:rgba(37,45,35,.86);color:#F4EFE6}
+.tag.room.ax::after{background:rgba(37,45,35,.86)}
 .tag.car{background:rgba(215,63,39,.95)}
 .tag.car::after{background:rgba(215,63,39,.95)}
 .tag.bus{background:rgba(31,90,167,.95)}
@@ -404,6 +408,23 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
     <section class="sec" aria-label="Views">
       <h2>Views</h2>
       <div class="views" id="views"></div>
+    </section>
+
+    <section class="sec" aria-label="Inside the school">
+      <h2>Inside</h2>
+      <div class="seg seg3" id="inBtns">
+        <button class="btn" data-in="0">Basement<small>offices · drama</small></button>
+        <button class="btn" data-in="1">Ground<small>Pre-K · KG 1</small></button>
+        <button class="btn" data-in="2">First<small>KG 2 · Grade 1</small></button>
+        <button class="btn" data-in="3">Second<small>Grades 2–3</small></button>
+        <button class="btn" data-in="4">Third<small>Grade 4 · hall</small></button>
+        <button class="btn" data-in="5">Fourth<small>furniture only</small></button>
+      </div>
+      <div class="row">
+        <button class="btn ico" id="inClass"><i class="ms" aria-hidden="true">directions_walk</i>Into a KG classroom</button>
+        <button class="btn ico" id="inOut" hidden><i class="ms" aria-hidden="true">apartment</i>Back outside</button>
+      </div>
+      <p class="hint" id="inNote">Each floor is cut open, built from the school's interior drawings: the furniture layouts (Nov 2026) for both blocks and the EDI zoning plan.</p>
     </section>
 
     <section class="sec" aria-label="Explore">
@@ -1835,12 +1856,136 @@ $('sunTime').addEventListener('input',e=>{ SUN.hour=+e.target.value; applySun();
 $('sheetToggle').addEventListener('click',()=>{ const p=$('panel'); const c=p.classList.toggle('collapsed'); $('sheetToggle').setAttribute('aria-expanded',String(!c)); $('sheetToggle').querySelector('span').textContent=c?'tap to show':'tap to hide'; });
 if(matchMedia('(max-width:760px), (max-height:500px)').matches){ $('panel').classList.add('collapsed'); $('sheetToggle').setAttribute('aria-expanded','false'); $('sheetToggle').querySelector('span').textContent='tap to show'; }
 
+
+/* ---------------- inside the school: floors cut open, from the interior drawings ----------------
+   Data: ctx/interiors.json, made from the 26_1711 KGK furniture layouts (Interiors GFC package R1) for the
+   main and annex blocks (walls, glazing, furniture, joinery, fixtures, room names); Level 00 room names
+   of the main block from the EDI spatial zoning (14 Oct 2026). Fourth floor of the main block: furniture only
+   (its drawing has no walls). */
+ST.inside=null;
+const IN={data:null,root:new THREE.Group(),lv:[],tall:[],ceil:[],loading:null,prevNames:null};
+ST.eye=false;
+scene.add(IN.root); IN.root.visible=false;
+const IMAT={
+  wall:M('#F2EFE9',{r:.92,model:'#F2EFE9'}),
+  floor:M('#DDD4C4',{r:.8,model:'#ECE8E1'}),
+  ceil:M('#F7F6F3',{r:.95,model:'#F7F6F3'}),
+  glass:M('#CFE3EC',{r:.06,op:.32,dw:false,noCast:true,model:'#DDE8EE'}),
+  frame:M('#3B403A',{r:.5,m:.3,model:'#9A9E98'}),
+  mill:M('#D8C6A4',{r:.72,model:'#E6DDCC'}),
+  furn:M('#FFFFFF',{r:.7,model:'#ECE8E1'}),
+  fix:M('#FBFBFA',{r:.3,model:'#F6F4F0'}),
+};
+IMAT.ceil.emissive=new THREE.Color('#9C988F');
+const IN_LEVELS=[-3.0,LV.L0,LV.L1,LV.L2,LV.L3,LV.L4];
+function inExtrude(list,y0,h,mat,parent){
+  const P=[],N=[];
+  const tri=(a,b,c,n)=>{ P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]); for(let i=0;i<3;i++) N.push(n[0],n[1],n[2]); };
+  const y1=y0+h;
+  for(const f of list){
+    const pts=[]; for(let i=0;i+1<f.length;i+=2) pts.push(new THREE.Vector2(f[i],f[i+1]));
+    if(pts.length>3&&pts[0].distanceTo(pts[pts.length-1])<.01) pts.pop();
+    if(pts.length<3) continue;
+    if(THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
+    let tris; try{ tris=THREE.ShapeUtils.triangulateShape(pts,[]); }catch(e){ continue; }
+    for(const t of tris){ const a=pts[t[0]],b=pts[t[1]],c=pts[t[2]]; tri([a.x,y1,a.y],[c.x,y1,c.y],[b.x,y1,b.y],[0,1,0]); }
+    for(let i=0;i<pts.length;i++){ const a=pts[i],b=pts[(i+1)%pts.length],dx=b.x-a.x,dz=b.y-a.y,L=Math.hypot(dx,dz); if(L<1e-4) continue; const n=[dz/L,0,-dx/L];
+      tri([a.x,y0,a.y],[b.x,y1,b.y],[b.x,y0,b.y],n); tri([a.x,y0,a.y],[a.x,y1,a.y],[b.x,y1,b.y],n); }
+  }
+  if(!P.length) return;
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
+  const m=new THREE.Mesh(g,mat); m.castShadow=true; m.receiveShadow=true; parent.add(m);
+}
+function inBuildBlock(B,y,parent,types,isAnnex,li){
+  const b=new Batch();
+  // floor plate under the block
+  const xs=[],zs=[]; for(const w of B.walls) for(let i=0;i<w.length;i+=2){ xs.push(w[i]); zs.push(w[i+1]); }
+  for(const f of B.furn){ xs.push(f[0]); zs.push(f[1]); }
+  if(xs.length){ const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs); b.bb(IMAT.floor,x0-.3,y-.22,z0-.3,x1+.3,y+.005,z1+.3);
+    const cg=new THREE.Mesh(BOX,IMAT.ceil); cg.scale.set(x1-x0+.6,.1,z1-z0+.6); cg.position.set((x0+x1)/2,y+3.05,(z0+z1)/2); cg.visible=false; parent.add(cg); IN.ceil.push(cg); }
+  // walls and glazing go in a 'tall' group: sliced at 1.45 m for the overview (like a plan cut), full height at eye level
+  const tall=new THREE.Group(); tall.position.y=y; parent.add(tall); IN.tall.push(tall);
+  inExtrude(B.walls,0,3.0,IMAT.wall,tall);
+  inExtrude(B.mill,y,.9,IMAT.mill,parent);
+  const gb=new Batch();
+  for(const [x0,z0,x1,z1] of B.glass){ const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz); if(L<.25) continue; const ry=Math.atan2(-dz,dx);
+    gb.add(BOX,IMAT.glass,(x0+x1)/2,1.4,(z0+z1)/2,L,2.6,.03,0,ry,0); gb.add(BOX,IMAT.frame,(x0+x1)/2,2.72,(z0+z1)/2,L,.05,.05,0,ry,0); }
+  gb.build(tall);
+  const col=types.map(t=>new THREE.Color(t.c));
+  for(const [x,z,w,d,a,ti] of B.furn){
+    const t=types[ti]||types[types.length-1], h=t.h, ry=a*Math.PI/180, c=col[ti]||col[col.length-1];
+    if(t.k.startsWith('table')){
+      b.add(BOX,IMAT.furn,x,y+h-.02,z,w,.04,d,0,ry,0,'XYZ',c);
+      const cs=Math.cos(ry),sn=Math.sin(ry);
+      for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ const lx=u*(w/2-.06),lz=v*(d/2-.06); b.add(BOX,IMAT.frame,x+lx*cs+lz*sn,y+(h-.04)/2,z-lx*sn+lz*cs,.035,h-.04,.035,0,ry,0); }
+    } else if(t.k==='chair'||t.k==='chair-high'||t.k==='stool'){
+      const sw=Math.min(w,.5)*.92, sd=Math.min(d,.5)*.92;
+      b.add(BOX,IMAT.furn,x,y+h-.025,z,sw,.05,sd,0,ry,0,'XYZ',c);
+      const cs=Math.cos(ry),sn=Math.sin(ry);
+      for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ const lx=u*(sw/2-.03),lz=v*(sd/2-.03); b.add(BOX,IMAT.frame,x+lx*cs+lz*sn,y+(h-.05)/2,z-lx*sn+lz*cs,.025,h-.05,.025,0,ry,0); }
+    } else if(t.k==='board'){ b.add(BOX,IMAT.furn,x,y+.9+h/4,z,w,h/2,Math.min(d,.08),0,ry,0,'XYZ',c); }
+    else b.add(BOX,IMAT.furn,x,y+h/2,z,w*.96,h,d*.96,0,ry,0,'XYZ',c);
+  }
+  for(const [x,z,w,d,a] of B.fix) b.add(BOX,IMAT.fix,x,y+.42,z,Math.min(w,1.2),.84,Math.min(d,1.2),0,a*Math.PI/180,0);
+  b.build(parent);
+  for(const [t,x,z] of B.rooms){ const L=label(t.replace(/\s*-\s*/g,' – ').replace(/–\s+–/g,'–'),x,y+2.4,z,{cls:'room'+(isAnnex?' ax':''),ph:'after',maxD:220}); L.inl=li; }
+}
+function inLoad(){
+  if(IN.loading) return IN.loading;
+  $('inNote').textContent='Loading the interior drawings…';
+  IN.loading=fetch('ctx/interiors.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{
+    IN.data=d;
+    d.levels.forEach((lv,i)=>{ const g=new THREE.Group(); g.visible=false; IN.root.add(g); IN.lv[i]=g;
+      inBuildBlock(lv.main,lv.y,g,d.types,false,i); inBuildBlock(lv.annex,lv.y,g,d.types,true,i);
+      VIEWS['in-'+i]={n:'Inside',s:lv.name,p:[-30,lv.y+46,56],t:[5,lv.y,13],fov:46}; });
+    applyStyle();
+    $('inNote').textContent='Each floor is cut open, built from the school’s interior drawings: the furniture layouts (Nov 2026) for both blocks and the EDI zoning plan. Room names are on; the fourth floor of the main block has furniture only.';
+  }).catch(e=>{ console.warn('interiors unavailable',e); $('inNote').textContent='The interior drawings could not be loaded.'; IN.loading=null; });
+  return IN.loading;
+}
+function inCut(cut){ IN.tall.forEach(t=>t.scale.y=cut?.48:1); IN.ceil.forEach(c=>c.visible=!cut); }
+function inApplyVis(){
+  const k=ST.inside, on=k!=null;
+  IN.root.visible=on; IN.lv.forEach((g,i)=>{ if(g) g.visible=i===k; });
+  const y=on?IN_LEVELS[k]:0;
+  for(const p of PARTS){ const isArcade=p.yb===0; p.g.visible=!on||(isArcade?k===5:p.yb<y-.5); }
+  if(on&&k===0){ G.base.visible=false; G.after.visible=false; GMAP.visible=false; GSAT.visible=false; }
+  else if(!on||k>0){ G.base.visible=true; applyVis(); }
+  document.querySelectorAll('#inBtns .btn').forEach(b=>b.setAttribute('aria-pressed',String(on&&+b.dataset.in===k)));
+  $('inOut').hidden=!on;
+}
+async function setInside(k,view=true){
+  if(k===ST.inside&&!view) return;
+  if(k!=null){
+    stopTour(); exitWalk(); build=null; setBuilt();
+    if(ST.phase!=='after'){ ST.phase='after'; applyVis(); }
+    await inLoad(); if(!IN.data) return;
+    if(ST.inside==null){ IN.prevNames=ST.labels; if(!ST.labels) setNames(true); }
+    ST.inside=k; inApplyVis(); if(view){ ST.eye=false; inCut(true); goView('in-'+k); }
+  } else {
+    if(ST.inside==null) return;
+    ST.inside=null; ST.eye=false; inApplyVis(); if(IN.prevNames===false) setNames(false); IN.prevNames=null;
+  }
+}
+document.querySelectorAll('#inBtns .btn').forEach(b=>b.addEventListener('click',()=>setInside(+b.dataset.in)));
+$('inOut').addEventListener('click',()=>{ setInside(null); goView('aerial-sw'); });
+$('inClass').addEventListener('click',async()=>{
+  await setInside(1,false); if(!IN.data) return;
+  // KG 1 – LS 2 spans about x -6.8…0.5, z 4.1…13.0 on the ground floor (from the furniture drawing): stand inside its glass front, facing the windows
+  const y=IN_LEVELS[1];
+  VIEWS['in-class']={n:'Inside',s:'KG 1 learning studio',p:[-1.6,y+1.5,4.75],t:[-3.8,y+.55,12.2],fov:74,near:.1};
+  ST.eye=true; inCut(false); goView('in-class');
+});
+// leaving the cut-open view: any phase, view, tour, walk or construction button goes back outside
+for(const id of ['phBefore','phNow','phAfter','buildBtn','tourBtn','walkBtn']) $(id).addEventListener('click',()=>{ if(ST.inside!=null) setInside(null,false); });
+$('views').addEventListener('click',e=>{ if(e.target.closest('.btn')&&ST.inside!=null) setInside(null,false); });
+
 /* ---------------- per-frame HUD ---------------- */
 const _v=new THREE.Vector3();
 function updateLabels(){
   const W=innerWidth,H=innerHeight, narrow=W<600||H<500;
   for(const L of LBL){
-    let show=ST.labels&&!walk&&!build&&(!ST.lvlOnly||L.el.classList.contains('lvl'))&&(L.ph==='all'||L.ph===ST.phase)&&(!L.ctx||ST.context);
+    let show=ST.labels&&!walk&&!build&&(!ST.lvlOnly||L.el.classList.contains('lvl'))&&(L.ph==='all'||L.ph===ST.phase)&&(!L.ctx||ST.context)&&(L.inl===undefined?ST.inside==null:ST.inside===L.inl&&!ST.eye);
     const maxD=narrow?L.maxD*(L.el.classList.contains('lvl')&&!ST.lvlOnly?.45:L.ctx?.6:.85):L.maxD;
     if(show){ const d=camera.position.distanceTo(L.p); if(d>maxD) show=false; }
     if(show){ _v.copy(L.p).project(camera); if(_v.z>1||_v.z<-1||Math.abs(_v.x)>1.1||Math.abs(_v.y)>1.1) show=false; }
