@@ -2369,6 +2369,7 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
     else if(kind==='linear'){ const q=a*Math.PI/180; cb.add(BOX,IMAT.cfurn,x,y+2.45,z,len,.05,.07,0,q,0,'XYZ',C('#1E2022')); cb.add(BOX,MAT.led,x,y+2.42,z,len*.96,.01,.03,0,q,0);
       for(const s_ of [-.4,.4]) rod(cb,IMAT.frame,[x+Math.cos(q)*len*s_,y+2.47,z-Math.sin(q)*len*s_],[x+Math.cos(q)*len*s_,y+2.98,z-Math.sin(q)*len*s_],.006); }
     else if(kind==='globe'){ cb.add(HEAD,IMAT.cfurn,x,y+2.25,z,.3,.27,.3,0,0,0,'XYZ',C('#D2B98C')); cb.add(HEAD,MAT.led,x,y+2.2,z,.1,.1,.1); rod(cb,IMAT.frame,[x,y+2.5,z],[x,y+2.98,z],.006); }
+    else if(kind==='ledpanel'){ cb.add(BOX,IMAT.cfurn,x,y+2.975,z,.64,.02,.64,0,0,0,'XYZ',C('#D9D6CF')); cb.add(BOX,MAT.led,x,y+2.963,z,.58,.01,.58); }   // recessed 600 x 600 LED panel
     else if(kind==='dome'){ cb.add(DOME,IMAT.cfurn,x,y+2.3,z,.28,.22,.28,0,0,0,'XYZ',C('#F4F2EE')); cb.add(CYLD,MAT.led,x,y+2.31,z,.2,.01,.2); rod(cb,IMAT.frame,[x,y+2.52,z],[x,y+2.98,z],.008); }
   }
   cb.build(cgrp);
