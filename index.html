@@ -427,9 +427,9 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
         <button class="btn" data-room="dining">Dining hall<small>annex · basement</small></button>
         <button class="btn" data-room="art">Art room<small>annex · third</small></button>
         <button class="btn" data-room="makers">Makers space<small>annex · fourth</small></button>
-        <button class="btn" data-room="kgcommons">KG commons<small>ground floor</small></button>
-        <button class="btn" data-room="studio">Project studio<small>Grade 2 · second</small></button>
-        <button class="btn" data-room="pcommons">Primary commons<small>Grade 2 · second</small></button>
+        <button class="btn" data-room="kgcommons">KG commons<small>KG 2 · first floor</small></button>
+        <button class="btn" data-room="studio">Project studio<small>Grade 5 · fourth</small></button>
+        <button class="btn" data-room="pcommons">Primary commons<small>Grade 5 · fourth</small></button>
       </div>
       <div class="row">
         <button class="btn ico" id="inOut" hidden><i class="ms" aria-hidden="true">apartment</i>Back outside</button>
@@ -2050,11 +2050,12 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
   // finished floors of the furnished rooms, and their inlays (terrazzo circles, stepping dots, octagonal rugs)
   for(const [th,rects] of (B.floors||[])){ const c=new THREE.Color(themes[th].floor);
     for(const [x0,z0,x1,z1] of rects) b.add(BOX,IMAT.furn,(x0+x1)/2,y+.012,(z0+z1)/2,x1-x0,.012,z1-z0,0,0,0,'XYZ',c); }
-  for(const [x,z,r,hex,sides] of (B.decals||[])) b.add(sides===8?CYL8:CYLD,IMAT.furn,x,y+.024,z,r,.012,r,0,sides===8?Math.PI/8:0,0,'XYZ',new THREE.Color(hex));
+  for(const [x,z,r,hex,sides,rz] of (B.decals||[])){ if(sides==='ell') b.add(CYLD,IMAT.furn,x,y+.023,z,r,.012,rz,0,0,0,'XYZ',new THREE.Color(hex));
+    else b.add(sides===8?CYL8:CYLD,IMAT.furn,x,y+.024+(r<.6?.002:0),z,r,.012,r,0,sides===8?Math.PI/8:0,0,'XYZ',new THREE.Color(hex)); }
   // rectangular inlays: carpet bands, art-room borders, blue-pottery tiles, terrazzo motifs, hazard tape, the MPH court lines
   for(const [x,z,w,dd,a,hex] of (B.rdecals||[])){ const ry=a*Math.PI/180, ux=Math.cos(ry), uz=-Math.sin(ry), vx=Math.sin(ry), vz=Math.cos(ry);
-    if(hex==='hazard'){ b.add(BOX,IMAT.furn,x,y+.02,z,w,.01,dd,0,ry,0,'XYZ',new THREE.Color('#E9B824'));
-      for(let s=-w/2+.2;s<w/2-.1;s+=.32) b.add(BOX,IMAT.furn,x+ux*s,y+.026,z+uz*s,.1,.01,dd*.8,0,ry+.55,0,'XYZ',new THREE.Color('#2A2A2A')); }
+    if(hex==='hazard'||hex==='hazardB'){ const blue=hex==='hazardB'; b.add(BOX,IMAT.furn,x,y+.02,z,w,.01,dd,0,ry,0,'XYZ',new THREE.Color(blue?'#F4F2EE':'#E9B824'));
+      for(let s=-w/2+.2;s<w/2-.1;s+=.32) b.add(BOX,IMAT.furn,x+ux*s,y+.026,z+uz*s,.1,.01,dd*.8,0,ry+.55,0,'XYZ',new THREE.Color(blue?'#2F5DA8':'#E07A2E')); }
     else if(hex==='court'){ const c=new THREE.Color('#F4F1EA'), t=.06;
       for(const s of [-1,1]){ b.add(BOX,IMAT.furn,x+vx*s*dd/2,y+.03,z+vz*s*dd/2,w,.01,t,0,ry,0,'XYZ',c); b.add(BOX,IMAT.furn,x+ux*s*w/2,y+.03,z+uz*s*w/2,t,.01,dd,0,ry,0,'XYZ',c); }
       b.add(BOX,IMAT.furn,x,y+.03,z,t,.01,dd,0,ry,0,'XYZ',c);
@@ -2111,7 +2112,7 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
     if(fill){ b.add(BOX,IMAT.furn,px,y+sh/2,pz,w-.16,sh,.03,0,ry,0,'XYZ',fill); b.add(CYLD,IMAT.furn,px,y+sh,pz,r-.08,.03,r-.08,Math.PI/2,ry,0,'YXZ',fill); }
     for(const s of [-1,1]) b.add(BOX,IMAT.furn,px+ux*s*(r-.06),y+sh/2,pz+uz*s*(r-.06),.12,sh,.1,0,ry,0,'XYZ',c);
     for(let i=0;i<12;i++){ const tm=Math.PI*(i+.5)/12, rr=r-.06, ox=Math.cos(tm)*rr; b.add(BOX,IMAT.furn,px+ux*ox,y+sh+Math.sin(tm)*rr,pz+uz*ox,.12,rr*Math.PI/12+.03,.1,0,ry,tm,'YXZ',c); } };
-  for(const [kind,x,z,w,hh,a,hex] of (B.extras||[])){
+  for(const [kind,x,z,w,hh,a,hex,y0] of (B.extras||[])){
     const ry=a*Math.PI/180, ux=Math.cos(ry), uz=-Math.sin(ry), nx=Math.sin(ry), nz=Math.cos(ry);   // along the wall / into the room
     if(kind==='feature'){
       b.add(BOX,IMAT.sage,x,y+hh/2,z,w,hh,.06,0,ry,0);
@@ -2170,10 +2171,61 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
       b.add(BOX,IMAT.furn,x-w*.3,y+.06,z,.25,.06,.25,0,0,0,'XYZ',C('#C44B3A')); b.add(BOX,IMAT.furn,x+w*.3,y+.06,z,.25,.06,.25,0,0,0,'XYZ',C('#2F5DA8'));
     } else if(kind==='reel'){                                // yellow hose / cable reels hanging over the benches
       cb.add(CYL,IMAT.cfurn,x,y+2.35,z,.24,.12,.24,Math.PI/2,0,0,'XYZ',C('#E8C23A')); rod(cb,IMAT.frame,[x,y+2.45,z],[x,y+2.95,z],.012);
-    } else if(kind==='court'){                               // dining courtyard: planted bed with a tree, ringed by a communal bench
+    } else if(kind==='court'){                               // dining courtyard: planted bed with a tree
       b.add(BOX,IMAT.furn,x,y+.22,z,w,.44,hh,0,0,0,'XYZ',C('#ECE8E1')); b.add(BOX,IMAT.furn,x,y+.45,z,w-.3,.04,hh-.3,0,0,0,'XYZ',C('#6F8F4E'));
       b.add(CYL,IMAT.wood,x,y+1.3,z,.09,1.8,.09); b.add(ICO,IMAT.leaf,x,y+2.35,z,1.1,.6,1.1);
-      for(const [o,s,L] of [[hh/2+.35,0,w],[-(hh/2+.35),0,w],[w/2+.35,1,hh],[-(w/2+.35),1,hh]]) b.add(BOX,IMAT.wood,s?x+o:x,y+.23,s?z:z+o,s?.45:L,.45,s?L:.45);
+      for(const [ox,oz] of [[-.8,-1.4],[.7,-.9],[-.6,1.2],[.8,1.6]]) b.add(HEAD,IMAT.leaf,x+ox,y+.7,z+oz,.4,.3,.4);
+    } else if(kind==='panel'||kind==='blind'){              // flat wall finishes: tackable PET, felt, whiteboards, tiles, roller blinds
+      b.add(BOX,IMAT.furn,x+nx*.05,y+(y0||0)+hh/2,z+nz*.05,w,hh,.03,0,ry,0,'XYZ',C(hex||'#F6F4F0'));
+    } else if(kind==='twall'){                              // modular teachers wall: low cabinets, whiteboard, open shelf
+      b.add(BOX,IMAT.furn,x+nx*.25,y+.45,z+nz*.25,w,.9,.45,0,ry,0,'XYZ',C('#F1EEE8'));
+      b.add(BOX,IMAT.furn,x+nx*.05,y+1.55,z+nz*.05,w*.7,1.1,.03,0,ry,0,'XYZ',C('#FFFFFF')); b.add(BOX,IMAT.furn,x+nx*.04,y+1.55,z+nz*.04,w*.7+.06,1.16,.02,0,ry,0,'XYZ',C('#B8B3AA'));
+      b.add(BOX,IMAT.furn,x+nx*.15,y+2.25,z+nz*.15,w,.04,.3,0,ry,0,'XYZ',C('#D9BF99'));
+    } else if(kind==='shelfwall'){                          // shelving against a wall, with books / textiles / work on it
+      const H=hh||2.4, rows=Math.max(2,Math.round(H/.45)), fr=C(hex||'#F3F1EC'), d0=.36;
+      b.add(BOX,IMAT.furn,x+nx*(d0/2+.02),y+H/2,z+nz*(d0/2+.02),w,H,d0,0,ry,0,'XYZ',fr);
+      const n=Math.max(2,Math.floor(w/.3));
+      for(let r=0;r<rows;r++) for(let i=0;i<n;i++){ const o=-w/2+.15+i*(w-.3)/(n-1); if((i*7+r*3)%5===0) continue;
+        b.add(BOX,IMAT.furn,x+ux*o+nx*(d0+.03),y+.12+r*H/rows+.15,z+uz*o+nz*(d0+.03),.18,.28,.04,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C','#5B6E8A','#E9E2D4'][(i+r)%7])); }
+    } else if(kind==='sensory'){                            // sensory tactile activity panels
+      const n=Math.max(2,Math.round(w/.5)); for(let i=0;i<n;i++){ const o=-w/2+(i+.5)*w/n; for(let j=0;j<2;j++) b.add(i%2?CYLD:BOX,IMAT.furn,x+ux*o+nx*.06,y+(y0||.3)+.25+j*.5,z+uz*o+nz*.06,.2,.2,.06,(i%2)?Math.PI/2:0,ry,0,i%2?'YXZ':'XYZ',C(['#E3B43C','#8FAA88','#D27A9C','#7E9CC9','#E8A06A'][(i+j)%5])); }
+      b.add(BOX,IMAT.furn,x+nx*.03,y+(y0||.3)+.5,z+nz*.03,w,1.0,.02,0,ry,0,'XYZ',C('#EFE7DA'));
+    } else if(kind==='lego'){                               // interactive lego and puzzle wall
+      b.add(BOX,IMAT.furn,x+nx*.04,y+(y0||.3)+hh/2,z+nz*.04,w,hh,.03,0,ry,0,'XYZ',C('#E3B43C'));
+      for(let i=0;i<Math.floor(w/.25);i++) for(let j=0;j<Math.floor(hh/.25);j++) if((i+j)%3) b.add(BOX,IMAT.furn,x+ux*(-w/2+.15+i*.25)+nx*.07,y+(y0||.3)+.15+j*.25,z+uz*(-w/2+.15+i*.25)+nz*.07,.16,.08,.04,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#6E8B5A','#F4F2EE'][(i*2+j)%4]));
+    } else if(kind==='fold'){                               // glazed acoustic sliding-fold doors (partly folded)
+      for(let i=0;i<4;i++){ const o=-w/2+(i+.5)*w/4; b.add(BOX,IMAT.glass,x+ux*o+nx*(i%2?.15:0),y+1.2,z+uz*o+nz*(i%2?.15:0),w/4+.05,2.4,.03,0,ry+(i%2?-.5:.5),0); }
+    } else if(kind==='bench'){ b.add(BOX,IMAT.furn,x,y+.23,z,w,.45,hh,0,ry,0,'XYZ',C(hex||'#C9A27C')); }
+    else if(kind==='ball'){ b.add(HEAD,IMAT.furn,x,y+w,z,w,w,w,0,0,0,'XYZ',C(hex||'#8A4E4A')); }
+    else if(kind==='cube'){ b.add(BOX,IMAT.furn,x,y+w/2,z,w,w,w,0,0,0,'XYZ',C(hex||'#2F5DA8')); b.add(HEAD,IMAT.leaf,x,y+w+.15,z,w*.45,.3,w*.45); }
+    else if(kind==='box'){ const H=y0||.9; b.add(BOX,IMAT.furn,x,y+H/2,z,w,H,hh,0,ry,0,'XYZ',C(hex||'#F1EFEA')); }
+    else if(kind==='screen'){                               // collaboration screen / display on the wall
+      b.add(BOX,IMAT.furn,x+nx*.05,y+1.6,z+nz*.05,w,hh,.05,0,ry,0,'XYZ',C('#1F2226')); b.add(BOX,IMAT.furn,x+nx*.08,y+1.6,z+nz*.08,w-.1,hh-.1,.01,0,ry,0,'XYZ',C('#33496B'));
+    } else if(kind==='ldesk'){                              // librarian desk: terrazzo front with a holographic band
+      b.add(BOX,IMAT.furn,x,y+.5,z,w,1.0,hh,0,ry,0,'XYZ',C('#E9E4DA')); b.add(BOX,IMAT.furn,x,y+1.02,z,w+.05,.04,hh+.08,0,ry,0,'XYZ',C('#F7F5F0'));
+      b.add(BOX,IMAT.furn,x+nx*(hh/2+.01),y+.7,z+nz*(hh/2+.01),w,.25,.02,0,ry,0,'XYZ',C('#D8C6E6'));
+      for(let i=0;i<14;i++) b.add(BOX,IMAT.furn,x+ux*(-w/2+.1+i*(w-.2)/13)+nx*(hh/2+.012),y+.25+((i*37)%5)*.06,z+uz*(-w/2+.1+i*(w-.2)/13)+nz*(hh/2+.012),.05,.05,.01,0,ry,0,'XYZ',C(['#8E8A84','#C44B3A','#3C3A37'][i%3]));
+    } else if(kind==='counter'){                            // self-serve line with tray slide and sneeze guard
+      b.add(BOX,IMAT.furn,x,y+.45,z,w,.9,hh,0,ry,0,'XYZ',C('#F1EFEA')); b.add(BOX,IMAT.furn,x+nx*(hh/2+.12),y+.82,z+nz*(hh/2+.12),w,.04,.25,0,ry,0,'XYZ',C('#B8B3AA'));
+      b.add(BOX,IMAT.glass,x,y+1.25,z,w,.04,hh*.8,0,ry,0); b.add(BOX,IMAT.frame,x,y+1.05,z,w,.4,.03,0,ry,0);
+    } else if(kind==='alcove'){                             // multi-height drinking-water alcove in blue mosaic
+      archAt(x+nx*.06,z+nz*.06,ry,w,hh,C('#F4F2EE'),C(hex||'#2F5DA8'));
+      for(const [o,h] of [[-.45,.7],[0,.85],[.45,1.0]]){ b.add(BOX,IMAT.furn,x+ux*o+nx*.25,y+h,z+uz*o+nz*.25,.4,.06,.35,0,ry,0,'XYZ',C('#F4F2EE')); b.add(CYL,IMAT.frame,x+ux*o+nx*.12,y+h+.12,z+uz*o+nz*.12,.02,.2,.02); }
+    } else if(kind==='pots'){                               // clear acrylic shelves displaying Jaipur blue pottery
+      for(let r=0;r<3;r++){ const yy=y+.9+r*.4; b.add(BOX,IMAT.glass,x+nx*.15,yy,z+nz*.15,w,.03,.28,0,ry,0);
+        for(let i=0;i<5;i++){ const o=-w/2+.25+i*(w-.5)/4; b.add(HEAD,IMAT.furn,x+ux*o+nx*.15,yy+.13,z+uz*o+nz*.15,.1,.12,.1,0,0,0,'XYZ',C(i%2?'#2F5DA8':'#EAF0F8')); } }
+    } else if(kind==='arcseat'){                            // amphi-style stepped seating along an arc (seats on the side 'a' points to)
+      const a0=(a-90)*Math.PI/180, a1=(a+90)*Math.PI/180, n=9;
+      for(let i=0;i<n;i++){ const q=a0+(a1-a0)*i/(n-1);
+        for(const [r,h,c] of [[w,.4,hex||'#A8949E'],[w+.55,.75,hex?'#B8946A':'#C9A2B5']]) b.add(BOX,IMAT.furn,x+Math.cos(q)*r,y+h/2,z+Math.sin(q)*r,.5,h,w*Math.PI/n+.05,0,-q,0,'XYZ',C(c)); }
+    } else if(kind==='column'){                             // column cased in CNC-cut PET with arched motifs
+      b.add(BOX,IMAT.furn,x,y+1.5,z,w,3.0,hh,0,ry,0,'XYZ',C('#F2EEE6'));
+      for(const o of [-w/3,0,w/3]) archAt(x+nx*(hh/2+.01)+ux*o,z+nz*(hh/2+.01)+uz*o,ry,w/3.4,2.6,C(hex||'#C27A5E'),C('#E7C9B8'));
+    } else if(kind==='house'){                              // window-seat treehouse nook for two, with acoustic lining
+      const c=C('#D9BF99'), hw=w/2, d=1.0;
+      for(const s of [-1,1]) b.add(BOX,IMAT.furn,x+ux*s*hw+nx*d/2,y+.65,z+uz*s*hw+nz*d/2,.06,1.3,d,0,ry,0,'XYZ',c);
+      for(const s of [-1,1]) b.add(BOX,IMAT.furn,x+ux*s*hw/2+nx*d/2,y+1.3+hw*.5,z+uz*s*hw/2+nz*d/2,hw*1.15,.06,d,0,ry,s*.72,'YXZ',c);
+      b.add(BOX,IMAT.furn,x+nx*d/2,y+.25,z+nz*d/2,w-.1,.5,d,0,ry,0,'XYZ',C('#B5473E')); b.add(BOX,IMAT.furn,x+nx*.05,y+1.0,z+nz*.05,w-.1,1.2,.04,0,ry,0,'XYZ',C('#8E8C87'));
     }
   }
   for(const [st,x0,z0,x1,z1,hex] of (B.ceilings||[])){
@@ -2255,9 +2307,9 @@ const IN_ROOMS={
   dining:{l:0,p:[37.4,1.6,44.4],t:[28.5,.7,33],s:'Dining hall'},
   art:{l:4,p:[23.2,1.6,45.0],t:[17.0,.7,37.5],s:'Art room'},
   makers:{l:5,p:[23.0,1.6,44.8],t:[17.5,.6,37.5],s:'Makers space'},
-  kgcommons:{l:1,p:[3.6,1.55,3.5],t:[-5.2,.8,-1.2],s:'KG learning commons'},
-  studio:{l:3,p:[-23.0,1.55,13.9],t:[-30.2,.7,6.8],s:'Grade 2 project studio'},
-  pcommons:{l:3,p:[4.4,1.55,4.8],t:[-5.6,.7,-5.2],s:'Grade 2 learning commons'},
+  kgcommons:{l:2,p:[25.3,1.55,-3.3],t:[14.2,.8,1.6],s:'KG 2 learning commons'},
+  studio:{l:5,p:[-22.9,1.55,8.2],t:[-30.6,.8,13.6],s:'Grade 5 project studio'},
+  pcommons:{l:5,p:[-21.3,1.55,8.1],t:[-14.2,.8,13.8],s:'Grade 5 learning commons'},
 };
 document.querySelectorAll('#inRooms .btn').forEach(btn=>btn.addEventListener('click',async()=>{
   const R=IN_ROOMS[btn.dataset.room]; await setInside(R.l,false); if(!IN.data) return;
