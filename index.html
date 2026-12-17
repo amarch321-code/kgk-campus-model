@@ -434,7 +434,7 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
       <div class="row">
         <button class="btn ico" id="inOut" hidden><i class="ms" aria-hidden="true">apartment</i>Back outside</button>
       </div>
-      <p class="hint" id="inNote">Each floor is cut open from the school's interior drawings. Every room is furnished from the furniture layouts and finished after the school's interior visuals: the reception concept, the walkthrough films and the V04 interior concept. Feature ceilings show when you step into a room.</p>
+      <p class="hint" id="inNote">Each floor is cut open from the school's interior drawings. Every room is furnished from the furniture layouts and finished after the school's interior visuals: the reception concept, the walkthrough films and the V04 interior concept. Feature ceilings and light fittings show when you step into a room; drag down to look up at them.</p>
     </section>
 
     <section class="sec" aria-label="Explore">
@@ -857,6 +857,10 @@ Object.assign(MAT,{
   timber:M('#7A5434',{r:.8,model:'#E6DCCB'}),
 });
 MAT.led.emissive=new THREE.Color('#FFD49A'); MAT.led.emissiveIntensity=1.1;
+TEX.grain=ctex(64,512,(g,w,h)=>{ const r=rng(61); g.fillStyle='#E9E3DA'; g.fillRect(0,0,w,h);
+  for(let i=0;i<26;i++){ const x=r()*w, a=.08+r()*.18; g.strokeStyle=`rgba(90,60,30,${a})`; g.lineWidth=.6+r()*1.6; g.beginPath(); g.moveTo(x,0); for(let y=0;y<=h;y+=32) g.lineTo(x+Math.sin(y*.02+i)*2.2,y); g.stroke(); }
+  for(let i=0;i<5;i++){ const y=r()*h; g.fillStyle='rgba(80,50,25,.18)'; g.beginPath(); g.ellipse(r()*w,y,3,9,0,0,7); g.fill(); } },{repeat:true});
+for(const m of [MAT.wood,MAT.timber]){ m.map=TEX.grain; m.color.set(m===MAT.wood?'#C48D58':'#8A6040'); m.needsUpdate=true; const se=STYLE.find(q=>q.m===m); if(se){ se.map=TEX.grain; se.real=m.color.clone(); } }
 grcJoints(MAT.stoneK,1.2,.9,.2); grcJoints(MAT.stoneKdk,1.2,.9,.1);
 
 /* ---------------- batching ---------------- */
@@ -1799,7 +1803,7 @@ const VIEWS={
   'front':{n:'Main gate',s:'on Hans Marg',p:[-53.6,1.7,-5],t:[-30,10,0.5],fov:64,near:.3},
   'facade':{n:'Front facade',s:'from the Hans Marg footpath',p:[-60,2.1,3.0],t:[-31,1.95,0.6],fov:66,near:.3},
   'gate-drone':{n:'Front drone',s:'over Hans Marg',p:[-80,30,-27],t:[-30,8,1.5],fov:48},
-  'arcade':{n:'Under the arches',s:'GRC tree columns',p:[-41.5,2.2,-17.2],t:[-30.4,2.05,-.5],fov:72,near:.3},
+  'arcade':{n:'Under the arches',s:'GRC tree columns',p:[-36.6,1.7,-4.4],t:[-31.4,10.2,-.4],fov:76,near:.3,maxPolar:125},
   'area':{n:'1 km area',s:'all roads and parks',p:[-330,520,470],t:[20,0,30],fov:44},
   'routes':{n:'Vehicle routes',s:'cars and school buses',p:[2,165,62],t:[2,0,16],fov:46},
   'court':{n:'Sports court',s:'ground level, fenced',p:[-49,17,-23],t:[-38.5,-3,3.5],fov:50,near:.3},
@@ -1822,7 +1826,7 @@ function fitAspect(o){
   o.fov=f; return o;
 }
 function goView(k,dur=2.2,cb){
-  const v=VIEWS[k]; if(!v) return; curView=k; G.context.visible=ST.context&&!v.noctx;
+  const v=VIEWS[k]; if(!v) return; curView=k; G.context.visible=ST.context&&!v.noctx; controls.maxPolarAngle=(v.maxPolar||88.5)*D2R;
   document.querySelectorAll('#views .btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===k)));
   const to=fitAspect({p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t),fov:v.fov||42,near:v.near||1});
   if(dur<=0||matchMedia('(prefers-reduced-motion: reduce)').matches&&!SHOT){ camera.position.copy(to.p); controls.target.copy(to.t); camera.fov=to.fov; camera.near=to.near; camera.updateProjectionMatrix(); controls.update(); cb&&cb(); return; }
@@ -2040,6 +2044,46 @@ function inExtrude(list,y0,h,mat,parent){
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
   const m=new THREE.Mesh(g,mat); m.castShadow=true; m.receiveShadow=true; parent.add(m);
 }
+// canvas-drawn textures for the interior finishes (pegboard, jali, blue-pottery mosaic, block-printed fabric,
+// perforated gypsum, expanded mesh, Jaipur motifs on cabinets and glass)
+function inTex(){
+  if(IN.tx) return IN.tx;
+  const T={};
+  T.peg=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.fillStyle='rgba(60,40,20,.6)'; for(let y=8;y<h;y+=16) for(let x=8;x<w;x+=16){ g.beginPath(); g.arc(x,y,2.6,0,7); g.fill(); } },{repeat:true});
+  T.jali=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(90,70,50,.75)'; g.lineWidth=6; const s=32;
+    for(let k=-h;k<w+h;k+=s){ g.beginPath(); g.moveTo(k,0); g.lineTo(k+h,h); g.stroke(); g.beginPath(); g.moveTo(k,h); g.lineTo(k+h,0); g.stroke(); }
+    g.fillStyle='rgba(90,70,50,.7)'; for(let y=0;y<=h;y+=s) for(let x=0;x<=w;x+=s){ g.beginPath(); g.arc(x,y,5,0,7); g.fill(); } },{repeat:true});
+  T.mosaic=ctex(256,256,(g,w,h)=>{ const r=rng(51); g.fillStyle='#F4F6FA'; g.fillRect(0,0,w,h);
+    for(let i=0;i<320;i++){ const x=r()*w,y=r()*h,q=6+r()*14; g.fillStyle=['#1F4E9E','#2F6CC0','#7EA6DA','#FFFFFF','#173C7A','#9DBBE3'][Math.floor(r()*6)];
+      g.beginPath(); g.moveTo(x,y); g.lineTo(x+q,y+r()*4); g.lineTo(x+q*.7,y+q); g.lineTo(x-r()*3,y+q*.8); g.closePath(); g.fill(); } },{repeat:true});
+  T.fabric=ctex(256,256,(g,w,h)=>{ g.fillStyle='#2B4A82'; g.fillRect(0,0,w,h);
+    for(let y=16;y<h;y+=32) for(let x=(y/32)%2?0:16;x<w;x+=32){ g.fillStyle='rgba(240,236,224,.92)';
+      for(let k=0;k<8;k++){ const q=k*Math.PI/4; g.beginPath(); g.ellipse(x+Math.cos(q)*7,y+Math.sin(q)*7,4.5,2,q,0,7); g.fill(); }
+      g.fillStyle='#E3B43C'; g.beginPath(); g.arc(x,y,3,0,7); g.fill(); }
+    g.fillStyle='rgba(240,236,224,.9)'; g.fillRect(0,0,w,5); g.fillRect(0,h-5,w,5); },{repeat:true});
+  T.perf=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.fillStyle='rgba(80,80,80,.5)'; for(let y=4;y<h;y+=8) for(let x=4;x<w;x+=8){ g.beginPath(); g.arc(x,y,1.5,0,7); g.fill(); }
+    g.fillStyle='rgba(0,0,0,.1)'; g.fillRect(0,0,w,3); g.fillRect(0,0,3,h); },{repeat:true});
+  T.mesh=ctex(128,128,(g,w,h)=>{ g.fillStyle='#202224'; g.fillRect(0,0,w,h); g.strokeStyle='#7A7D82'; g.lineWidth=3;
+    for(let y=-16;y<h+16;y+=16) for(let x=-32;x<w+32;x+=32){ const o=(Math.round(y/16)%2)?16:0; g.beginPath(); g.moveTo(x+o,y); g.lineTo(x+o+16,y+8); g.lineTo(x+o,y+16); g.lineTo(x+o-16,y+8); g.closePath(); g.stroke(); } },{repeat:true});
+  T.motif=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(110,90,70,.4)'; g.lineWidth=3; const q=64;
+    for(let y=0;y<h;y+=q) for(let x=0;x<w;x+=q){ g.beginPath(); g.moveTo(x+q/2,y+8); g.lineTo(x+q-8,y+q/2); g.lineTo(x+q/2,y+q-8); g.lineTo(x+8,y+q/2); g.closePath(); g.stroke();
+      g.beginPath(); g.arc(x+q/2,y+q/2,6,0,7); g.stroke(); } },{repeat:true});
+  T.glass=ctex(512,128,(g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(255,255,255,.9)'; const q=32;
+    for(let x=0;x<w;x+=q){ g.beginPath(); g.moveTo(x+q/2,h/2-15); g.lineTo(x+q/2+15,h/2); g.lineTo(x+q/2,h/2+15); g.lineTo(x+q/2-15,h/2); g.closePath(); g.fill(); }
+    g.fillRect(0,h/2-30,w,4); g.fillRect(0,h/2+26,w,4); },{repeat:true});
+  IN.tx={T,mats:{},motifM:new THREE.MeshStandardMaterial({color:'#ffffff',map:T.motif,roughness:.7}),
+    glassM:new THREE.MeshStandardMaterial({color:'#ffffff',map:T.glass,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide,roughness:.3}),
+    autexM:new THREE.MeshStandardMaterial({color:'#F7F6F2',roughness:.9,side:THREE.DoubleSide,emissive:new THREE.Color('#3E3C38')}),
+    fabM:new THREE.MeshStandardMaterial({color:'#ffffff',map:T.fabric,roughness:.95,side:THREE.DoubleSide,emissive:new THREE.Color('#1C1B1A')})};
+  return IN.tx;
+}
+// one material per colour (and texture), shared by the extruded arches, panels and ceilings
+function inMat(col,tex,o={}){
+  const X=inTex(), hx=col&&col.isColor?col.getHexString():String(col).replace('#',''), key=hx+'|'+(tex||'')+'|'+(o.side||'');
+  if(!X.mats[key]){ const m=new THREE.MeshStandardMaterial({color:'#'+hx,roughness:o.r??.65,side:o.side||THREE.FrontSide});
+    if(tex){ m.map=X.T[tex]; } if(o.em) m.emissive=new THREE.Color(o.em); X.mats[key]=m; }
+  return X.mats[key];
+}
 function inBuildBlock(B,y,parent,D,isAnnex,li){
   const types=D.types, themes=D.themes||[], b=new Batch();
   // floor plate under the block, and a ceiling for the eye-level views
@@ -2068,9 +2112,11 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
   const byTheme={}; for(const m of B.mill){ const th=m[0]; (byTheme[th]=byTheme[th]||[]).push(m.slice(1)); }
   for(const th in byTheme) inExtrude(byTheme[th],y,.9,inMillMat((themes[th]&&themes[th].c.mill)||'#D8C6A4'),parent);
   const gb=new Batch();
+  const gmb=new Batch(), GM=inTex().glassM;
   for(const [x0,z0,x1,z1] of B.glass){ const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz); if(L<.25) continue; const ry=Math.atan2(-dz,dx);
+    if(L>=.6){ const n=Math.max(1,Math.round(L/1.2)); for(let i=0;i<n;i++){ const f=(i+.5)/n; gmb.add(PLANE,GM,x0+dx*f,1.2,z0+dz*f,L/n-.04,.34,1,0,ry,0); } }
     gb.add(BOX,IMAT.glass,(x0+x1)/2,1.4,(z0+z1)/2,L,2.6,.03,0,ry,0); gb.add(BOX,IMAT.frame,(x0+x1)/2,2.72,(z0+z1)/2,L,.05,.05,0,ry,0); }
-  gb.build(tall);
+  gb.build(tall); gmb.build(tall);
   const colOf=(ti,th)=>{ const t=types[ti]; const hx=(themes[th]&&themes[th].c[t.k])||t.c; return new THREE.Color(hx); };
   const legs4=(x,z,sw,sd,hh,ry,th=.03)=>{ const cs=Math.cos(ry),sn=Math.sin(ry);
     for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ const lx=u*(sw/2-.03),lz=v*(sd/2-.03); b.add(BOX,IMAT.frame,x+lx*cs+lz*sn,y+hh/2,z-lx*sn+lz*cs,th,hh,th,0,ry,0); } };
@@ -2097,7 +2143,7 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
     } else if(k==='cushion'){
       const r=Math.min(w,d)/2; b.add(theme==='library'?CYL8:CYL,IMAT.furn,x,y+h/2,z,r,h,r,0,0,0,'XYZ',c);
     } else if(k==='board'){ b.add(BOX,IMAT.furn,x,y+.9+h/4,z,w,h/2,Math.min(d,.08),0,ry,0,'XYZ',c); }
-    else b.add(BOX,IMAT.furn,x,y+h/2,z,w*.96,h,d*.96,0,ry,0,'XYZ',c);
+    else b.add(BOX,(k==='storage'||k==='locker')&&/^(kg|kgcommons|primary|pcommons|library|reception|dining)$/.test(theme)?inTex().motifM:IMAT.furn,x,y+h/2,z,w*.96,h,d*.96,0,ry,0,'XYZ',c);
   }
   // featured finishes from the interior visuals; ceilings and anything hung from them show only at eye level
   const cb=new Batch(), cy=y+2.92, cgrp=new THREE.Group(); cgrp.visible=false; parent.add(cgrp); IN.ceil.push(cgrp);
@@ -2107,11 +2153,17 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
   const clip=(px,pz,dx,dz,x0,z0,x1,z1)=>{ let t0=-1e9,t1=1e9;
     for(const [p,dv,lo,hi] of [[px,dx,x0,x1],[pz,dz,z0,z1]]){ if(Math.abs(dv)<1e-9){ if(p<lo||p>hi) return null; continue; } let u=(lo-p)/dv, v=(hi-p)/dv; if(u>v)[u,v]=[v,u]; t0=Math.max(t0,u); t1=Math.min(t1,v); }
     return t1>t0?[t0,t1]:null; };
-  // an arched frame (or filled niche) standing against a wall; ry turns it to the wall, the arch faces into the room
-  const archAt=(px,pz,ry,w,hh,c,fill)=>{ const ux=Math.cos(ry),uz=-Math.sin(ry), r=w/2, sh=Math.max(.3,hh-r);
-    if(fill){ b.add(BOX,IMAT.furn,px,y+sh/2,pz,w-.16,sh,.03,0,ry,0,'XYZ',fill); b.add(CYLD,IMAT.furn,px,y+sh,pz,r-.08,.03,r-.08,Math.PI/2,ry,0,'YXZ',fill); }
-    for(const s of [-1,1]) b.add(BOX,IMAT.furn,px+ux*s*(r-.06),y+sh/2,pz+uz*s*(r-.06),.12,sh,.1,0,ry,0,'XYZ',c);
-    for(let i=0;i<12;i++){ const tm=Math.PI*(i+.5)/12, rr=r-.06, ox=Math.cos(tm)*rr; b.add(BOX,IMAT.furn,px+ux*ox,y+sh+Math.sin(tm)*rr,pz+uz*ox,.12,rr*Math.PI/12+.03,.1,0,ry,tm,'YXZ',c); } };
+  // an arched frame with real depth (or a recessed niche) standing against a wall; ry turns it to the wall
+  IN.archG=IN.archG||{};
+  const archAt=(px,pz,ry,w,hh,c,fill,tex=null,depth=.14,t=.12)=>{
+    const r=w/2, sh=Math.max(.25,hh-r), key=[w,hh,depth,t].map(v=>v.toFixed(2)).join();
+    if(!IN.archG[key]){ const sp=new THREE.Shape(); sp.moveTo(-r,0); sp.lineTo(-r,sh); sp.absarc(0,sh,r,Math.PI,0,true); sp.lineTo(r,0); sp.lineTo(r-t,0); sp.lineTo(r-t,sh); sp.absarc(0,sh,r-t,0,Math.PI,false); sp.lineTo(-r+t,0); sp.closePath();
+      const g=new THREE.ExtrudeGeometry(sp,{depth,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:2,curveSegments:28}); g.translate(0,0,-depth/2);
+      const fs=new THREE.Shape(); fs.moveTo(-r+t,0); fs.lineTo(-r+t,sh); fs.absarc(0,sh,r-t,Math.PI,0,true); fs.lineTo(r-t,0); fs.closePath();
+      IN.archG[key]={g,fg:new THREE.ShapeGeometry(fs,28)}; }
+    const AG=IN.archG[key], nx=Math.sin(ry), nz=Math.cos(ry);
+    const fm=new THREE.Mesh(AG.g,inMat(c)); fm.position.set(px+nx*depth/2,y,pz+nz*depth/2); fm.rotation.y=ry; fm.castShadow=true; fm.receiveShadow=true; parent.add(fm);
+    if(fill){ const m=new THREE.Mesh(AG.fg,inMat(fill,tex)); m.position.set(px+nx*.01,y,pz+nz*.01); m.rotation.y=ry; m.receiveShadow=true; parent.add(m); } };
   for(const [kind,x,z,w,hh,a,hex,y0] of (B.extras||[])){
     const ry=a*Math.PI/180, ux=Math.cos(ry), uz=-Math.sin(ry), nx=Math.sin(ry), nz=Math.cos(ry);   // along the wall / into the room
     if(kind==='feature'){
@@ -2125,14 +2177,22 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
     } else if(kind==='plant'){
       b.add(CYL,IMAT.pot,x,y+.22,z,.22,.44,.22);
       for(const [ox,oy,oz,r] of [[0,.75,0,.32],[.12,1.0,.05,.24],[-.1,.95,-.08,.22]]) b.add(HEAD,IMAT.leaf,x+ox,y+oy*(hh/1.2),z+oz,r,r*1.1,r);
-    } else if(kind==='arch'){ archAt(x+nx*.07,z+nz*.07,ry,w,hh,C(hex||'#8FAA88'),C('#EFEBE3')); }
+    } else if(kind==='arch'){
+      const hx=(hex||'#8FAA88').toUpperCase();
+      if(hx==='#2F5DA8'){ archAt(x,z,ry,w,hh,C(hx),C('#FFFFFF'),'mosaic',.2,.14);                          // dining: recessed niche seat in blue-pottery mosaic
+        b.add(BOX,IMAT.furn,x+nx*.3,y+.23,z+nz*.3,w-.3,.46,.5,0,ry,0,'XYZ',C('#C9A27C')); b.add(BOX,IMAT.furn,x+nx*.3,y+.5,z+nz*.3,w-.35,.08,.46,0,ry,0,'XYZ',C('#2F5DA8')); }
+      else if(hx==='#C9A27C') archAt(x,z,ry,w,hh,C(hx),C('#F4F2EE'),'jali',.16,.1);                    // primary studio: arched jali niche
+      else if(w>=1.5) archAt(x,z,ry,w,hh,C(hx),null,null,.32,.22);                                         // KG commons: deep arched entryway
+      else { archAt(x,z,ry,w,hh,C(hx),C('#D9BF99'),'peg',.12,.1); }                                      // KG suite: arched door with a pegboard leaf
+    }
     else if(kind==='nook'){                                  // library reading nook: a yellow arch set into white shelving
-      archAt(x+nx*.2,z+nz*.2,ry,w,hh,C('#F3F1EC'),C(hex||'#E8C35B'));
+      archAt(x+nx*.02,z+nz*.02,ry,w,hh,C('#F3F1EC'),C(hex||'#E8C35B'),null,.42,.16);
       for(const s of [-1,1]){ const o=s*(w/2+.75); b.add(BOX,IMAT.furn,x+ux*o+nx*.2,y+1.2,z+uz*o+nz*.2,1.4,2.4,.36,0,ry,0,'XYZ',C('#F3F1EC'));
         for(let k=0;k<4;k++) for(let j=0;j<5;j++) b.add(BOX,IMAT.furn,x+ux*(o-.55+j*.27)+nx*.3,y+.35+k*.55,z+uz*(o-.55+j*.27)+nz*.3,.2,.3,.1,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C'][(j+k)%5])); }
       b.add(BOX,IMAT.furn,x+nx*.75,y+.22,z+nz*.75,w*.85,.44,.6,0,ry,0,'XYZ',C('#E8C35B'));
     } else if(kind==='peg'){                                 // makers lab: arched perforated wooden pegboards for tools
-      const pw=w/3; for(let i=0;i<3;i++){ const o=-w/2+pw*(i+.5); archAt(x+ux*o+nx*.06,z+uz*o+nz*.06,ry,pw*.94,hh,C('#C9A77A'),C('#D9BE93')); }
+      const pw=w/3; for(let i=0;i<3;i++){ const o=-w/2+pw*(i+.5); archAt(x+ux*o+nx*.02,z+uz*o+nz*.02,ry,pw*.94,hh,C('#B8925E'),C('#D9BE93'),'peg',.06,.06);
+        for(let k=0;k<5;k++) b.add(BOX,IMAT.furn,x+ux*(o-.3+k*.15)+nx*.1,y+1.0+(k%3)*.35,z+uz*(o-.3+k*.15)+nz*.1,.04,.22,.04,0,ry,(k%2?.3:-.2),'YXZ',C(['#C44B3A','#2F5DA8','#3B3D40','#E3B43C'][k%4])); }
     } else if(kind==='loft'){                                // KG learning commons play house: white platform with arched openings, slide and talk tube
       const W2=C('#F6F4F0'), sg=C('#A9BFA0');
       b.add(BOX,IMAT.furn,x,y+.5,z,w,1.0,hh*.9,0,ry,0,'XYZ',W2);
@@ -2209,7 +2269,7 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
       b.add(BOX,IMAT.furn,x,y+.45,z,w,.9,hh,0,ry,0,'XYZ',C('#F1EFEA')); b.add(BOX,IMAT.furn,x+nx*(hh/2+.12),y+.82,z+nz*(hh/2+.12),w,.04,.25,0,ry,0,'XYZ',C('#B8B3AA'));
       b.add(BOX,IMAT.glass,x,y+1.25,z,w,.04,hh*.8,0,ry,0); b.add(BOX,IMAT.frame,x,y+1.05,z,w,.4,.03,0,ry,0);
     } else if(kind==='alcove'){                             // multi-height drinking-water alcove in blue mosaic
-      archAt(x+nx*.06,z+nz*.06,ry,w,hh,C('#F4F2EE'),C(hex||'#2F5DA8'));
+      archAt(x+nx*.02,z+nz*.02,ry,w,hh,C('#F4F2EE'),C('#FFFFFF'),'mosaic',.3,.14);
       for(const [o,h] of [[-.45,.7],[0,.85],[.45,1.0]]){ b.add(BOX,IMAT.furn,x+ux*o+nx*.25,y+h,z+uz*o+nz*.25,.4,.06,.35,0,ry,0,'XYZ',C('#F4F2EE')); b.add(CYL,IMAT.frame,x+ux*o+nx*.12,y+h+.12,z+uz*o+nz*.12,.02,.2,.02); }
     } else if(kind==='pots'){                               // clear acrylic shelves displaying Jaipur blue pottery
       for(let r=0;r<3;r++){ const yy=y+.9+r*.4; b.add(BOX,IMAT.glass,x+nx*.15,yy,z+nz*.15,w,.03,.28,0,ry,0);
@@ -2226,26 +2286,74 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
       for(const s of [-1,1]) b.add(BOX,IMAT.furn,x+ux*s*hw+nx*d/2,y+.65,z+uz*s*hw+nz*d/2,.06,1.3,d,0,ry,0,'XYZ',c);
       for(const s of [-1,1]) b.add(BOX,IMAT.furn,x+ux*s*hw/2+nx*d/2,y+1.3+hw*.5,z+uz*s*hw/2+nz*d/2,hw*1.15,.06,d,0,ry,s*.72,'YXZ',c);
       b.add(BOX,IMAT.furn,x+nx*d/2,y+.25,z+nz*d/2,w-.1,.5,d,0,ry,0,'XYZ',C('#B5473E')); b.add(BOX,IMAT.furn,x+nx*.05,y+1.0,z+nz*.05,w-.1,1.2,.04,0,ry,0,'XYZ',C('#8E8C87'));
+    } else if(kind==='bookisle'){                           // long bookshelf island with round (arched-in-plan) ends, books on both faces
+      const wd=C(hex||'#D9BF99'), H=1.5, L=w-hh;
+      b.add(BOX,IMAT.furn,x,y+H/2,z,L,H,hh,0,ry,0,'XYZ',wd);
+      for(const sg of [-1,1]) b.add(CYLD,IMAT.furn,x+ux*sg*L/2,y+H/2,z+uz*sg*L/2,hh/2,H,hh/2,0,0,0,'XYZ',wd);
+      b.add(BOX,IMAT.furn,x,y+H+.02,z,L,.04,hh+.04,0,ry,0,'XYZ',C('#F4F2EE'));
+      for(const sd of [-1,1]) for(let r=0;r<3;r++) for(let i=0;i<Math.floor(L/.16);i++){ if((i*5+r*3)%7===0) continue;
+        const o=-L/2+.08+i*.16; b.add(BOX,IMAT.furn,x+ux*o+nx*sd*(hh/2+.005),y+.2+r*.45+.12,z+uz*o+nz*sd*(hh/2+.005),.13,.3-((i+r)%3)*.03,.03,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C','#5B6E8A','#3C3A37'][(i+r)%7])); }
+    } else if(kind==='alcove2'){                            // arched reading alcove by the windows with a curved upholstered bench
+      archAt(x,z,ry,w,hh,C('#F3F1EC'),C(hex||'#E8C35B'),null,.5,.18);
+      for(let i=0;i<7;i++){ const q=Math.PI*(i+.5)/7, rr=w/2-.35, lx=Math.cos(q)*rr, lz=Math.sin(q)*rr*.55;
+        b.add(BOX,IMAT.furn,x+ux*lx+nx*(lz+.3),y+.22,z+uz*lx+nz*(lz+.3),.42,.44,.42,0,ry-q+Math.PI/2,0,'XYZ',C('#B5473E')); }
+      b.add(CYLD,IMAT.furn,x+nx*.95,y+.03,z+nz*.95,.65,.02,.65,0,0,0,'XYZ',C('#CDB68E'));
+    } else if(kind==='slats'){                              // feature backdrop: natural-wood slats on a sage panel
+      b.add(BOX,IMAT.furn,x+nx*.03,y+hh/2,z+nz*.03,w,hh,.03,0,ry,0,'XYZ',C('#A9BFA0'));
+      for(let o=-w/2+.05;o<=w/2;o+=.11) b.add(BOX,IMAT.furn,x+ux*o+nx*.07,y+hh/2,z+uz*o+nz*.07,.05,hh,.05,0,ry,0,'XYZ',C(hex||'#C9A27C'));
     }
   }
+  const X=inTex();
   for(const [st,x0,z0,x1,z1,hex] of (B.ceilings||[])){
     const W=x1-x0, D=z1-z0, xc=(x0+x1)/2, zc=(z0+z1)/2; if(W<1||D<1) continue;
+    if(st==='autex'){                                     // Autex 3D acoustic ceiling: shallow triangular pyramids on a dark grid, in a coffer with a cove light
+      const A_=.9, hT=A_*Math.sqrt(3)/2, dep=.17, Y=cy+.02, pos=[], dk=C('#5E5F61');
+      for(let r=0;z0+.35+(r+1)*hT<=z1-.35;r++){ const zr=z0+.35+r*hT;
+        for(let i=0;;i++){ const xs=x0+.35+i*A_/2; if(xs+A_>x1-.35) break; const up=(i+r)%2===0;
+          const P0=up?[xs,zr+hT]:[xs,zr], P1=up?[xs+A_/2,zr]:[xs+A_/2,zr+hT], P2=up?[xs+A_,zr+hT]:[xs+A_,zr];
+          const ax=(P0[0]+P1[0]+P2[0])/3, az=(P0[1]+P1[1]+P2[1])/3;
+          for(const [P,Q] of [[P0,P1],[P1,P2],[P2,P0]]){ pos.push(P[0],Y,P[1],Q[0],Y,Q[1],ax,Y-dep,az); bar(cb,dk,P[0],P[1],Q[0],Q[1],Y-.025,.05,.05); } } }
+      const gq=new THREE.BufferGeometry(); gq.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); gq.computeVertexNormals();
+      const mq=new THREE.Mesh(gq,X.autexM); mq.receiveShadow=true; cgrp.add(mq);
+      cb.add(BOX,IMAT.cfurn,xc,cy+.07,zc,W,.02,D,0,0,0,'XYZ',C('#3C3D40'));
+      for(const [bx,bz,bw,bd] of [[xc,z0+.12,W,.25],[xc,z1-.12,W,.25],[x0+.12,zc,.25,D],[x1-.12,zc,.25,D]]){ cb.add(BOX,IMAT.cfurn,bx,cy-.12,bz,bw,.34,bd,0,0,0,'XYZ',C('#F4F2EE')); }
+      for(const [bx,bz,bw,bd] of [[xc,z0+.28,W-.5,.03],[xc,z1-.28,W-.5,.03],[x0+.28,zc,.03,D-.5],[x1-.28,zc,.03,D-.5]]) cb.add(BOX,MAT.led,bx,cy-.3,bz,bw,.02,bd);
+      continue;
+    }
+    if(st==='perf'){                                      // perforated gypsum ceiling over the rest of the library
+      const tx=X.T.perf.clone(); tx.needsUpdate=true; tx.repeat.set(W/.6,D/.6);
+      const pm=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({color:hex||'#F2F0EB',map:tx,roughness:.95,emissive:new THREE.Color('#3A3936')}));
+      pm.rotation.x=Math.PI/2; pm.position.set(xc,cy+.065,zc); cgrp.add(pm); continue;
+    }
+    if(st==='coffer'){                                    // KG commons: rounded coffer with a cove light and pastel diamond tiles
+      const iw=Math.max(1,W-2.0), id=Math.max(1,D-2.0);
+      for(const [bx,bz,bw,bd] of [[xc,z0+.5,W,1.0],[xc,z1-.5,W,1.0],[x0+.5,zc,1.0,D],[x1-.5,zc,1.0,D]]) cb.add(BOX,IMAT.cfurn,bx,cy-.15,bz,bw,.3,bd,0,0,0,'XYZ',C('#F6F4F0'));
+      for(const s_ of [-1,1]){ for(const q of [0,1]){ const cxq=q?xc+s_*iw/2:xc, czq=q?zc:zc+s_*id/2; cb.add(CYLD,IMAT.cfurn,xc+s_*iw/2,cy-.15,zc+(q?s_:-s_)*id/2,.5,.3,.5,0,0,0,'XYZ',C('#F6F4F0')); } }
+      for(const [bx,bz,bw,bd] of [[xc,z0+1.02,iw,.03],[xc,z1-1.02,iw,.03],[x0+1.02,zc,.03,id],[x1-1.02,zc,.03,id]]) cb.add(BOX,MAT.led,bx,cy-.31,bz,bw,.02,bd);
+      for(let u=xc-iw/2+.45;u<xc+iw/2;u+=.9) for(let v=zc-id/2+.45;v<zc+id/2;v+=.9) if((Math.round((u-x0)/.9)+Math.round((v-z0)/.9))%2===0) cb.add(BOX,IMAT.cfurn,u,cy+.02,v,.6,.03,.6,0,Math.PI/4,0,'XYZ',C(hex));
+      continue;
+    }
     if(st==='tri'){ const dark=hex!=='#FFFFFF', sp=dark?1.1:1.5;    // triangular acoustic ceiling (library) / faceted ceiling with linear lights (studios)
       cb.add(BOX,IMAT.cfurn,xc,cy+.06,zc,W,.02,D,0,0,0,'XYZ',C(dark?'#EDEBE6':'#F6F5F2'));
       for(const q of [0,Math.PI/3,2*Math.PI/3]){ const dx=Math.cos(q),dz=Math.sin(q),px0=-dz,pz0=dx,R=Math.hypot(W,D)/2;
         for(let o=-R;o<=R;o+=sp){ const px=xc+px0*o, pz=zc+pz0*o, t=clip(px,pz,dx,dz,x0,z0,x1,z1); if(t) bar(cb,C(dark?'#6E6E6E':'#E8E5DE'),px+dx*t[0],pz+dz*t[0],px+dx*t[1],pz+dz*t[1],cy,dark?.09:.04,dark?.18:.05); } }
       if(!dark) for(let i=0;i<3;i++){ const q=i*Math.PI*2/3+.3; cb.add(BOX,MAT.led,xc+Math.cos(q)*W*.18,cy-.25,zc+Math.sin(q)*D*.18,1.6,.03,.05,0,q,0); }
     } else if(st==='mesh'){                                  // aluminium expanded-mesh ceiling on a black grid
-      cb.add(BOX,IMAT.cfurn,xc,cy+.06,zc,W,.02,D,0,0,0,'XYZ',C('#3A3C3F'));
+      { const tx=X.T.mesh.clone(); tx.needsUpdate=true; tx.repeat.set(W/.5,D/.5); const pm=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tx,roughness:.6,metalness:.4,emissive:new THREE.Color('#202022')})); pm.rotation.x=Math.PI/2; pm.position.set(xc,cy+.06,zc); cgrp.add(pm); }
       for(let u=x0;u<=x1+1e-6;u+=1.2) cb.add(BOX,IMAT.cfurn,u,cy-.05,zc,.08,.18,D,0,0,0,'XYZ',C('#1E2022'));
       for(let v=z0;v<=z1+1e-6;v+=1.2) cb.add(BOX,IMAT.cfurn,xc,cy-.05,v,W,.18,.08,0,0,0,'XYZ',C('#1E2022'));
       for(let u=x0+1.2;u<x1;u+=2.4) cb.add(BOX,MAT.led,u,cy-.16,zc,.05,.03,D*.8);
     } else if(st==='beams'){                                 // timber battens (art studio: with hanging block-printed fabrics; dining: beams)
       const alongX=W>D, n=Math.floor((alongX?W:D)/1.0);
       for(let i=0;i<=n;i++){ const s=(alongX?x0:z0)+i*(alongX?W:D)/n; if(alongX) cb.add(BOX,IMAT.wood,s,cy-.08,zc,.12,.2,D); else cb.add(BOX,IMAT.wood,xc,cy-.08,s,W,.2,.12); }
-      if(hex!=='none') for(let i=1;i<n;i+=3){ const s=(alongX?x0:z0)+(i+.5)*(alongX?W:D)/n, L=(alongX?D:W)*.7;
-        for(const t of [-.25,.25]){ const off=t*L/2; if(alongX) cb.add(BOX,IMAT.cfurn,s,cy-.5+Math.abs(t)*.6,zc+off,.85,.02,L/2,(t>0?-1:1)*.5,0,0,'XYZ',C(i%2?hex:'#F1ECE2')); else cb.add(BOX,IMAT.cfurn,xc+off,cy-.5+Math.abs(t)*.6,s,L/2,.02,.85,0,0,(t>0?1:-1)*.5,'XYZ',C(i%2?hex:'#F1ECE2')); } }
-      if(hex==='none') for(let i=0;i<4;i++) cb.add(CYLD,IMAT.cfurn,x0+W*(.2+i*.2),cy-.35,zc,.9,.08,.9,0,0,0,'XYZ',C('#8FB3A8'));
+      if(hex!=='none') for(let i=1;i<n;i+=2){ const s=(alongX?x0:z0)+(i+.5)*(alongX?W:D)/n, L=(alongX?D:W)*.75, segs=6;   // block-printed fabric hung in waves
+        for(let k=0;k<segs;k++){ const t0=-L/2+k*L/segs, sag=(k%2?-.22:.22), off=t0+L/segs/2, yy=cy-.45+Math.abs(Math.sin((k+.5)*Math.PI/segs))*-.15;
+          if(alongX) cb.add(BOX,X.fabM,s,yy,zc+off,.82,.015,L/segs+.02,sag,0,0); else cb.add(BOX,X.fabM,xc+off,yy,s,L/segs+.02,.015,.82,0,0,sag); } }
+      if(hex==='none'){ for(let i=0;i<=n;i++){ const s=(alongX?x0:z0)+i*(alongX?W:D)/n;
+          for(const e of [-1,1]){ if(alongX) cb.add(BOX,MAT.gold,s,cy-.24,zc+e*D/2*.98,.16,.14,.1); else cb.add(BOX,MAT.gold,xc+e*W/2*.98,cy-.24,s,.1,.14,.16); } }
+        for(let k=0;k<3;k++){ const s=(alongX?zc:xc)+(k-1)*(alongX?D:W)/3; if(alongX) cb.add(BOX,IMAT.wood,xc,cy-.25,s,W,.14,.1); else cb.add(BOX,IMAT.wood,s,cy-.25,zc,.1,.14,D); }
+        let k=0; for(let u=x0+2.5;u<x1-1;u+=5.5) for(let v=z0+2.5;v<z1-1;v+=6,k++){ cb.add(CYLD,IMAT.cfurn,u,cy-.42,v,1.0,.07,1.0,0,0,0,'XYZ',C('#8FB3A8')); cb.add(CYLD,IMAT.cfurn,u,cy-.415,v,.62,.075,.62,0,0,0,'XYZ',C('#EFEDE8'));
+          rod(cb,IMAT.frame,[u+.8,cy-.4,v],[u+.8,cy,v],.008); rod(cb,IMAT.frame,[u-.8,cy-.4,v],[u-.8,cy,v],.008); } }
     } else if(st==='diamond'){                               // pastel diamond acoustic tiles (KG suites and learning commons)
       for(let u=x0+.45;u<x1;u+=.9) for(let v=z0+.45;v<z1;v+=.9) if((Math.round((u-x0)/.9)+Math.round((v-z0)/.9))%2===0) cb.add(BOX,IMAT.cfurn,u,cy+.02,v,.6,.03,.6,0,Math.PI/4,0,'XYZ',C(hex));
     } else if(st==='raft'){                                  // oval timber-slat raft with an LED ring (primary learning commons)
@@ -2254,6 +2362,14 @@ function inBuildBlock(B,y,parent,D,isAnnex,li){
     } else if(st==='baffle'){                                // round acoustic baffles at varied heights (library)
       let k=0; for(let u=x0+1.2;u<x1;u+=2.6) for(let v=z0+1.2;v<z1;v+=2.6,k++) cb.add(CYLD,IMAT.cfurn,u,cy-.25-(k%3)*.18,v,.45+(k%2)*.25,.04,.45+(k%2)*.25,0,0,0,'XYZ',C([hex,'#F4F1EA','#A9BFA0'][k%3]));
     }
+  }
+  for(const [kind,x,z,a,len] of (B.lights||[])){
+    if(kind==='fan'){ cb.add(CYL,IMAT.cfurn,x,y+2.72,z,.1,.12,.1,0,0,0,'XYZ',C('#F4F2EE')); rod(cb,IMAT.frame,[x,y+2.78,z],[x,y+2.98,z],.015);
+      for(let k=0;k<3;k++){ const q=k*2*Math.PI/3+.4; cb.add(BOX,IMAT.cfurn,x+Math.cos(q)*.45,y+2.7,z-Math.sin(q)*.45,.78,.015,.13,0,q,0,'XYZ',C('#F4F2EE')); } }
+    else if(kind==='linear'){ const q=a*Math.PI/180; cb.add(BOX,IMAT.cfurn,x,y+2.45,z,len,.05,.07,0,q,0,'XYZ',C('#1E2022')); cb.add(BOX,MAT.led,x,y+2.42,z,len*.96,.01,.03,0,q,0);
+      for(const s_ of [-.4,.4]) rod(cb,IMAT.frame,[x+Math.cos(q)*len*s_,y+2.47,z-Math.sin(q)*len*s_],[x+Math.cos(q)*len*s_,y+2.98,z-Math.sin(q)*len*s_],.006); }
+    else if(kind==='globe'){ cb.add(HEAD,IMAT.cfurn,x,y+2.25,z,.3,.27,.3,0,0,0,'XYZ',C('#D2B98C')); cb.add(HEAD,MAT.led,x,y+2.2,z,.1,.1,.1); rod(cb,IMAT.frame,[x,y+2.5,z],[x,y+2.98,z],.006); }
+    else if(kind==='dome'){ cb.add(DOME,IMAT.cfurn,x,y+2.3,z,.28,.22,.28,0,0,0,'XYZ',C('#F4F2EE')); cb.add(CYLD,MAT.led,x,y+2.31,z,.2,.01,.2); rod(cb,IMAT.frame,[x,y+2.52,z],[x,y+2.98,z],.008); }
   }
   cb.build(cgrp);
   b.build(parent);
@@ -2268,7 +2384,7 @@ function inLoad(){
       inBuildBlock(lv.main,lv.y,g,d,false,i); inBuildBlock(lv.annex,lv.y,g,d,true,i);
       VIEWS['in-'+i]={n:'Inside',s:lv.name,p:[-30,lv.y+46,56],t:[5,lv.y,13],fov:46}; });
     applyStyle();
-    $('inNote').textContent='Each floor is cut open from the school’s interior drawings. Every room is furnished from the furniture layouts and finished after the school’s interior visuals: the reception concept, the walkthrough films and the V04 interior concept. Feature ceilings show when you step into a room.';
+    $('inNote').textContent='Each floor is cut open from the school’s interior drawings. Every room is furnished from the furniture layouts and finished after the school’s interior visuals: the reception concept, the walkthrough films and the V04 interior concept. Feature ceilings and light fittings show when you step into a room; drag down to look up at them.';
   }).catch(e=>{ console.warn('interiors unavailable',e); $('inNote').textContent='The interior drawings could not be loaded.'; IN.loading=null; });
   return IN.loading;
 }
@@ -2314,7 +2430,7 @@ const IN_ROOMS={
 document.querySelectorAll('#inRooms .btn').forEach(btn=>btn.addEventListener('click',async()=>{
   const R=IN_ROOMS[btn.dataset.room]; await setInside(R.l,false); if(!IN.data) return;
   const y=IN_LEVELS[R.l];
-  VIEWS['in-room']={n:'Inside',s:R.s,p:[R.p[0],y+R.p[1],R.p[2]],t:[R.t[0],y+R.t[1],R.t[2]],fov:74,near:.1};
+  VIEWS['in-room']={n:'Inside',s:R.s,p:[R.p[0],y+R.p[1],R.p[2]],t:[R.t[0],y+R.t[1],R.t[2]],fov:74,near:.1,maxPolar:150};
   ST.eye=true; inCut(false); goView('in-room');
   document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
 }));
