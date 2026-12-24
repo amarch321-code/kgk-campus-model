@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KGK Global School · Malviya Nagar, Jaipur · 3D Model</title>
-<meta name="description" content="Interactive 3D model of KGK Global School on Hans Marg, Malviya Nagar, Jaipur, with the real streets and buildings around it. Made by Amarjeet Choudhary.">
+<meta name="description" content="Interactive 3D model of KGK Global School on Hans Marg, Malviya Nagar, Jaipur, matched to its physical scale model, in daylight and evening. Walk in through the gate and the main door, take the stairs or the lift, and visit every room. Made by Amarjeet Choudhary.">
 <meta name="author" content="Amarjeet Choudhary">
 <meta name="theme-color" content="#F4EFE6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KGK Global School, Malviya Nagar, Jaipur · 3D model">
-<meta property="og:description" content="Interactive 3D model of KGK Global School on Hans Marg, Malviya Nagar, Jaipur, with the real streets and buildings around it. Made by Amarjeet Choudhary.">
+<meta property="og:description" content="Interactive 3D model of KGK Global School on Hans Marg, Malviya Nagar, Jaipur, matched to its physical scale model, in daylight and evening. Walk in through the gate and the main door, take the stairs or the lift, and visit every room. Made by Amarjeet Choudhary.">
 <meta property="og:image" content="https://amarch321-code.github.io/kgk-campus-model/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names=apartment,arrow_back,construction,directions_walk,label,photo_library,play_circle,satellite_alt,tour&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names=apartment,arrow_back,construction,dark_mode,directions_walk,label,light_mode,photo_library,play_circle,satellite_alt,tour&display=block">
 <style>
 :root{
   /* Layout: full-bleed 3D stage; a drawing-sheet control strip docked left; caption ribbon at the foot */
@@ -364,16 +364,28 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
   .credit-chip{border:none;border-radius:12px}
   .credit-chip small{font:600 9.5px/1.2 var(--f-body);letter-spacing:.14em;color:var(--eyebrow)}
   .credit-chip b{font:600 14px/1.15 var(--f-body)}
-  .hudbtns{right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .namesbtn{min-width:0;min-height:44px;padding:8px 9px;column-gap:6px;border-radius:12px}
+  .hudbtns{right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .namesbtn{min-width:0;min-height:44px;padding:8px 12px;column-gap:8px;border-radius:12px;align-items:center}
   .namesbtn .ms{grid-row:auto;font-size:18px}
   .namesbtn b{font-size:12.5px;line-height:1.1}
-  .hud{top:calc(env(safe-area-inset-top,0px) + 72px)}
+  .hud{top:calc(env(safe-area-inset-top,0px) + 118px)}
   .hud .phasebadge{padding:7px 10px}
   .hud .compass{width:44px;height:44px}
-  .credit-chip{top:calc(env(safe-area-inset-top,0px) + 72px)}
+  .credit-chip{top:calc(env(safe-area-inset-top,0px) + 118px)}
 }
-@media (max-width:400px){ .namesbtn .ms{display:none} .namesbtn{grid-template-columns:1fr} }
+@media (max-width:340px){ .namesbtn .ms{display:none} .namesbtn{grid-template-columns:1fr} }
+
+.where{position:fixed;z-index:6;left:350px;right:16px;top:calc(env(safe-area-inset-top,0px) + 16px);margin:0 auto;width:max-content;max-width:calc(100vw - 390px);padding:8px 16px;border-radius:999px;background:var(--sheet);border:1px solid var(--line);box-shadow:0 6px 22px var(--shade);font-size:14px;font-weight:600;text-align:center;pointer-events:none}
+.lift{position:fixed;z-index:7;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:8px;justify-items:center;padding:14px;border-radius:16px;background:var(--sheet);border:1px solid var(--line);box-shadow:0 10px 30px var(--shade)}
+.lift[hidden],.where[hidden]{display:none} .lift b{font-size:24px;line-height:1;min-width:44px;text-align:center;font-variant-numeric:tabular-nums} .lift span{display:grid;gap:6px} .lift .btn{width:48px;height:44px;padding:0;display:grid;place-items:center;font-size:16px;text-align:center}
+.inall{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:10px;font-size:13px} .inall select{min-width:0;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:inherit;font:inherit}
+body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display:none}
+@media (min-width:761px) and (min-height:501px){ .panel{transition:transform .3s ease} body.walking:not(.menu) .panel{transform:translateX(calc(-100% - 40px));visibility:hidden} body.walking:not(.menu) .walkpad, body.walking:not(.menu) .caption{left:16px} body.walking:not(.menu) .where{left:16px;max-width:calc(100vw - 760px)}
+  body.walking:not(.menu) .walkpad{bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+  body.walking .wmenu{display:block;position:fixed;z-index:7;left:16px;top:16px;min-height:44px;padding:0 18px;background:var(--sheet);box-shadow:0 6px 22px var(--shade)} body.walking.menu .wmenu{left:350px} body.shot .wmenu{display:none!important} }
+ body.shot .where, body.shot .lift{display:none!important}
+@media (max-width:900px),(max-height:500px){ .where{left:16px;max-width:calc(100vw - 120px);margin:0} .lift{padding:10px} }
+@media (max-width:760px),(max-height:500px){ body.walking #namesBtn,body.walking #ctxBtn,body.walking #satBtn,body.walking .credit-chip,body.walking .hud{display:none} body.walking .hudbtns{left:auto;right:16px;grid-template-columns:auto} .where{max-width:calc(100vw - 200px)} body.walking .walkpad{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)} }
 </style>
 </head>
 <body>
@@ -387,11 +399,11 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
       <img class="brandlogo" src="img/kgk-logo.png" alt="KGK Global School" width="1243" height="604">
       <div class="eyebrow">KGK Global School · Malviya Nagar, Jaipur</div>
       <div class="byline"><span>Made by</span> Amarjeet Choudhary</div>
-      <h1>Two arched sandstone blocks on the old <em>Merryland School</em> site</h1>
+      <h1>Two arched blocks on the old <em>Merryland School</em> site</h1>
       <div class="addr">Hans Marg, Block C, Malviya Nagar, Jaipur 302017 · 26.8562° N, 75.8115° E</div>
       <div class="stack">
-        <div><b>Main block</b><span>B1 + G+4 · 58.4 × 26.5 m</span></div>
-        <div class="is-new"><b>Annex block</b><span>B1 + G+4 · 23.5 × 23.5 m</span></div>
+        <div><b>Main block</b><span>B1 + G+4 · 58.4 × 26.7 m</span></div>
+        <div class="is-new"><b>Annex block</b><span>B1 + G+4 · 22.0 × 22.6 m</span></div>
       </div>
     </div>
 
@@ -403,6 +415,14 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
         <button class="btn" id="phAfter" aria-pressed="true">Complete<small>Mar 2027</small></button>
       </div>
       <button class="btn primary ico" id="buildBtn"><i class="ms" aria-hidden="true">construction</i>Play construction, floor by floor</button>
+    </section>
+
+    <section class="sec" aria-label="Time of day">
+      <h2>Time of day</h2>
+      <div class="seg" role="group" aria-label="Time of day" style="grid-template-columns:1fr 1fr">
+        <button class="btn" id="tDay" aria-pressed="true">Daylight<small>afternoon sun</small></button>
+        <button class="btn" id="tEve" aria-pressed="false">Evening<small>lights on</small></button>
+      </div>
     </section>
 
     <section class="sec" aria-label="Views">
@@ -421,20 +441,26 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
         <button class="btn" data-in="5">Fourth<small>Grade 5 · makers · music</small></button>
       </div>
       <div class="views" id="inRooms" aria-label="Step into a room">
-        <button class="btn" data-room="kg">KG classroom<small>ground floor</small></button>
+        <button class="btn" data-room="lobby">Entry lobby<small>ground floor</small></button>
         <button class="btn" data-room="reception">Reception<small>basement</small></button>
-        <button class="btn" data-room="library">Library<small>annex · second</small></button>
+        <button class="btn" data-room="kg">KG classroom<small>ground floor</small></button>
+        <button class="btn" data-room="commons">Open studio<small>KG 1 · ground floor</small></button>
+        <button class="btn" data-room="amphi">Amphitheatre<small>basement</small></button>
         <button class="btn" data-room="dining">Dining hall<small>annex · basement</small></button>
+        <button class="btn" data-room="play">Indoor play<small>annex · first</small></button>
+        <button class="btn" data-room="library">Library<small>annex · second</small></button>
+        <button class="btn" data-room="classroom">Classroom<small>Grade 3 · second</small></button>
+        <button class="btn" data-room="lego">Lego lab<small>second floor</small></button>
+        <button class="btn" data-room="mph">Sports hall<small>third floor</small></button>
         <button class="btn" data-room="art">Art room<small>annex · third</small></button>
+        <button class="btn" data-room="science">Science lab<small>fourth floor</small></button>
         <button class="btn" data-room="makers">Makers space<small>annex · fourth</small></button>
-        <button class="btn" data-room="kgcommons">KG commons<small>KG 2 · first floor</small></button>
-        <button class="btn" data-room="studio">Project studio<small>Grade 5 · fourth</small></button>
-        <button class="btn" data-room="pcommons">Primary commons<small>Grade 5 · fourth</small></button>
       </div>
+      <label class="inall">All rooms <select id="inAll" aria-label="Step into any room"><option value="">Choose a room…</option></select></label>
       <div class="row">
         <button class="btn ico" id="inOut" hidden><i class="ms" aria-hidden="true">apartment</i>Back outside</button>
       </div>
-      <p class="hint" id="inNote">Each floor is cut open from the school's interior drawings. Every room is furnished from the furniture layouts and finished after the school's interior visuals: the reception concept, the walkthrough films and the V04 interior concept. Feature ceilings and light fittings show when you step into a room; drag down to look up at them.</p>
+      <p class="hint" id="inNote">Choose a floor to see it cut open, or step into any room and walk on from there. Rooms follow the school’s furniture layouts, the reception construction set of 16 Dec 2026 and the V04 interior concept.</p>
     </section>
 
     <section class="sec" aria-label="Explore">
@@ -442,10 +468,10 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
       <div class="row">
         <button class="btn primary ico" id="vidBtn"><i class="ms" aria-hidden="true">play_circle</i>Explainer video (9:16)</button>
         <button class="btn ico" id="tourBtn"><i class="ms" aria-hidden="true">tour</i>Guided tour</button>
-        <button class="btn ico" id="walkBtn"><i class="ms" aria-hidden="true">directions_walk</i>Walk the site</button>
+        <button class="btn ico" id="walkBtn"><i class="ms" aria-hidden="true">directions_walk</i>Walk the campus</button>
         <button class="btn ico" id="galBtn"><i class="ms" aria-hidden="true">photo_library</i>Render gallery</button>
       </div>
-      <div class="hint">Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom. In walk mode use W A S D or the arrow pad, and drag to look around.</div>
+      <div class="hint">Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom. Walking: W A S D or the arrow pad, Shift to go faster, drag to look around. Doors open as you reach them; stand in a lift to choose a floor.</div>
     </section>
 
     <section class="sec" aria-label="Display">
@@ -454,15 +480,9 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
         <label class="tg" for="tgLabels">Labels and level markers<input type="checkbox" id="tgLabels"></label>
         <label class="tg" for="tgContext">Neighbourhood buildings and trees<input type="checkbox" id="tgContext"></label>
         <label class="tg" for="tgSat">Satellite photo ground<input type="checkbox" id="tgSat"></label>
-        <label class="tg" for="tgRoutes">Vehicle routes (cars red, buses blue)<input type="checkbox" id="tgRoutes" checked></label>
+        <label class="tg" for="tgRoutes">Car routes to basement parking<input type="checkbox" id="tgRoutes"></label>
         <label class="tg" for="tgModel">White scale-model finish<input type="checkbox" id="tgModel"></label>
       </div>
-    </section>
-
-    <section class="sec" aria-label="Sun and shadows">
-      <h2>Sun &amp; shadows</h2>
-      <div class="chips" role="group" aria-label="Date" id="days"></div>
-      <div class="sun"><input type="range" id="sunTime" min="6.5" max="18" step="0.05" value="10.5" aria-label="Time of day"><output id="sunOut" for="sunTime">10:30</output></div>
     </section>
 
     <section class="sec" aria-label="Key figures">
@@ -473,19 +493,21 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
     <section class="sec notes" aria-label="How this model was made">
       <h2>How this was built</h2>
       <ul>
-        <li>The plot, both blocks, the gates, the ground-level multi-sport court, ramps, pool and play zones come from the site plan in the completion-plan deck. I matched it to the satellite image of the cleared plot, so expect ±2–3 m.</li>
-        <li>Heights come from the annex drawings: basement B1, then ground to fourth floor at 3.6 m floor to floor. The GRC drawing gives the levels: ground floor +0.6 m, floors every 3.6 m, terrace (roof slab) +18.6 m. The annex is 23.5 m square between walls, from its DWG. The main block's 58.4 m length comes from the zoning drawing.</li>
-        <li>The facades follow the GRC intent drawing (7 Dec 2026), the main block facade set (28 Sep 2026) and the school's 3D renders. Four GRC tree columns, 12-sided and 13.6 m tall, flare at the top into fans that form five arches and carry the fourth-floor slab. The second and third floors cantilever 1.5 m and are wrapped in timber fins. The ground and first floors have tall double-height windows on a 2.72 m rhythm. The fourth floor sits back under two deep slabs with slender fins, black railings and a warm LED line. The annex has tree columns on all four sides, with fins filling every bay from the ground.</li>
-        <li>The boundary wall on Hans Marg, the lit sign, the timber pergola over the pedestrian gate and the conifers behind the wall follow the school's renders. Ground-floor room names were checked against the block-work plans (13 Dec 2026).</li>
+        <li>The building, roofs and grounds follow the school's own physical scale model, photographed from five sides: the arches and fins, rooftop pitch and cricket nets, pool terrace, plaza, play court, climbing dome, traffic track, gates, pergolas, planting and both lawn plots. The grounds and roofs follow the site plan of 22 Dec 2026 and the SketchUp site model of 18 Dec: kerbs, planters, the two-level pool, the storytelling zone, DG sets, ramps and boundary.</li>
+        <li>Sizes come from the drawings. Each block has a basement (B1) and ground plus four floors at 3.6 m floor to floor. The ground floor is at +0.6 m and the terrace slab at +18.6 m. The annex is 22.0 × 22.6 m between walls and the main block is 58.4 m long. The surrounding streets are matched to the satellite image, so expect ±2–3 m there.</li>
+        <li>The basement reception with its double-height lounge and the ground-floor entry lobby follow the good-for-construction reception set of 16 Dec 2026.</li>
+        <li>The facade details follow the GRC intent drawing (7 Dec 2026) and the main block facade set (28 Sep 2026): 12-sided tree columns, 13.6 m tall, that flare into five arches; fins round the second and third floors; tall double-height windows on a 2.66 m rhythm; and a warm LED line under the slabs.</li>
+        <li>The light is computed in Blender with photographed skies, once for the afternoon and once for the evening, and stored in every surface, outside and in every room. From outside, the rooms seen through the glass come from the school's interior renders; when you walk in, they open up as the real furnished rooms.</li>
+        <li>Furniture, doors, lifts and finishes follow the school's furniture layouts and interior drawings. Exit signs, extinguishers, hose reels, call points, detectors, sprinklers, contrast stair nosings and the assembly point are placed by the usual Indian fire and access rules. They show the intent and are not the approved fire drawing.</li>
         <li>"Now" shows the 14 Dec 2026 status from the schedule. The main block is at its first-floor roof slab and the annex at its basement roof slab.</li>
-        <li>The old Merryland School building is traced from your marked map. Its height of two floors is an estimate.</li>
-        <li>Vehicles enter at the south gate (on your right when facing the building from Hans Marg) and leave by the north gate. Cars go down the south ramp to basement parking and come up the north ramp. School buses loop round the annex and drop children at the back door by the pool. The plot is assumed to run about 8 m further south than the site plan image shows, to fit that loop.</li>
-        <li>Every road within about 600 m comes from OpenStreetMap, re-aligned to the satellite image with the building footprints. Widths come from the gap between buildings, or from Street View for the main roads. Hans Marg, Yogendra Path and Mahaveer Marg were traced by hand.</li>
-        <li>Parks, shop and place names are read off Google Maps. The big park south-east of the school is outlined from the satellite image around its Google location. Street View covers only the main roads, so the lanes next to the school are checked on the satellite image.</li>
+        <li>The old Merryland School building is traced from a marked satellite map. Its height of two floors is an estimate.</li>
+        <li>Vehicles enter at Gate 2 in the south (on your right when facing the building from Hans Marg) and leave by Gate 1 in the north. Gate 3 is on the north road. Cars go down the south ramp to basement parking and come up the north ramp.</li>
+        <li>Roads within about 600 m come from OpenStreetMap, re-aligned to the satellite image. Hans Marg, Yogendra Path and Mahaveer Marg were traced by hand. Neighbouring built plots are left as bare ground so the school stands out; real parks stay green.</li>
+        <li>Park, shop and place names are read off Google Maps.</li>
         <li>Neighbouring houses use only real data: their footprints, estimated heights of mostly two to four floors, and the satellite photo on each roof, which shows the real tanks and solar panels. The Amour Tower high-rises, the malls on JLN Marg and the MNIT blocks use heights seen in Street View. Walls are one plain tone because no source gives real facade colours or windows. Trees are placed where the imagery shows canopy.</li>
-        <li>Students, school buses and cars are added only to show how the campus will be used. They are not counts or real positions.</li>
+        <li>Cars, children and staff are added for scale and life. The children are computer-made figures in the school's uniform, not real pupils.</li>
       </ul>
-      <div class="credit">Imagery: Esri, Vantor, Earthstar Geographics. Buildings: Overture Maps Foundation (Google Open Buildings CC BY 4.0, Microsoft ODbL, OpenStreetMap ODbL). Roads: © OpenStreetMap contributors.</div>
+      <div class="credit">Imagery: Esri, Vantor, Earthstar Geographics. Buildings: Overture Maps Foundation (Google Open Buildings CC BY 4.0, Microsoft ODbL, OpenStreetMap ODbL). Roads: © OpenStreetMap contributors. Skies, grass, soil, bark and asphalt surfaces: Poly Haven and ambientCG (CC0).</div>
     </section>
   </div>
 </aside>
@@ -494,6 +516,7 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
 <div class="hudbtns">
   <button class="namesbtn" id="namesBtn" aria-pressed="false" title="Show or hide all names (N)"><i class="ms" aria-hidden="true">label</i><b>Names off</b><span>click to show · N</span></button>
   <button class="namesbtn" id="ctxBtn" aria-pressed="false" title="Show or hide the buildings and trees around the school (B)"><i class="ms" aria-hidden="true">apartment</i><b>Surroundings off</b><span>click to show · B</span></button>
+  <button class="namesbtn" id="eveBtn" aria-pressed="false" title="Daylight or evening (E)"><i class="ms" aria-hidden="true">light_mode</i><b>Daylight</b><span>click for evening · E</span></button>
   <button class="namesbtn" id="satBtn" aria-pressed="false" title="Plain map ground or satellite photo (S)"><i class="ms" aria-hidden="true">satellite_alt</i><b>Map ground</b><span>click for satellite · S</span></button>
 </div>
 <div class="hud" aria-hidden="true">
@@ -512,24 +535,30 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
     <button class="btn" data-k="left" aria-label="Step left">◀</button>
     <button class="btn" data-k="back" aria-label="Walk back">▼</button>
     <button class="btn" data-k="right" aria-label="Step right">▶</button>
-    <button class="btn exit" id="walkExit">Leave walk mode (Esc)</button>
+    <button class="btn exit" id="walkExit">Leave walk mode</button>
   </div>
 </div>
 
+<div class="where" id="where" hidden aria-live="polite"></div>
+<button class="btn wmenu" id="wmenu" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+<div class="lift" id="lift" hidden role="group" aria-label="Lift: choose a floor"><b id="liftNow">G</b><span id="liftBtns"></span></div>
+
 <div class="gallery" id="gallery" hidden>
   <header>
-    <div><h3>Render gallery</h3><p>Photoreal renders made in Blender from this same 3D model, with real sunlight, sky, glass and water. After them come renders of the interactive model, including the site before and during construction. Click any image to enlarge. Use the views list to see each angle live.</p></div>
+    <div><h3>Render gallery</h3><p>Photoreal renders made in Blender from this same 3D model, by day and in the evening. The last two show the site before and during construction. Click any image to enlarge, or use the views list to see each angle live.</p></div>
     <button class="btn ico" id="galClose"><i class="ms" aria-hidden="true">arrow_back</i>Back to the model</button>
   </header>
   <div class="grid" id="galGrid"></div>
 </div>
-<div class="vplayer vert" id="vplayer" hidden><div class="vp-in"><video id="vid" controls playsinline preload="none" src="video/kgk-explainer-9x16-web.mp4"></video><p id="vidCap">Explainer: the old Merryland School, the site today and the two new blocks rising floor by floor, rendered in Blender.</p></div><button class="btn" id="vidClose">Close video</button></div>
+<div class="vplayer vert" id="vplayer" hidden><div class="vp-in"><video id="vid" controls playsinline preload="none" src="video/kgk-explainer-9x16-web.mp4"></video><p id="vidCap">The old Merryland School, the site today and the two new blocks rising floor by floor. Then in through the main door, a Grade 3 studio, the library, the pool and the roofs, until the evening lights come on.</p></div><button class="btn" id="vidClose">Close video</button></div>
 <div class="lightbox" id="lightbox" hidden><div><img id="lbImg" alt=""><p id="lbCap"></p></div><button class="btn" id="lbClose">Close</button></div>
 
 <div class="loading" id="loading"><div><img src="img/kgk-logo.png" alt="KGK Global School" width="1243" height="604"><b>Building the campus model</b><div class="lbar" aria-hidden="true"></div><span id="loadMsg">Loading 3D engine…</span></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="campus/campus.js"></script>
+<script src="campus/rooms.js"></script>
 
 <script>
 (function(){
@@ -559,11 +588,9 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 function getJSON(url){ return new Promise((res,rej)=>{ const x=new XMLHttpRequest(); x.open('GET',url); x.responseType='json'; x.onload=()=>x.status<400&&x.response?res(x.response):rej(new Error(url)); x.onerror=()=>rej(new Error(url)); x.send(); }); }
 // Start the heavy downloads straight away so they overlap with building the campus geometry.
 // Phones and tablets get lighter satellite images; screenshots/exports keep the full-size originals.
-const LITE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<820;
+const LITE=/[?&]lite=1/.test(location.search)||matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<440||(navigator.deviceMemory||8)<4;      // phones, tablets and very small machines get lighter pictures
 const SAT=SHOT?['ctx/sat_core.jpg','ctx/sat_wide.jpg']:LITE?['ctx/sat_core_m.jpg','ctx/sat_wide_m.jpg']:['ctx/sat_core_d.jpg','ctx/sat_wide_d.jpg'];
-const PRE_IMG=SAT.map(u=>{ const i=new Image(); i.decoding='async'; i.src=u; return i; });
-const PRE_JSON=[getJSON('ctx/buildings.json'),getJSON('ctx/trees.json')];
-PRE_JSON.forEach(p=>p.catch(()=>{}));
+const PRE_CAMPUS=getJSON('campus/campus.json'); PRE_CAMPUS.catch(()=>{});   // the satellite photo and the neighbours load only when switched on
 
 /* ---------------- renderer, scene, camera ---------------- */
 const canvas=$('c');
@@ -1086,15 +1113,15 @@ const TR={base:new Trees(11),before:new Trees(12),now:new Trees(16),after:new Tr
    Model frame: +X runs along the main block toward the pool end (bearing ≈104°, ESE), +Z toward Yogendra Path (≈194°, SSW).
    Origin = middle of the main block. Ground (driveway level) = 0. */
 const LV={B1:-3.0,L0:.6,L1:4.2,L2:7.8,L3:11.4,L4:15.0,RF:18.6}, FH=3.6;
-const MB={x0:-28.8,x1:28.0,z0:-13.1,z1:13.6};
+const MB={x0:-28.8,x1:26.8,z0:-13.1,z1:13.6};
 const PORCH={x0:-28.8,x1:-24.0,z0:-8.7,z1:8.9};
 const ARC_X=-31.4, COLZ=[-8.475,-3.325,3.825,8.975], CROWN=14.1, ARC_TOP=14.6;   // GRC column centres 5.15 / 7.15 / 5.15 m apart (GRC intent drawing)
 const SLAB4=14.24, GRCH=SLAB4-LV.L0;   // underside of the projecting fourth-floor slab; GRC column height 13.64 m
-const AX={x0:15.5,x1:39.0,z0:22.8,z1:46.3};   // annex walls: west/north wall lines from the site plan, 23.5 m square from the annex DWG
-const SITE=[[-45.8,-21.5],[31.6,-23.2],[34.8,-22.2],[36.6,-19],[36.9,-5.8],[51.0,-5.8],[51.8,26.2],[51.8,57.5],[5.0,57.5],[4.6,27.2],[3.0,23.0],[-11.7,22.5],[-45.8,22.6]];
-const COURT={x0:-44.2,x1:-33.0,z0:-8.0,z1:12.9};   // multi-sport court at ground level
-const RAMPN={x0:-11.7,x1:17.8,z0:-17.2,z1:MB.z0}, RAMPS={x0:-11.7,x1:17.8,z0:MB.z1,z1:17.5};
-const POOL={x0:38.5,x1:48.5,z0:-2.8,z1:13.6};
+const AX={x0:15.1,x1:37.1,z0:21.3,z1:43.9};   // annex walls as drawn on the site plan of 22 Dec 2026
+const SITE=[[-44.99,-21.31],[35.24,-24.2],[36.07,-5.62],[49.93,-6.69],[52.47,50.93],[7.4,53.01],[7.39,22.46],[-44.73,22.35]];   // boundary from the site plan of 22 Dec 2026
+const COURT={x0:-44.45,x1:-34.4,z0:-8.2,z1:13.1};   // multi-sport court at ground level
+const RAMPN={x0:-11.6,x1:20.6,z0:-16.9,z1:-13.0}, RAMPS={x0:-11.7,x1:16.2,z0:13.3,z1:17.2};
+const POOL={x0:37.7,x1:46.6,z0:-2.2,z1:12.8};
 const PITS=[RAMPN,RAMPS,POOL];
 const rectPts=r=>[[r.x0,r.z0],[r.x1,r.z0],[r.x1,r.z1],[r.x0,r.z1]];
 const GATE_N={z0:-18.1,z1:-13.1}, GATE_S={z0:13.6,z1:17.4}, WALL_W=-45.8;
@@ -1117,16 +1144,12 @@ function shapeMesh(outer,holes,y,mat,uvf){
 const sq=h=>[[-h,-h],[h,-h],[h,h],[-h,h]];
 const satUVf=half=>(x,z)=>[(x+half)/(2*half),1-(z+half)/(2*half)];
 const tileUV=s=>(x,z)=>[x/s,z/s];
-const GSAT=new THREE.Group(), GMAP=new THREE.Group(); G.base.add(GSAT,GMAP);
+const CAMPUS_HAZE=[];
+const GSAT=new THREE.Group(), GENV=new THREE.Group(); G.base.add(GSAT,GENV); GSAT.visible=false;
 GSAT.add(shapeMesh(sq(2600),[sq(899)],-.06,MAT.earth,tileUV(22)));
+for(const m of [MAT.sat,MAT.satCore]) CAMPUS_HAZE.push(m);
 const satWide=shapeMesh(sq(900),[sq(299.5)],0,MAT.sat,satUVf(900)); GSAT.add(satWide);
 const satCore=shapeMesh(sq(300),PITS.map(rectPts),.015,MAT.satCore,satUVf(300)); GSAT.add(satCore);
-GMAP.add(shapeMesh(sq(2600),[sq(899)],-.06,MAT.mapFar,tileUV(40)));
-GMAP.add(shapeMesh(sq(900),PITS.map(rectPts),.012,MAT.mapGround,tileUV(40)));
-const parkPlane=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400).rotateX(-Math.PI/2),MAT.park); parkPlane.position.y=.022; parkPlane.receiveShadow=true; parkPlane.visible=false; GMAP.add(parkPlane);
-// streets: the hand-traced lanes now; the full 1 km network is added in start() from ctx/roads.json
-const GROADS=new THREE.Group(); G.base.add(GROADS);
-ribbon(GROADS,HANS,7.2,.05,MAT.road); ribbon(GROADS,YOG,6.0,.052,MAT.road); ribbon(GROADS,MAHA,6.2,.051,MAT.road); ribbon(GROADS,NPATH,3.0,.049,MAT.foot);
 function ribbonY(parent,pts,w,mat,uvs){   // pts: [x,y,z]
   const pos=[],uv=[],nor=[],idx=[]; let along=0;
   for(let i=0;i<pts.length;i++){
@@ -1139,29 +1162,7 @@ function ribbonY(parent,pts,w,mat,uvs){   // pts: [x,y,z]
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx);
   const m=new THREE.Mesh(g,mat); m.receiveShadow=true; parent.add(m); return m;
 }
-const ROADY={footway:.040,path:.040,steps:.040,pedestrian:.041,service:.043,living_street:.043,unclassified:.044,residential:.045,tertiary:.047,tertiary_link:.047,secondary:.049,secondary_link:.049,primary:.051,primary_link:.051,railway:.039};
-function buildRoads(list){
-  const pb=new Batch();
-  for(const r of list){
-    if(r.hand||!r.p||r.p.length<2) continue;
-    const mat=r.cls==='railway'?MAT.gravel:['footway','path','steps','pedestrian'].includes(r.cls)?MAT.foot:['primary','secondary','primary_link','secondary_link','tertiary'].includes(r.cls)?MAT.roadMain:MAT.road;
-    const y=ROADY[r.cls]??.044;
-    if(r.bridge){   // JLN Marg flyover: raised deck on piers, easing down at both ends
-      let L=0; const d=[0]; for(let i=1;i<r.p.length;i++){ L+=Math.hypot(r.p[i][0]-r.p[i-1][0],r.p[i][1]-r.p[i-1][1]); d.push(L); }
-      const pts=r.p.map((q,i)=>[q[0],y+6.5*Math.min(1,d[i]/70,(L-d[i])/70),q[1]]); ribbonY(GROADS,pts,r.w,mat,6);
-      for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1],sl=Math.hypot(b[0]-a[0],b[2]-a[2]); for(let t=0;t<sl;t+=24){ const k=t/sl, x=a[0]+(b[0]-a[0])*k, z=a[2]+(b[2]-a[2])*k, h=a[1]+(b[1]-a[1])*k; if(h>2) pb.add(CYL,MAT.concrete,x,h/2,z,.7,h,.7); } }
-      continue;
-    }
-    ribbon(GROADS,r.p,r.w,y,mat,r.cls==='railway'?8:6);
-    if(r.cls==='railway'){ for(const o of [-.75,.75]){ const off=r.p.map((q,i)=>{ const a=r.p[Math.max(0,i-1)],b=r.p[Math.min(r.p.length-1,i+1)]; let dx=b[0]-a[0],dz=b[1]-a[1]; const l=Math.hypot(dx,dz)||1; return [q[0]-dz/l*o,q[1]+dx/l*o]; }); ribbon(GROADS,off,.12,y+.02,MAT.steel); } }
-    if(['primary','secondary'].includes(r.cls)&&r.w>=8){ // lane dashes
-      for(let i=0;i<r.p.length-1;i++){ const a=r.p[i],b=r.p[i+1],sl=Math.hypot(b[0]-a[0],b[1]-a[1]),ry=Math.atan2(b[0]-a[0],b[1]-a[1]); for(let t=2;t<sl-2;t+=9){ const k=t/sl; pb.add(BOX,MAT.dashW,a[0]+(b[0]-a[0])*k,y+.012,a[1]+(b[1]-a[1])*k,.15,.02,3,0,ry,0); } }
-    }
-  }
-  pb.build(GROADS);
-}
 // site surfaces per phase
-G.after.add(shapeMesh(SITE,PITS.map(rectPts),.04,MAT.paverK,tileUV(7)));
 G.before.add(shapeMesh(SITE,[],.045,MAT.dry,tileUV(14)));
 G.now.add(shapeMesh(SITE,[],.045,MAT.earth,tileUV(12)));
 
@@ -1171,339 +1172,22 @@ function part(yb){ const g=new THREE.Group(); const p={g,yb,b:new Batch()}; G.af
 const PB=part(LV.B1), PF=[0,1,2,3].map(f=>part(LV.L0+f*FH)), PA=part(0), P4=part(ARC_TOP), PR=part(LV.RF);
 const pf=f=>PF[f].b;
 
-/* ---------------- facade helpers for these blocks ---------------- */
-// window band + slab edge along one face, for one floor (inner wall behind the fin screens)
-function bandFloor(b,fc,a0,a1,y0,o={}){
-  const L=a1-a0, am=(a0+a1)/2;
-  fplane(b,MAT.pane,fc,am,y0+(o.sill||.85)+(o.h||2.3)/2,.04,L-.3,o.h||2.3);
-  fbox(b,MAT.sandDk,fc,am,y0+.12,.08,L,.34,.16);
-}
-// GRC tree column (GRC intent drawing, 7 Dec 2026): a 12-sided shaft, 1.06 m across at the foot and 0.73 m at the top,
-// rises 11.18 m and then flares over 2.46 m into a fan (half a dodecagon, 4.78 m wide, 2.41 m out from the shaft centre
-// and 0.6 m back) that carries the projecting fourth-floor slab. Neighbouring fans meet to make the arches.
-const FAN_MAIN=[[2.39,.65],[1.76,1.76],[.64,2.41],[-.64,2.41],[-1.76,1.76],[-2.39,.65],[-2.39,-.6],[-.63,-.6],[-.16,-.6],[.16,-.6],[.63,-.6],[2.39,-.6]];
-const FAN_ANX=FAN_MAIN.map(([u,v])=>[u*.9,v>0?v*.83:v*.92]);
-const flareF=s=>1-Math.sqrt(Math.max(0,1-s*s));
-class Loft{
-  constructor(){ this.p=[]; this.n=[]; this.i=[]; }
-  mesh(mat){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3)); g.setIndex(this.i);
-    const m=new THREE.Mesh(g,mat); m.castShadow=true; m.receiveShadow=true; return m; }
-}
-// o = outward unit vector (ox,oz); the fan's flat back faces the building
-function treeColumn(L,x,z,ox,oz,c){
-  const ax=-oz, az=ox, rings=[0,.4];
-  for(let y=3;y<c.h0-.5;y+=3) rings.push(y);
-  rings.push(c.h0); const NF=20; for(let i=1;i<=NF;i++) rings.push(c.h0+(c.H-c.h0)*i/NF);
-  const P=(k,y)=>{ const a=(15+30*(k%12))*Math.PI/180, R=c.R0+(c.R1-c.R0)*Math.min(1,y/c.h0), f=flareF(y>c.h0?(y-c.h0)/(c.H-c.h0):0), F=c.fan[k%12];
-    const u=R*Math.cos(a)*(1-f)+F[0]*f, v=R*Math.sin(a)*(1-f)+F[1]*f; return [x+u*ax+v*ox,c.y0+y,z+u*az+v*oz]; };
-  for(let k=0;k<12;k++){
-    const base=L.p.length/3;
-    rings.forEach((y,r)=>{
-      const a=P(k,y), b=P(k+1,y), yA=rings[Math.max(0,r-1)], yB=rings[Math.min(rings.length-1,r+1)];
-      const m0=P(k,yA), m1=P(k,yB), n0=P(k+1,yA), n1=P(k+1,yB);
-      const tv=[m1[0]+n1[0]-m0[0]-n0[0],m1[1]+n1[1]-m0[1]-n0[1],m1[2]+n1[2]-m0[2]-n0[2]], th=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
-      let nx=th[1]*tv[2]-th[2]*tv[1], ny=th[2]*tv[0]-th[0]*tv[2], nz=th[0]*tv[1]-th[1]*tv[0]; const l=Math.hypot(nx,ny,nz)||1;
-      L.p.push(...a,...b); L.n.push(nx/l,ny/l,nz/l,nx/l,ny/l,nz/l);
-      if(r>0){ const q=base+2*r; L.i.push(q-2,q-1,q+1,q-2,q+1,q); }
-    });
-  }
-}
-// half-arch springing from a corner pier: a curved bracket that grows w metres into the bay (direction along) over the flare height
-function flareBracket(L,x,z,ax,az,ox,oz,w,depth,y0,y1){
-  const N=16, P=(s,side)=>{ const u=w*flareF(s), v=side*depth/2; return [x+u*ax+v*ox,y0+(y1-y0)*s,z+u*az+v*oz]; };
-  // push a quad (four points in order round it) facing along nrm, fixing the winding so it faces outward
-  const quad=(a,b,c,d,nrm)=>{ const i0=L.p.length/3; for(const q of [a,b,c,d]){ L.p.push(...q); L.n.push(...nrm); }
-    const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]], cr=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];
-    if(cr[0]*nrm[0]+cr[1]*nrm[1]+cr[2]*nrm[2]>=0) L.i.push(i0,i0+1,i0+2,i0,i0+2,i0+3); else L.i.push(i0,i0+2,i0+1,i0,i0+3,i0+2); };
-  for(let i=1;i<=N;i++){
-    const s0=(i-1)/N, s1=i/N, sm=(s0+s1)/2, k=w*(sm/Math.sqrt(Math.max(1e-4,1-sm*sm)))/(y1-y0), l=Math.hypot(1,k);
-    quad(P(s0,-1),P(s0,1),P(s1,1),P(s1,-1),[ax/l,-k/l,az/l]);                       // curved underside, into the bay and down
-    for(const side of [-1,1]){ const e=[x+side*depth/2*ox,0,z+side*depth/2*oz]; const B=(s)=>[e[0],y0+(y1-y0)*s,e[2]];
-      quad(B(s0),P(s0,side),P(s1,side),B(s1),[ox*side,0,oz*side]); }
-  }
-}
-// tall window across the ground and first floors, split per floor so each floor can be hidden on its own
-function tallWin(fc,a,w,y0,y1,mull=1){
-  for(let f=0;f<2;f++){
-    const b=pf(f), fy0=LV.L0+f*FH, fy1=fy0+FH, s0=Math.max(y0,fy0), s1=Math.min(y1,fy1); if(s1<=s0) continue;
-    const h=s1-s0, ym=(s0+s1)/2;
-    fplane(b,MAT.darkGlass,fc,a,ym,.03,w,h);
-    for(const e of [-1,1]) fbox(b,MAT.sandLt,fc,a+e*(w/2+.1),ym,.16,.2,h,.32);        // deep stone reveals
-    for(let i=1;i<mull;i++) fbox(b,MAT.bronze,fc,a-w/2+w*i/mull,ym,.06,.05,h,.06);
-    if(s0===y0){ fbox(b,MAT.sandLt,fc,a,y0-.08,.16,w+.4,.16,.36); fbox(b,MAT.bronze,fc,a,y0+.03,.06,w,.06,.06); }
-    if(s1===y1){ fbox(b,MAT.sandLt,fc,a,y1+.1,.16,w+.4,.2,.32); fbox(b,MAT.bronze,fc,a,y1-.03,.06,w,.06,.06); }
-    if(f===1&&s0===fy0) fbox(b,MAT.bronze,fc,a,fy0+.2,.05,w,.55,.06);                // spandrel at the first-floor slab
-  }
-}
-// vertical timber fins between two along-positions on one face, from y0 to y1, split at the third floor
-function finRun(fc,a0,a1,d,y0,y1,skip){
-  const n=Math.max(1,Math.round((a1-a0)/.41));
-  for(let i=0;i<=n;i++){ const a=a0+(a1-a0)*i/n; if(skip&&skip(a)) continue;
-    for(const [b,s0,s1] of [[pf(2),y0,Math.min(y1,LV.L3)],[pf(3),Math.max(y0,LV.L3),y1]]) if(s1>s0) fbox(b,MAT.wood,fc,a,(s0+s1)/2,d,.13,s1-s0,.3);
-  }
-}
-// black metal railing along one face: rails, posts and close bars
-function railing(b,fc,a0,a1,y,d){
-  const am=(a0+a1)/2, L=a1-a0;
-  fbox(b,MAT.blk,fc,am,y+1.08,d,L,.05,.06); fbox(b,MAT.blk,fc,am,y+.1,d,L,.04,.04);
-  for(let a=a0+.06;a<a1;a+=.12) fbox(b,MAT.blk,fc,a,y+.59,d,.018,.98,.018);
-}
-// fourth floor: glazed rooms set back behind a deep balcony, slender fins and a black railing on the slab edge,
-// under a roof slab of the same size; a warm LED line runs under the fourth-floor slab edge
-function topFloorK(b,r,S,Gb){
-  b.bb(MAT.grc,S.x0,SLAB4,S.z0,S.x1,LV.L4,S.z1);
-  for(const [x0,z0,x1,z1] of [[S.x0+.25,S.z0+.25,S.x1-.25,S.z0+.3],[S.x0+.25,S.z1-.3,S.x1-.25,S.z1-.25],[S.x0+.25,S.z0+.25,S.x0+.3,S.z1-.25],[S.x1-.3,S.z0+.25,S.x1-.25,S.z1-.25]]) b.bb(MAT.led,x0,SLAB4-.03,z0,x1,SLAB4,z1);
-  const y0=LV.L4, y1=LV.RF-.45, H=y1-y0;
-  b.bb(MAT.sandDk,Gb.x0+.25,y0,Gb.z0+.25,Gb.x1-.25,y1,Gb.z1-.25);
-  for(const fc of [face('-x',Gb.x0,Gb.z0,Gb.z1),face('+x',Gb.x1,Gb.z0,Gb.z1),face('-z',Gb.z0,Gb.x0,Gb.x1),face('+z',Gb.z1,Gb.x0,Gb.x1)]) curtain(()=>b,fc,fc.a0,fc.a1,y0,H,1,1.6);
-  for(const fc of [face('-x',S.x0,S.z0,S.z1),face('+x',S.x1,S.z0,S.z1),face('-z',S.z0,S.x0,S.x1),face('+z',S.z1,S.x0,S.x1)]){
-    const L=fc.a1-fc.a0, n=Math.round(L/(L>45?.8:.9));
-    for(let i=1;i<n;i++) fbox(b,MAT.grc,fc,fc.a0+L*i/n,y0+H/2,-.3,.2,H,.45);
-    railing(b,fc,fc.a0+.75,fc.a1-.75,y0,-.75);
-  }
-  r.bb(MAT.grc,S.x0,y1,S.z0,S.x1,LV.RF,S.z1);
-  r.bb(MAT.roofK,S.x0+.3,LV.RF,S.z0+.3,S.x1-.3,LV.RF+.02,S.z1-.3);
-}
+/* ---------------- the finished campus ----------------
+   Built in Blender from the school's physical scale model and the drawings, lit there with real skies (Cycles),
+   and loaded here with that light stored in it: campus/campus.js reads campus/campus.json. */
+const GND=new THREE.Group(); G.after.add(GND);
+const CAMPUS=KGKCampus({THREE,LITE,MAXANI,scene,renderer,STYLE,gnd:GND,env:GENV,partGroup:{PB:PB.g,PF0:PF[0].g,PF1:PF[1].g,PF2:PF[2].g,PF3:PF[3].g,PA:PA.g,P4:P4.g,PR:PR.g,GND}});
+CAMPUS_HAZE.forEach(m=>CAMPUS.hazeRT(m));
+const ROOMS=KGKRooms({THREE,LITE,MAXANI,scene,renderer,U:CAMPUS.U,ground:PF[0].g,gates:[CAMPUS.gateDoor]});   // the furnished floors, doors, lifts, people and the walkable map
 
-/* ---------------- main block ---------------- */
-// From the 28 Sep 2026 facade set and the GRC intent drawing: ground and first floors are solid walls with tall
-// double-height windows; the second and third floors cantilever 1.5 m out and are wrapped in timber fins; the fourth
-// floor sits back under two deep slabs. Four GRC tree columns carry the fourth-floor slab across the front.
-const UP={x0:ARC_X+1.25,x1:MB.x1+1.2,z0:MB.z0-1.5,z1:MB.z1+1.5};
-const FINX=ARC_X+.87, LOG={z0:COLZ[1],z1:COLZ[2],x1:-24.3};   // fin screen line; centre-bay loggia glazed 6.2 m back
-{
-  const b=PB.b;
-  b.bb(MAT.concrete,MB.x0,LV.B1,MB.z0,MB.x1,0,MB.z1);
-  for(const fc of [face('-z',MB.z0),face('+z',MB.z1)]) { fplane(b,MAT.door,fc,12,LV.B1+1.5,.03,10.5,2.9); fplane(b,MAT.pane,fc,0,LV.B1+1.5,.03,7,2.4); }
-  b.bb(MAT.granite,MB.x0-.2,0,MB.z0-.2,MB.x1+.2,LV.L0,MB.z1+.2);
-  // ground and first floors
-  for(let f=0;f<2;f++){
-    const y0=LV.L0+f*FH, y1=y0+FH, fb=pf(f);
-    fb.bb(MAT.sand,MB.x0,y0,MB.z0,MB.x1,y1,PORCH.z0);
-    fb.bb(MAT.sand,MB.x0,y0,PORCH.z1,MB.x1,y1,MB.z1);
-    fb.bb(MAT.sand,PORCH.x1,y0,PORCH.z0,MB.x1,y1,PORCH.z1);
-  }
-  // long sides: 20 tall windows, 1.35 x 5.25 m on a 2.72 m rhythm, 0.8 m above the ground floor
-  for(let i=0;i<20;i++){ const x=.025+(i-9.5)*2.72; tallWin(face('-z',MB.z0),x,1.35,LV.L0+.8,LV.L0+6.05,2); tallWin(face('+z',MB.z1),x,1.35,LV.L0+.8,LV.L0+6.05,2); }
-  // front corners beside the porch
-  const fw=face('-x',MB.x0);
-  tallWin(fw,(MB.z0+PORCH.z0)/2,1.8,LV.L0+.5,LV.L0+6.2,2); tallWin(fw,(PORCH.z1+MB.z1)/2,1.8,LV.L0+.5,LV.L0+6.2,2);
-  // back: a double-height glazed entrance between two pairs of tall windows
-  const bw=face('+x',MB.x1), zc=(MB.z0+MB.z1)/2;
-  for(const d of [-10.4,-7.6,7.6,10.4]) tallWin(bw,zc+d,1.78,LV.L0+.55,LV.L0+6.4,2);
-  curtain(f=>pf(f),bw,zc-3.95,zc+3.95,LV.L0,3.2,2,1.32);
-  for(let i=0;i<4;i++) fplane(pf(0),MAT.door,bw,zc-1.8+i*1.2,LV.L0+1.3,.09,1.1,2.6);
-  // double-height entry porch: glazed back wall, entrance doors, stone floor
-  const pb=pf(0), pw=face('-x',PORCH.x1);
-  curtain(f=>pf(f),pw,PORCH.z0+.2,PORCH.z1-.2,LV.L0,FH,2,1.4);
-  for(let i=0;i<4;i++) fplane(pb,MAT.door,pw,-2.4+i*1.6,LV.L0+1.35,.08,1.5,2.7);
-  fbox(pb,MAT.blk,pw,0,LV.L0+2.85,.5,7.2,.18,1.0);
-  // stone forecourt in front of the building, under the columns, with steps to the drives
-  pb.bb(MAT.granite,-32.6,0,MB.z0,MB.x0,LV.L0,MB.z1);
-  pb.bb(MAT.granite,PORCH.x0,0,PORCH.z0,PORCH.x1,LV.L0,PORCH.z1);
-  for(let i=1;i<=3;i++){ const h=LV.L0*(1-i/4); pb.bb(MAT.granite,-32.6,0,MB.z0-i*.32,MB.x0,h,MB.z0-(i-1)*.32); pb.bb(MAT.granite,-32.6,0,MB.z1+(i-1)*.32,MB.x0,h,MB.z1+i*.32); }
-  // second and third floors: the cantilevered box (minus the centre loggia), its window bands, and the slab edge
-  const X0=UP.x0+.35, X1=UP.x1-.35, Z0=UP.z0+.35, Z1=UP.z1-.35;
-  for(const [fb,y0,y1] of [[pf(2),LV.L2,LV.L3],[pf(3),LV.L3,SLAB4]]){
-    fb.bb(MAT.sand,LOG.x1,y0,Z0,X1,y1,Z1); fb.bb(MAT.sand,X0,y0,Z0,LOG.x1,y1,LOG.z0); fb.bb(MAT.sand,X0,y0,LOG.z1,LOG.x1,y1,Z1);
-  }
-  pf(2).bb(MAT.grc,FINX-.2,LV.L2-.45,UP.z0-.2,UP.x1+.2,LV.L2+.45,UP.z1+.2);
-  const band=(fc,a0,a1,y0,h)=>{ const fb=y0<LV.L3?pf(2):pf(3); fplane(fb,MAT.darkGlass,fc,(a0+a1)/2,y0+h/2,.02,a1-a0,h); fbox(fb,MAT.bronze,fc,(a0+a1)/2,y0-.03,.05,a1-a0,.06,.08); fbox(fb,MAT.bronze,fc,(a0+a1)/2,y0+h+.03,.05,a1-a0,.06,.08); };
-  band(face('-z',Z0),-21.67,26.46,LV.L2+.8,2.4); band(face('-z',Z0),-21.67,15.44,LV.L3+.8,1.9);
-  band(face('+z',Z1),-21.67,27.06,LV.L2+.8,2.4); band(face('+z',Z1),-17.99,27.06,LV.L3+.8,1.9);
-  for(const [a0,a1] of [[Z0+.6,LOG.z0-.4],[LOG.z1+.4,Z1-.6]]){ band(face('-x',X0),a0,a1,LV.L2+.8,2.4); band(face('-x',X0),a0,a1,LV.L3+.8,1.9); }
-  band(face('+x',X1),zc-4.85,zc+4.85,LV.L2+.8,2.4); band(face('+x',X1),zc-4.85,zc+4.85,LV.L3+.8,1.9);
-  // timber fin screen (131 mm fins at about 410 mm) on all four sides; at the front it sits just behind the columns
-  const top=SLAB4, bot=LV.L2+.45;
-  finRun(face('-z',UP.z0),UP.x0+1.1,UP.x1,0,bot,top); finRun(face('+z',UP.z1),UP.x0+1.1,UP.x1,0,bot,top);
-  finRun(face('+x',UP.x1),UP.z0+.2,UP.z1-.2,0,bot,top);
-  finRun(face('-x',FINX),UP.z0+1.0,UP.z1-1.0,0,bot,top,a=>a>LOG.z0+.1&&a<LOG.z1-.1);
-  // centre-bay loggia: deep glazed wall, side walls, railing on the slab edge, and the lit logo panel under the arch
-  curtain(f=>pf(f+2),face('-x',LOG.x1),LOG.z0+.15,LOG.z1-.15,LV.L2+.45,(SLAB4-LV.L2-.45)/2,2,1.2);
-  for(const z of [LOG.z0,LOG.z1]) pf(2).bb(MAT.sand,FINX,LV.L2+.45,z-.15,LOG.x1,LV.L3,z+.15), pf(3).bb(MAT.sand,FINX,LV.L3,z-.15,LOG.x1,SLAB4,z+.15);
-  railing(pf(2),face('-x',FINX),LOG.z0+.15,LOG.z1-.15,LV.L2+.45,-.1);
-  pf(3).bb(MAT.grc,FINX-.05,12.95,LOG.z0,FINX+.3,SLAB4,LOG.z1);
-  // tree columns, corner piers with half arches
-  const LC=new Loft(), C={y0:LV.L0,H:GRCH,h0:GRCH-2.46,R0:.55,R1:.38,fan:FAN_MAIN};
-  for(const z of COLZ){ treeColumn(LC,ARC_X,z,-1,0,C); PA.b.add(CYL,MAT.sandDk,ARC_X,LV.L0+.06,z,.68,.12,.68); }
-  for(const [z0,z1,dir] of [[UP.z0,UP.z0+.9,1],[UP.z1-.9,UP.z1,-1]]){
-    PA.b.bb(MAT.grc,ARC_X-.45,LV.L0,z0,UP.x0+.35,SLAB4,z1);
-    flareBracket(LC,(ARC_X-.45+UP.x0+.35)/2,dir>0?z1:z0,0,dir,1,0,1.55,UP.x0+.35-ARC_X+.45,LV.L0+C.h0,SLAB4);
-  }
-  PA.g.add(LC.mesh(MAT.grc));
-  // fourth floor and roof
-  topFloorK(P4.b,PR.b,{x0:ARC_X-2.8,x1:UP.x1+2.45,z0:MB.z0-3.65,z1:MB.z1+3.65},{x0:ARC_X,x1:UP.x1,z0:UP.z0,z1:UP.z1});
-}
-
-/* ---------------- annex block ---------------- */
-// The annex elevations show the same language: tree columns on all four sides with timber fins filling every bay
-// from the ground up, and the same fourth floor under deep slabs.
-{
-  for(let f=0;f<4;f++){
-    const y0=LV.L0+f*FH, fb=pf(f);
-    fb.bb(MAT.sand,AX.x0,y0,AX.z0,AX.x1,y0+FH,AX.z1);
-    for(const fc of [face('-z',AX.z0,AX.x0,AX.x1),face('+z',AX.z1,AX.x0,AX.x1),face('-x',AX.x0,AX.z0,AX.z1),face('+x',AX.x1,AX.z0,AX.z1)]) bandFloor(fb,fc,fc.a0+.5,fc.a1-.5,y0);
-  }
-  PB.b.bb(MAT.granite,AX.x0-2,0,AX.z0-2,AX.x1+2,LV.L0,AX.z1+2);
-  fplane(pf(0),MAT.door,face('-x',AX.x0),34.5,LV.L0+1.4,.1,3.4,2.8);
-  const off=1.5, LC=new Loft(), C={y0:LV.L0,H:GRCH,h0:GRCH-2.3,R0:.47,R1:.33,fan:FAN_ANX};
-  const sides=[['-x',AX.x0,AX.z0,AX.z1,-1,0],['+x',AX.x1,AX.z0,AX.z1,1,0],['-z',AX.z0,AX.x0,AX.x1,0,-1],['+z',AX.z1,AX.x0,AX.x1,0,1]];
-  for(const [n,c,a0,a1,ox,oz] of sides){
-    const p=(a1-a0)/5, cl=c+(n[0]==='+'?1:-1)*off, fl=c+(n[0]==='+'?1:-1)*(off-.85);
-    for(let i=1;i<5;i++){ const a=a0+p*i, [x,z]=n[1]==='x'?[cl,a]:[a,cl]; treeColumn(LC,x,z,ox,oz,C); PA.b.add(CYL,MAT.sandDk,x,LV.L0+.06,z,.6,.12,.6); }
-    // fins from the ground up in every bay (split per floor), clear of the entrance door on the west side
-    const fc=face(n,fl), nf=Math.round((a1-a0+2*off-1.2)/.41);
-    for(let i=0;i<=nf;i++){ const a=a0-off+.6+(a1-a0+2*off-1.2)*i/nf, door=n==='-x'&&a>32.6&&a<36.4;
-      for(let f=0;f<4;f++){ const s0=Math.max(LV.L0+f*FH,door&&f===0?LV.L0+3.3:0), s1=f===3?SLAB4:LV.L0+(f+1)*FH; if(s1>s0) fbox(pf(f),MAT.wood,fc,a,(s0+s1)/2,0,.13,s1-s0,.3); }
-    }
-  }
-  // corner piers with half arches into both neighbouring bays
-  for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
-    const x=(sx<0?AX.x0:AX.x1)+sx*off, z=(sz<0?AX.z0:AX.z1)+sz*off;
-    PA.b.bb(MAT.grc,x-.5,LV.L0,z-.5,x+.5,SLAB4,z+.5);
-    flareBracket(LC,x,z-sz*.5,0,-sz,1,0,1.3,1,LV.L0+C.h0,SLAB4);
-    flareBracket(LC,x-sx*.5,z,-sx,0,0,1,1.3,1,LV.L0+C.h0,SLAB4);
-  }
-  PA.g.add(LC.mesh(MAT.grc));
-  const e=off+2.4;
-  topFloorK(P4.b,PR.b,{x0:AX.x0-e,x1:AX.x1+e,z0:AX.z0-e,z1:AX.z1+e},{x0:AX.x0-.9,x1:AX.x1+.9,z0:AX.z0-.9,z1:AX.z1+.9});
-}
-
-/* ---------------- multi-sport court (ground level) and basement ramps ---------------- */
-{
-  const b=BB.after, y=LV.B1;
-  const ct=new THREE.Mesh(new THREE.PlaneGeometry(COURT.x1-COURT.x0,COURT.z1-COURT.z0),MAT.courtK); ct.rotation.x=-Math.PI/2; ct.position.set((COURT.x0+COURT.x1)/2,.075,(COURT.z0+COURT.z1)/2); ct.receiveShadow=true; G.after.add(ct);
-  // 3 m mesh fence round the court, with a gate on the building side
-  const fz=(z0,z1,x)=>{ for(let z=z0;z<=z1+1e-6;z+=2.5) b.bb(MAT.blk,x-.05,0,z-.05,x+.05,3.0,z+.05); b.bb(MAT.mesh,x-.02,.05,z0,x+.02,3.0,z1); b.bb(MAT.blk,x-.05,2.95,z0,x+.05,3.05,z1); };
-  const fx=(x0,x1,z)=>{ for(let x=x0;x<=x1+1e-6;x+=2.8) b.bb(MAT.blk,x-.05,0,z-.05,x+.05,3.0,z+.05); b.bb(MAT.mesh,x0,.05,z-.02,x1,3.0,z+.02); b.bb(MAT.blk,x0,2.95,z-.05,x1,3.05,z+.05); };
-  fz(COURT.z0,COURT.z1,COURT.x0); fx(COURT.x0,COURT.x1,COURT.z0); fx(COURT.x0,COURT.x1,COURT.z1);
-  fz(COURT.z0,1.0,COURT.x1); fz(4.0,COURT.z1,COURT.x1);
-  // basketball posts at both short ends, centred on the court
-  const xc=(COURT.x0+COURT.x1)/2;
-  for(const [z,s] of [[COURT.z0+.6,1],[COURT.z1-.6,-1]]){ b.bb(MAT.blk,xc-.09,0,z-.09,xc+.09,3.3,z+.09); rod(b,MAT.blk,[xc,3.1,z],[xc,3.3,z+s*.9],.06); b.bb(MAT.whiteWall,xc-.9,2.75,z+s*.95-.03,xc+.9,3.8,z+s*.95+.03); b.add(CYL,MAT.orange,xc,3.05,z+s*1.25,.23,.03,.23); }
-  // ramps down to the basement on both long sides
-  for(const [R,s] of [[RAMPN,-1],[RAMPS,1]]){
-    const zc=(R.z0+R.z1)/2, w=R.z1-R.z0, xm=6.0;
-    slab(b,MAT.asphalt,[R.x0,0.02,zc],[xm,y+.02,zc],w,.25);
-    b.bb(MAT.asphalt,xm,y-.23,R.z0,R.x1,y+.02,R.z1);
-    const zo=s<0?R.z0:R.z1;
-    b.bb(MAT.sandDk,R.x0,y,s<0?zo-.3:zo,R.x1+.3,.15,s<0?zo:zo+.3);
-    b.bb(MAT.sandDk,R.x1,y,R.z0,R.x1+.3,.15,R.z1);
-    b.bb(MAT.canopyGlass,R.x0,.15,s<0?zo-.2:zo+.15,R.x1+.3,1.25,s<0?zo-.15:zo+.2);
-  }
-}
-
-/* ---------------- gates, guard rooms, pergolas, boundary ---------------- */
-{
-  const b=BB.after;
-  const pergola=(x0,z0,x1,z1,h)=>{
-    for(const [x,z] of [[x0+.2,z0+.2],[x1-.2,z0+.2],[x0+.2,z1-.2],[x1-.2,z1-.2],[(x0+x1)/2,z0+.2],[(x0+x1)/2,z1-.2]]) b.bb(MAT.blk,x-.12,0,z-.12,x+.12,h,z+.12);
-    b.bb(MAT.blk,x0,h,z0,x1,h+.35,z0+.25); b.bb(MAT.blk,x0,h,z1-.25,x1,h+.35,z1); b.bb(MAT.blk,x0,h,z0,x0+.25,h+.35,z1); b.bb(MAT.blk,x1-.25,h,z0,x1,h+.35,z1);
-    for(let x=x0+.55;x<x1-.2;x+=.55) b.bb(MAT.blk,x,h+.12,z0,x+.12,h+.32,z1);
-  };
-  pergola(-45.4,-18.5,-33.2,-12.7,4.6); pergola(-45.4,13.2,-33.2,17.8,4.6);
-  // pedestrian gate: a timber pergola straddling the wall, covered in creepers (school renders)
-  { const x0=-46.9, x1=-38.6, z0=-12.3, z1=-8.5, h=3.3, R2=rng(77);
-    for(let x=x0+.25;x<=x1;x+=2.75) for(const z of [z0+.2,z1-.2]) b.bb(MAT.timber,x-.13,0,z-.13,x+.13,h,z+.13);
-    for(const z of [z0+.2,z1-.2]) b.bb(MAT.timber,x0,h,z-.12,x1,h+.32,z+.12);
-    for(let x=x0+.1;x<x1;x+=.45) b.bb(MAT.timber,x,h+.32,z0-.2,x+.09,h+.5,z1+.2);
-    for(let i=0;i<46;i++){ const x=x0+R2()*(x1-x0), z=z0-.2+R2()*(z1-z0+.4), r=.35+R2()*.45; b.add(ICO,MAT.hedge,x,h+.55+R2()*.15,z,r*1.3,r*.55,r); }
-    for(let i=0;i<10;i++){ const x=x0+.25+2.75*Math.floor(R2()*4), z=R2()<.5?z0+.2:z1-.2; b.add(ICO,MAT.hedge,x,1+R2()*2.2,z,.32,.7,.32); } }
-  // pavilion benches
-  for(let x=-43.5;x<-34;x+=2.4) b.bb(MAT.deck,x,0,-12.3,x+1.6,.45,-11.8);
-  // guard rooms
-  for(const [x0,z0,x1,z1] of [[-44.9,-21.4,-40.6,-18.6],[-44.9,18.4,-42.0,22.4]]){
-    b.bb(MAT.sand,x0,0,z0,x1,3.0,z1); b.bb(MAT.sandDk,x0-.5,3.0,z0-.5,x1+.5,3.3,z1+.5);
-    fplane(b,MAT.pane,face('-x',x0),(z0+z1)/2,1.7,.02,1.6,1.1);
-  }
-  // front wall on Hans Marg (school renders): 2.6 m wall clad in large beige stone panels with a thin coping,
-  // the lit school sign on a slightly proud panel, steel bar gates between stone-clad piers
-  const WH=2.6, PED={z0:-11.6,z1:-9.2};
-  const wallSeg=(z0,z1)=>{ b.bb(MAT.stoneK,WALL_W-.2,0,z0,WALL_W+.25,WH,z1); b.bb(MAT.stoneKdk,WALL_W-.27,WH,z0,WALL_W+.32,WH+.09,z1); b.bb(MAT.hedge,WALL_W+.3,0,z0,WALL_W+1.3,.9,z1); };
-  wallSeg(-21.5,GATE_N.z0); wallSeg(GATE_N.z1,PED.z0); wallSeg(PED.z1,GATE_S.z0); wallSeg(GATE_S.z1,22.6);
-  b.bb(MAT.stoneK,WALL_W-.3,0,-1.4,WALL_W+.2,WH,6.4);
-  b.bb(MAT.led,WALL_W-.34,.3,-1.1,WALL_W-.3,.34,6.1);                                   // linear light washing the sign
-  for(const z of [-1.0,6.0]){ b.bb(MAT.blk,WALL_W-.44,1.55,z-.07,WALL_W-.3,1.95,z+.07); b.bb(MAT.led,WALL_W-.45,1.52,z-.05,WALL_W-.31,1.55,z+.05); }
-  for(const g of [GATE_N,GATE_S,PED]){ const gh=g===PED?2.2:2.3;
-    b.bb(MAT.charcoal,WALL_W-.06,.08,g.z0,WALL_W+.06,.18,g.z1); b.bb(MAT.charcoal,WALL_W-.06,gh-.1,g.z0,WALL_W+.06,gh,g.z1);
-    for(let z=g.z0+.1;z<g.z1-.05;z+=.13) b.bb(MAT.charcoal,WALL_W-.03,.08,z,WALL_W+.03,gh,z+.035);
-    for(const z of [g.z0,g.z1]) b.bb(MAT.stoneK,WALL_W-.35,0,z-.35,WALL_W+.35,WH+.3,z+.35), b.bb(MAT.stoneKdk,WALL_W-.4,WH+.3,z-.4,WALL_W+.4,WH+.38,z+.4); }
-  // other boundary walls
-  const B=[[WALL_W,-21.5],[31.6,-23.2],[34.8,-22.2],[36.6,-19],[36.9,-5.8],[51.0,-5.8],[51.8,26.2],[51.8,57.5],[5.0,57.5],[4.6,27.2],[3.0,23.0],[-11.7,22.5],[WALL_W,22.6]];
-  wallLine(BB.base,MAT.whiteWall,B,2.3,.25);
-}
-
-/* ---------------- landscape: play and learning zones from the site plan ---------------- */
-{
-  const b=BB.after, L=.06;
-  // drives and makers street
-  rectG(G.after,-45.6,-18.1,-11.7,-13.1,L,MAT.asphalt,6); rectG(G.after,-45.6,13.6,-11.7,17.5,L,MAT.asphalt,6);
-  rectG(G.after,-33,17.6,15,22.3,L+.004,MAT.street,5);
-  rectG(G.after,-33,-21.3,30,-17.3,L+.003,MAT.street,5);
-  // lawns and planting strips
-  // school-bus loop round the annex (plot assumed to run to Z≈57.5 for it) and the lane past the back door
-  rectG(G.after,5.2,22.6,12.9,55.2,L+.002,MAT.road,6); rectG(G.after,5.2,48.9,51.6,55.2,L+.002,MAT.road,6); rectG(G.after,41.3,16.9,45.9,55.2,L+.002,MAT.road,6);
-  rectG(G.after,28.2,16.9,45.9,19.6,L+.002,MAT.road,6); rectG(G.after,28.2,-21.3,32.6,19.6,L+.002,MAT.road,6);
-  // bus drop-off bay at the back door, beside the pool
-  { const x0=28.4,x1=32.4,z0=-3.2,z1=7.2; for(const [a0,b0,a1,b1] of [[x0,z0,x1,z0+.15],[x0,z1-.15,x1,z1],[x0,z0,x0+.15,z1],[x1-.15,z0,x1,z1]]) b.bb(MAT.yellow,a0,L+.004,b0,a1,L+.02,b1);
-    for(let z=z0+.6;z<z1-.4;z+=1.2) b.add(BOX,MAT.yellow,(x0+x1)/2,L+.012,z,3.6,.016,.12,0,Math.PI/4,0); }
-  rectG(G.after,32.4,-17.6,36.6,-4.6,L+.005,MAT.lawn,8);
-  // planting strips from the site plan: north boundary, east boundary, south boundary of the lobe
-  G.after.add(shapeMesh([[-44.6,-21.3],[30.6,-23.0],[30.6,-21.95],[-44.6,-20.25]],[],L+.006,MAT.lawn,tileUV(8)));
-  rectG(G.after,51.0,-5.6,51.7,48.6,L+.006,MAT.lawn,8); rectG(G.after,5.2,55.4,51.6,57.3,L+.006,MAT.lawn,8);
-  rectG(G.after,-33,21.55,-12,22.45,L+.006,MAT.lawn,8);
-  b.bb(MAT.hedge,51.05,0,-5.5,51.65,.8,48.5); b.bb(MAT.hedge,35.6,0,16.15,41.2,.7,16.6);
-  // herb garden: raised wooden beds
-  for(let x=18.6;x<=25.9;x+=2.4) { b.bb(MAT.deck,x,0,-17.3,x+1.4,.55,-13.4); b.bb(MAT.hedge,x+.1,.55,-17.2,x+1.3,.8,-13.5); }
-  // traffic-learning track
-  { const pts=[]; for(let i=0;i<=48;i++){ const t=i/48*Math.PI*2; pts.push([34.6+1.7*Math.cos(t),-11.5+5.2*Math.sin(t)]); } ribbon(G.after,pts,1.6,L+.01,MAT.track,6);
-    for(const [x,z] of [[32.6,-15.4],[36.3,-7.6]]){ rod(b,MAT.blk,[x,0,z],[x,2.4,z],.05); b.bb(MAT.blk,x-.15,2.0,z-.15,x+.15,2.7,z+.15); b.add(HEAD,MAT.play3,x+.17,2.55,z,.08,.08,.08); b.add(HEAD,MAT.play1,x+.17,2.35,z,.08,.08,.08); b.add(HEAD,MAT.play2,x+.17,2.15,z,.08,.08,.08); } }
-  // sand play, mud kitchen, water play and sensory trail along the north boundary
-  rectG(G.after,10,-23,30,-21.3,L+.008,MAT.mound,4);
-  for(let x=12;x<28;x+=4) b.bb(MAT.deck,x,0,-22.6,x+1.8,.9,-22);
-  // swimming pool with wooden deck
-  G.after.add(shapeMesh(rectPts({x0:35.6,x1:51.3,z0:-5.6,z1:16.1}),[rectPts(POOL)],L+.004,MAT.deck,tileUV(3)));
-  b.bb(MAT.whiteWall,38.3,-1.4,-3.0,48.7,.1,-2.8); b.bb(MAT.whiteWall,38.3,-1.4,13.6,48.7,.1,13.8); b.bb(MAT.whiteWall,38.3,-1.4,-3.0,38.5,.1,13.8); b.bb(MAT.whiteWall,48.5,-1.4,-3.0,48.7,.1,13.8);
-  { const w=new THREE.Mesh(new THREE.PlaneGeometry(10,16.4),MAT.water); w.rotation.x=-Math.PI/2; w.position.set(43.5,-.12,5.4); G.after.add(w);
-    const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,16.4),MAT.navy); fl.rotation.x=-Math.PI/2; fl.position.set(43.5,-1.38,5.4); G.after.add(fl);
-    for(const x of [41,43.5,46]) b.bb(MAT.whiteWall,x-.06,-1.37,-2.6,x+.06,-1.36,13.4); }
-  // stepped seating facing the pool, monkey bars
-  for(let i=0;i<4;i++) b.bb(MAT.granite,33.8,0,-2.8,36.3-i*.62,.45*(i+1),11.7);
-  for(let z=12.2;z<=14.6;z+=.4){ rod(b,MAT.play1,[34.2,0,z],[34.2,2.1,z],.035); rod(b,MAT.play1,[35.8,0,z],[35.8,2.1,z],.035); rod(b,MAT.play3,[34.2,2.1,z],[35.8,2.1,z],.03); }
-  // pool pump room, open play with a star climbing frame
-  b.bb(MAT.sand,46.2,0,16.4,51.0,2.9,19.4); b.bb(MAT.sandDk,46.0,2.9,16.2,51.2,3.1,19.6);
-  rectG(G.after,46.2,20.0,51.0,48.6,L+.006,MAT.epdmK,7);
-  for(let i=0;i<4;i++){ const a=i*Math.PI/4; rod(b,MAT.play3,[48.6-Math.cos(a)*2.1,.1,26-Math.sin(a)*2.1],[48.6+Math.cos(a)*2.1,2.2,26+Math.sin(a)*2.1],.07); }
-  // shaded seating plaza between the blocks: steel frame with triangular sails
-  { const x0=17.6,x1=31.4,z0=14.0,z1=20.6,h=4.4, nx=4, nz=2, dx=(x1-x0)/nx, dz=(z1-z0)/nz;
-    for(let i=0;i<=nx;i++) for(let j=0;j<=nz;j++) b.bb(MAT.blk,x0+i*dx-.1,0,z0+j*dz-.1,x0+i*dx+.1,h,z0+j*dz+.1);
-    const sail=new THREE.BufferGeometry(), pos=[];
-    for(let i=0;i<nx;i++) for(let j=0;j<nz;j++){ const ax=x0+i*dx, az=z0+j*dz, f=(i+j)%2; const A=[ax,h+(f?.6:0),az],Bp=[ax+dx,h+(f?0:.6),az],C=[ax+dx,h+(f?.6:0),az+dz],D=[ax,h+(f?0:.6),az+dz]; pos.push(...A,...Bp,...C); }
-    sail.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); sail.computeVertexNormals();
-    const sm=new THREE.Mesh(sail,MAT.sail); sm.castShadow=true; G.after.add(sm);
-    for(let x=19;x<31;x+=3.2) for(const z of [15.4,18.9]){ b.bb(MAT.deck,x-1.1,.4,z-.3,x+1.1,.47,z+.3); b.bb(MAT.blk,x-1,0,z-.25,x-.9,.4,z+.25); b.bb(MAT.blk,x+.9,0,z-.25,x+1,.4,z+.25); } }
-  // yellow climbing and play wall beside the annex
-  { const x=50.7; b.bb(MAT.yellow,x-.15,0,32,x+.15,2.8,44);
-    for(let z=32.6;z<44;z+=.9) for(let y=.5;y<2.6;y+=.7) b.add(HEAD,pick([MAT.play3,MAT.pink,MAT.play2,MAT.navy]),x-.2,y,z+R()*.3,.09,.09,.09);
-    for(let z=33;z<43;z+=3){ rod(b,MAT.blk,[x-2.6,0,z],[x-2.6,2.6,z+.8],.05); rod(b,MAT.blk,[x-2.6,2.6,z+.8],[x-.2,2.6,z+.8],.05); } }
-  // tree house in the north-east corner
-  b.bb(MAT.deck,31.8,2.6,-21.8,34.4,2.8,-19.4); b.bb(MAT.deck,32,2.8,-21.6,34.2,4.4,-19.6); b.add(CONE,MAT.oldBand,33.1,5.0,-20.6,2.0,1.2,2.0,0,Math.PI/4,0);
-  for(const [x,z] of [[32,-21.6],[34.2,-21.6],[32,-19.6],[34.2,-19.6]]) b.bb(MAT.bark,x-.08,0,z-.08,x+.08,2.6,z+.08);
-}
-
-
-/* ---------------- vehicle routes (complete phase): cars red, school buses blue ---------------- */
+/* ---------------- vehicle routes (complete phase), off by default ---------------- */
 const GROUTES=new THREE.Group(); G.after.add(GROUTES);
 {
-  const rampY=x=>x<=RAMPS.x0?.14:x>=6?LV.B1+.13:.13+LV.B1*(x-RAMPS.x0)/(6-RAMPS.x0);
+  const rampY=(x,r)=>{ const xm=r.x0+(r.x1-.3-r.x0)*.62; return x<=r.x0?.14:x>=xm?LV.B1+.13:.13+LV.B1*(x-r.x0)/(xm-r.x0); };
   const dens=pts=>{ const out=[]; for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/2)); for(let k=0;k<n;k++){ const t=k/n; out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } } out.push(pts[pts.length-1]); return out; };
-  const onRamp=(pts,zc)=>dens(pts).map(p=>[p[0],(Math.abs(p[1]-zc)<2.2&&p[0]>RAMPS.x0-.01)?rampY(p[0]):.14,p[1]]);
-  // cars: in at the south gate, down the south ramp to basement parking; out up the north ramp to the north gate
-  ribbonY(GROUTES,onRamp([[-51.5,14.4],[-45.8,14.4],[-34,14.4],[-20,15.55],[-11.7,15.55],[6,15.55],[16.5,15.55]],15.55),1.3,MAT.routeCar,1.3);
-  ribbonY(GROUTES,onRamp([[16.5,-15.15],[6,-15.15],[-11.7,-15.15],[-20,-15.15],[-34,-14.4],[-45.8,-14.4],[-51.5,-14.4]],-15.15),1.3,MAT.routeCar,1.3);
-  // buses: in at the south gate, round the annex, drop-off at the back door by the pool, out along the north side
-  const bus=[[-51.5,16.6],[-45.8,16.6],[-34,16.6],[-28,19.9],[7.4,19.9],[9.1,22.2],[9.1,52.2],[11,52.9],[42.6,52.9],[43.6,51.6],[43.6,21],[42,18.3],[33,18.3],[30.4,16],[30.4,-17],[28.6,-19.3],[-33,-19.3],[-40,-16.8],[-45.8,-16.8],[-51.5,-16.8]];
-  ribbonY(GROUTES,dens(bus).map(p=>[p[0],.16,p[1]]),1.6,MAT.routeBus,1.6);
+  const line=(pts,r)=>dens(pts).map(p=>[p[0],rampY(p[0],r),p[1]]);
+  ribbonY(GROUTES,line([[-52.6,15.9],[-45,15.9],[-30,15.5],[-11.7,15.25],[6,15.25],[15.4,15.25]],RAMPS),1.3,MAT.routeCar,1.3);
+  ribbonY(GROUTES,line([[19.8,-14.95],[8,-14.95],[-11.6,-14.95],[-26,-15.3],[-45,-15.35],[-52.6,-15.35]],RAMPN),1.3,MAT.routeCar,1.3);
 }
 
 /* ---------------- before: Merryland School (old building, traced from the marked map) ---------------- */
@@ -1553,95 +1237,29 @@ const GROUTES=new THREE.Group(); G.after.add(GROUTES);
 /* ---------------- signage ---------------- */
 const LOGO=new Image(); LOGO.src='img/kgk-logo.png';   // the school's official logo (transparent background)
 function kgkLogo(g,x,y,w){ if(!(LOGO.complete&&LOGO.naturalWidth)) return 0; const h=w*LOGO.naturalHeight/LOGO.naturalWidth; g.drawImage(LOGO,x,y,w,h); return h; }
-function buildSigns(){
-  const tex=ctex(2048,1024,(g,w,h)=>{ g.clearRect(0,0,w,h); const lh=w*LOGO.naturalHeight/Math.max(1,LOGO.naturalWidth); kgkLogo(g,0,(h-lh)/2,w); });
-  // lit (halo) letters, as in the school's renders
-  const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.3,roughness:.4,metalness:.2,emissive:new THREE.Color('#ffffff'),emissiveMap:tex,emissiveIntensity:.28});
-  STYLE.push({m:mat,real:new THREE.Color('#ffffff'),map:tex,model:new THREE.Color('#ffffff'),keepMap:true});
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(5.0,2.5),mat); s.position.set(WALL_W-.32,1.42,2.5); s.rotation.y=-Math.PI/2; G.after.add(s);
-  // logo on the panel under the centre arch, above the loggia glazing
-  const s3=s.clone(); s3.position.set(FINX-.08,13.6,(LOG.z0+LOG.z1)/2); s3.scale.set(.5,.5,.5); PF[3].g.add(s3);
-  const board=ctex(1024,512,(g,w,h)=>{ g.fillStyle='#F4F1EA'; g.fillRect(0,0,w,h); g.fillStyle='#D8402A'; g.fillRect(0,0,w,70); g.fillStyle='#fff'; g.font='600 46px "Anek Latin", Arial'; g.fillText('PROJECT SITE',30,50);
-    kgkLogo(g,40,105,460); g.fillStyle='#232823'; g.font='500 40px "Anek Latin", Arial'; g.fillText('Opening April 2027',540,190); g.fillText('Hans Marg, Malviya Nagar',540,245); g.fillText('Experience Centre',540,330); g.fillText('from 15 Jan 2027',540,385); });
-  const bm=new THREE.MeshStandardMaterial({map:board,roughness:.6}); STYLE.push({m:bm,real:new THREE.Color('#ffffff'),map:board,model:new THREE.Color('#ffffff'),keepMap:true});
-  const bd=new THREE.Mesh(new THREE.PlaneGeometry(6,3),bm); bd.position.set(WALL_W-.4,3.1,6); bd.rotation.y=-Math.PI/2; G.now.add(bd);
-  const bb=new Batch(); bb.bb(MAT.blk,WALL_W-.3,0,3.2,WALL_W-.1,4.6,3.4); bb.bb(MAT.blk,WALL_W-.3,0,8.6,WALL_W-.1,4.6,8.8); bb.build(G.now);
-}
 
-/* ---------------- trees, palms, people, cars ---------------- */
+/* ---------------- people on site before and during construction ---------------- */
 {
-  const t=TR.after;
-  for(let z=-20.6;z<=21.5;z+=2.9){ if((z>-18.6&&z<-12.6)||(z>-12.9&&z<-8.1)||(z>13.1&&z<17.9)) continue; t.cypress(-45.0+R()*.2,z,rr(7.5,10),rr(.75,.9)); }
-  for(const z of [-20.5,20.8]) t.palm(-44,z,7.5);
-  for(const [x,z] of [[-33.5,-11],[-33.5,11.8],[-33.5,-6],[-33.5,6.5]]) t.cypress(x,z,rr(8,10),.85);
-  for(let x=-40;x<=28;x+=7) t.tree(x,-21.3-(x+44.6)*.0226+.5,rr(5,7),rr(1.6,2.1));
-  for(let x=-31;x<=-14;x+=8) t.tree(x,22.0,rr(5,6.5),rr(1.6,2.1));
-  for(let x=8;x<=49;x+=6.5) t.tree(x,56.3,rr(6,8),rr(1.8,2.4));
-  for(const [x,z] of [[36.2,-7.4],[50,-4.5],[50.4,15],[36.8,15.6]]) t.palm(x,z,rr(7,8.5));
-  for(let z=22;z<=47;z+=5) t.bloom(51.35,z); t.tree(33.5,-20.2,8,3.4);
-  const tb=TR.base; for(const [x,z] of [[-47.6,-26],[-47.8,26.4]]) tb.tree(x,z,rr(7,9),rr(2.6,3.4));
-}
-const UNIF=['#F1E9DA','#F1E9DA','#F1E9DA','#E8602F','#F1E9DA'];
-{
-  const b=BB.after;
-  // students in the KGK uniform: cream with orange and red bands
-  const kid=(x,z,h)=>{ const k=h/1.6, ry=R()*6.28, cr=new THREE.Color('#EFE6D6');
-    for(const sd of [-1,1]) b.add(BOX,MAT.people,x+Math.cos(ry)*sd*.09*k,h*.24,z-Math.sin(ry)*sd*.09*k,.13*k,h*.48,.15*k,0,ry,0,'XYZ',cr);
-    b.add(CYL,MAT.people,x,h*.64,z,.2*k,h*.34,.15*k,0,ry,0,'XYZ',new THREE.Color('#F2EADC'));
-    b.add(CYL,MAT.people,x,h*.705,z,.207*k,h*.045,.157*k,0,ry,0,'XYZ',new THREE.Color('#EE8A2E'));
-    b.add(CYL,MAT.people,x,h*.665,z,.207*k,h*.04,.157*k,0,ry,0,'XYZ',new THREE.Color('#D8402A'));
-    b.add(HEAD,MAT.skin,x,h*.89,z,.11*k,.13*k,.11*k); b.add(HEAD,MAT.people,x,h*.92,z-.01,.115*k,.1*k,.115*k,0,0,0,'XYZ',new THREE.Color('#1d1a18')); };
-  for(let i=0;i<10;i++) kid(rr(-43,-34.5),rr(-6,11),rr(1.05,1.45));          // court
-  for(let i=0;i<10;i++) kid(rr(-31.8,-29.6),rr(-12,12.5),rr(1.1,1.6));        // forecourt under the arches
-  for(let i=0;i<6;i++) kid(rr(-27.8,-25),rr(-7,7),rr(1.1,1.6));               // entry porch
-  for(let i=0;i<9;i++) kid(28.8+(i%2)*.55,-1+i*.7,rr(1.0,1.35));              // queue at the bus drop-off
-  for(let i=0;i<7;i++) kid(rr(36.4,38),rr(-4,13),rr(1.05,1.4));               // pool deck
-  for(let i=0;i<8;i++) kid(rr(18.5,30.5),rr(14.5,20),rr(1.05,1.6));           // shaded plaza
-  for(let i=0;i<8;i++) kid(rr(46.8,50.2),rr(21,46),rr(1.0,1.3));              // open play
-  for(let i=0;i<6;i++) kid(rr(-25,5),rr(18.3,21.5),rr(1.1,1.6));              // makers street
-  for(const [x,z] of [[27.9,3.6],[33.2,-2.4],[-24.6,-2],[-24.6,2]]) person(b,x,z,1.68,'#3B4B6B','#2E3440');   // staff
-  person(b,-44.2,-16.5,1.72,'#3B4B6B'); person(b,-44.2,15.4,1.72,'#3B4B6B');
   const n=BB.now; for(let i=0;i<14;i++) person(n,rr(-26,26),rr(-14.5,14.5),rr(1.6,1.75),pick(['#F2B516','#E8602F','#3B4B6B','#F2B516']),'#2E3440');
   for(let i=0;i<5;i++) person(n,rr(16,38),rr(22,44),rr(1.6,1.75),pick(['#F2B516','#E8602F']),'#2E3440');
   const bf=BB.before; for(let i=0;i<12;i++) person(bf,rr(-43,-35),rr(-15,15),rr(1.0,1.5),pick(['#F4F4F0','#2A4C8C','#F4F4F0']),'#2A3A6B');
-  const cols=['#F2F2F0','#B9BCC0','#2B2E33','#8B1E22','#F2F2F0','#5F6670','#1F3A63','#E8E6E0'];
-  const along=(pts,t)=>{ let L=0; const seg=[]; for(let i=0;i<pts.length-1;i++){ const l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); seg.push(l); L+=l; } let d=t*L; for(let i=0;i<seg.length;i++){ if(d<=seg[i]){ const a=pts[i],c=pts[i+1],k=d/seg[i]; return [a[0]+(c[0]-a[0])*k,a[1]+(c[1]-a[1])*k,Math.atan2(c[0]-a[0],c[1]-a[1])]; } d-=seg[i]; } return [pts[pts.length-1][0],pts[pts.length-1][1],0]; };
-  const park=(pts,ts,side)=>{ for(const t of ts){ const [x,z,ry]=along(pts,t); car(BB.base,x+Math.cos(ry)*side,z-Math.sin(ry)*side,ry,pick(cols)); } };
-  // no parked cars on the public lanes: their real positions are unknown
-}
-
-
-/* ---------------- life on the campus (illustration): school buses and cars on the agreed routes ---------------- */
-{
-  const b=BB.after;
-  bus(b,30.4,2.0,0); bus(b,24,52.9,Math.PI/2);                                       // drop-off bay, annex loop
-  car(b,-24,15.55,Math.PI/2,'#F2F2F0'); car(b,-21,-15.15,-Math.PI/2,'#8B1E22');   // heading for / leaving the ramps
-  const b1=new Batch(); car(b1,10,15.55,Math.PI/2,'#2B2E33'); car(b1,13.5,-15.15,-Math.PI/2,'#B9BCC0'); const g1=new THREE.Group(); g1.position.y=LV.B1; b1.build(g1); G.after.add(g1);
 }
 
 /* ---------------- labels ---------------- */
 const LBL=[]; const labelsEl=$('labels');
 function label(text,x,y,z,o={}){ const el=document.createElement('div'); el.className='tag'+(o.cls?' '+o.cls:''); el.textContent=text; labelsEl.appendChild(el); LBL.push({el,p:new THREE.Vector3(x,y,z),ph:o.ph||'all',maxD:o.maxD||900,ctx:!!o.ctx}); return LBL[LBL.length-1]; }
-label('Main block · B1 + G+4',0,LV.RF+5.5,0,{cls:'new',ph:'after'});
-label('Annex block · B1 + G+4',27.25,LV.RF+5.5,34.5,{cls:'new',ph:'after'});
-label('Exit gate · vehicles out',-47,5.6,-15.6,{maxD:320,ph:'after'}); label('Main gate',-47,5.6,-15.6,{maxD:320,ph:'before'});
-label('Entry gate · vehicles in',-47,5.6,15.5,{maxD:320,ph:'after'});
-label('Cars in · down to basement parking',-9,3.2,15.5,{ph:'after',maxD:230,cls:'car'});
-label('Cars out · up from basement',-9,3.2,-15.2,{ph:'after',maxD:230,cls:'car'});
-label('School bus route',27,3.2,52.9,{ph:'after',maxD:260,cls:'bus'});
-label('Bus drop-off · back door',30.4,4.2,2,{ph:'after',maxD:220,cls:'bus'});
-label('4 GRC tree columns',ARC_X-.6,8.5,-3.25,{ph:'after',maxD:170});
-label('Multi-sport court',-38.6,4.2,2.5,{ph:'after',maxD:260});
-label('Entry porch, double height',-26.4,5.2,0,{ph:'after',maxD:120});
-label('Pavilion',-38.9,4.6,-10.8,{ph:'after',maxD:160});
-label('Swimming pool',43.5,2.6,5.4,{ph:'after',maxD:260});
-label('Stepped seating',35,3.4,4.5,{ph:'after',maxD:140});
-label('Traffic-learning track',34.6,2.6,-11.5,{ph:'after',maxD:200});
-label('Herb garden',23.8,2.4,-15.3,{ph:'after',maxD:180});
-label('Shaded seating plaza',24.5,6.6,17.3,{ph:'after',maxD:220});
-label('Makers street',-10,2,20,{ph:'after',maxD:170});
-label('Open play',48.6,3.4,26,{ph:'after',maxD:160});
-label('Play wall',50.7,4,38,{ph:'after',maxD:150});
+label('Main block · B1 + G+4',0,LV.RF+7,0,{cls:'new',ph:'after'});
+label('Annex block · B1 + G+4',26.1,LV.RF+7,32.6,{cls:'new',ph:'after'});
+label('Gate 1 · vehicles out',-46.2,4.6,-15.35,{maxD:320,ph:'after'}); label('Main gate',-47,5.6,-15.6,{maxD:320,ph:'before'});
+label('Gate 2 · vehicles in',-46.2,4.6,15.9,{maxD:320,ph:'after'}); label('Walk-in gate',-46.2,4.4,-10.4,{maxD:150,ph:'after'}); label('Gate 3',3.5,4.0,-23.4,{maxD:200,ph:'after'});
+label('Ramp down to basement parking',-1,2.6,15.3,{ph:'after',maxD:230,cls:'car'}); label('Ramp up from basement',4,2.6,-15,{ph:'after',maxD:230,cls:'car'});
+label('Tree columns and arches',ARC_X-.6,8.5,-3.25,{ph:'after',maxD:170});
+label('Multi-sport court',-39.4,4.6,2.5,{ph:'after',maxD:260});
+label('Rooftop futsal',8,LV.RF+4.6,-2.3,{ph:'after',maxD:300}); label('Urban farm',-9,LV.RF+3,10,{ph:'after',maxD:220}); label('Rooftop cricket nets',33,LV.RF+4.6,33,{ph:'after',maxD:300});
+label('Pool · shallow end',42.1,1.8,.8,{ph:'after',maxD:230}); label('Pool · deep end',42.1,1.8,8.3,{ph:'after',maxD:230}); label('Change rooms',47.2,4.4,17.6,{ph:'after',maxD:200});
+label('Traffic-learning track',31.4,2.2,-11,{ph:'after',maxD:200}); label('Sand play',29.5,1.8,-19.4,{ph:'after',maxD:150}); label('Tree house',33.4,3.6,-22,{ph:'after',maxD:150}); label('Maze',14.6,2,-19.7,{ph:'after',maxD:150});
+label('Shaded seating plaza',24,4.6,17.6,{ph:'after',maxD:220}); label('Swings and play court',45.5,5.0,33.6,{ph:'after',maxD:200}); label('Climbing dome',45.6,4.2,24.2,{ph:'after',maxD:180});
+label('Storytelling zone',11.6,2.6,48.6,{ph:'after',maxD:180}); label('DG sets',8.7,4.2,33,{ph:'after',maxD:170}); label('Creeper pergola',-39,4.6,-11,{ph:'after',maxD:150});
 label('Merryland School · old building',0,11.5,-5,{ph:'before'});
 label('Main block · first-floor roof slab being cast',0,11.6,0,{ph:'now',cls:'new'});
 label('Annex · basement roof slab',27.25,4.2,34.5,{ph:'now',cls:'new'});
@@ -1658,7 +1276,7 @@ label('Juneja Girls PG',70,11,-22,{cls:'ctx',ctx:true,maxD:360});
 label('Pooja Khattar classes',66,11,-8,{cls:'ctx',ctx:true,maxD:360});
 label('Mankameshwar Mahadev Mandir',101.7,8,33.6,{cls:'place worship',maxD:520});
 const GAUGE=new THREE.Group(); G.after.add(GAUGE);
-{ const gx=-29, gz=22.0; const b=new Batch(); b.add(CYL6,MAT.charcoal,gx,(LV.B1+19.6)/2,gz,.06,19.6-LV.B1,.06);
+{ const gx=-37.5, gz=20.4; const b=new Batch(); b.add(CYL6,MAT.charcoal,gx,(LV.B1+19.6)/2,gz,.06,19.6-LV.B1,.06);
   const lv=[[LV.B1,'−3.0 basement B1'],[LV.L0,'+0.6 ground floor'],[LV.L1,'+4.2 first'],[LV.L2,'+7.8 second'],[LV.L3,'+11.4 third'],[LV.L4,'+15.0 fourth'],[LV.RF,'+18.6 terrace (roof slab)']];
   for(const [y,t] of lv){ b.bb(MAT.orange,gx-.05,y-.05,gz-.6,gx+.05,y+.05,gz+.6); label(t,gx,y,gz-.8,{cls:'lvl l',ph:'after',maxD:240}); }
   b.build(GAUGE); }
@@ -1666,7 +1284,8 @@ const GAUGE=new THREE.Group(); G.after.add(GAUGE);
 /* ---------------- build static batches ---------------- */
 for(const k in BB) BB[k].build(G[k]);
 for(const p of PARTS) p.b.build(p.g);
-TR.base.build(G.base); TR.before.build(G.before); TR.after.build(G.after); TR.now.build(G.now);
+const OLDTREES=[];   // the drawn trees of the other phases only cast shadows; their leaves and trunks come from the campus loader
+for(const k of ['base','before','after','now']){ const g=new THREE.Group(); TR[k].build(g); G[k].add(g); const hid=new Map(); g.traverse(o=>{ if(!o.isMesh) return; const one=m=>{ if(!hid.has(m)){ const c=m.clone(); c.colorWrite=false; c.depthWrite=false; hid.set(m,c); } return hid.get(m); }; o.material=Array.isArray(o.material)?o.material.map(one):one(o.material); }); OLDTREES.push([k,TR[k].list]); }
 
 
 /* ---------------- neighbourhood: real data only ----------------
@@ -1704,59 +1323,51 @@ function buildFootprints(list,parent){
 }
 
 /* ---------------- sky, environment, light ---------------- */
-const skyMat=new THREE.ShaderMaterial({
-  side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
-  uniforms:{top:{value:new THREE.Color('#4F86C6')},hor:{value:new THREE.Color('#DCE6EC')},bot:{value:new THREE.Color('#B9AC92')},sunDir:{value:new THREE.Vector3(0,1,0)},sunCol:{value:new THREE.Color('#FFF1D6')}},
-  vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
-  fragmentShader:'uniform vec3 top,hor,bot,sunDir,sunCol; varying vec3 vW; void main(){ vec3 d=normalize(vW-cameraPosition); float h=d.y; vec3 c= h>0. ? mix(hor,top,pow(min(h*1.6,1.),.5)) : mix(hor,bot,min(-h*6.,1.)); float s=max(dot(d,normalize(sunDir)),0.); c+=sunCol*(pow(s,900.)*3.+pow(s,10.)*.16); gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'
-});
-const sky=new THREE.Mesh(new THREE.SphereGeometry(4000,32,16),skyMat); sky.renderOrder=-1000; scene.add(sky);
-scene.fog=new THREE.Fog(new THREE.Color('#DCE6EC'),520,2400);
-const hemi=new THREE.HemisphereLight('#D6E7FF','#9C8C70',.2); scene.add(hemi);
-const sun=new THREE.DirectionalLight('#FFF3E0',2.2); sun.castShadow=true;
-sun.shadow.mapSize.set(SHOT?8192:LITE?2048:4096,SHOT?8192:LITE?2048:4096); // phones: lighter shadow map
-Object.assign(sun.shadow.camera,{left:-185,right:185,top:185,bottom:-185,near:10,far:1400});
+const skyMat=CAMPUS.skyMaterial();
+const sky=new THREE.Mesh(new THREE.SphereGeometry(4000,48,24),skyMat); sky.renderOrder=-1000; scene.add(sky);
+scene.fog=new THREE.Fog(new THREE.Color(),420,2600);
+const hemi=new THREE.HemisphereLight('#D6E7FF','#9C8C70',0); scene.add(hemi);
+const sun=new THREE.DirectionalLight('#FFF3E0',1); sun.castShadow=true;
+sun.shadow.mapSize.set(LITE?2048:4096,LITE?2048:4096);
+Object.assign(sun.shadow.camera,{left:-95,right:95,top:95,bottom:-95,near:10,far:1400});
 sun.shadow.bias=-.0003; sun.shadow.normalBias=.04; sun.shadow.camera.updateProjectionMatrix();
 scene.add(sun); scene.add(sun.target); sun.target.position.set(3,0,10);
 const pmrem=new THREE.PMREMGenerator(renderer);
-const envScene=new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100,32,16),skyMat));
-const envGround=new THREE.Mesh(new THREE.CircleGeometry(95,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#8E8468'})); envGround.position.y=-2; envScene.add(envGround);
+const envScene=new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100,48,24),skyMat));
 let envRT=null;
-function updateEnv(){ const prev=envRT; envRT=pmrem.fromScene(envScene,0,.1,1000); scene.environment=envRT.texture; if(prev) prev.dispose(); }
+function updateEnv(){ const prev=envRT, tm=renderer.toneMapping, g=CAMPUS.U.gain.value; CAMPUS.U.gain.value=1; CAMPUS.U.env.value=1; envRT=pmrem.fromScene(envScene,0,.1,1000); CAMPUS.U.gain.value=g; CAMPUS.U.env.value=0; scene.environment=envRT.texture; if(prev) prev.dispose(); }
 
-const SUN={day:348,hour:10.5};
-function sunVec(day,hour){
-  const lat=26.856*D2R, decl=23.44*D2R*Math.sin(2*Math.PI*(284+day)/365);
-  const Bq=2*Math.PI*(day-81)/364, eot=9.87*Math.sin(2*Bq)-7.53*Math.cos(Bq)-1.5*Math.sin(Bq);
-  const solar=hour+(4*(75.8115-82.5)+eot)/60, H=(solar-12)*15*D2R;
-  const sa=Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H), alt=Math.asin(sa);
-  let ca=(Math.sin(decl)-sa*Math.sin(lat))/(Math.cos(alt)*Math.cos(lat)); ca=Math.min(1,Math.max(-1,ca)); let az=Math.acos(ca); if(H>0) az=2*Math.PI-az;
-  const azM=az-NORTH_OFFSET*D2R;
-  return {alt,az,v:new THREE.Vector3(Math.sin(azM)*Math.cos(alt),Math.sin(alt),-Math.cos(azM)*Math.cos(alt))};
+/* two baked times of day; the live lights (used for the old school, the building site and the interiors) follow the same sun */
+const DAY={mix:0,to:0,env:-1};
+const EYE={v:1,in:0,sh:1,l:1,lt:1};      // how far the eye has opened up: in the shade of the arches, and indoors
+const SHADE=[[9,12.5,38.5,21.5,7,2.0],[38,18.5,52,40,6,1.75],[-33,-14,-23.9,14.5,4.6,1.4],[-12,-26.5,36,-13,8.5,1.45],[26.8,-13,36,-2,7,1.35]];
+function stepEye(dt,now){
+  const p=camera.position, k=DAY.mix, inn=walk&&walk.k?1:0; let sh=1; if(ST.phase==='after'&&!build&&ST.inside==null&&!inn) for(const [x0,z0,x1,z1,y1,f] of SHADE){ const d=Math.max(x0-p.x,p.x-x1,z0-p.z,p.z-z1,(p.y-y1)*1.5); if(d<2.5) sh=Math.max(sh,lerp(f,1,Math.max(0,Math.min(1,d/2.5)))); }
+  const a=now?1:1-Math.exp(-dt*2.6); EYE.sh+=(lerp(sh,1,k)-EYE.sh)*a; EYE.in+=(inn-EYE.in)*a;
+  renderer.toneMappingExposure=lerp(1.74,1.87,k)*EYE.sh; CAMPUS.U.gain.value=lerp(1,lerp(1.55,1.25,k),EYE.in);
+  const lu=inn&&ROOMS.ready?ROOMS.lum(walk.k,p.x,p.y,p.z):null; if(lu!=null) EYE.lt=Math.max(.6,Math.min(1.9,Math.pow(.36/Math.max(lu,.02),.6))); if(lu!=null&&EYE.lt>1.15&&inCar(ROOMS.floors[walk.k])) EYE.lt=1.15; EYE.l+=((lu!=null?EYE.lt:1)-EYE.l)*(now?1:1-Math.exp(-dt*2.2));
+  ROOMS.un.uGainIn.value=ST.inside!=null?1.0:lerp(.62,1.0*EYE.l,EYE.in);
 }
 function applySun(){
-  const s=sunVec(SUN.day,SUN.hour); const k=Math.max(0,Math.sin(s.alt));
-  sun.position.copy(sun.target.position).addScaledVector(s.v,600);
-  sun.intensity=s.alt>0?2.35*Math.min(1,k*2.4):0;
-  const warm=Math.max(0,1-k*3.2);
-  sun.color.set('#FFF2DE').lerp(new THREE.Color('#FFB27A'),warm*.85);
-  hemi.intensity=.12+.12*Math.min(1,k*2);
-  const u=skyMat.uniforms; u.sunDir.value.copy(s.v);
-  u.top.value.set('#4A82C4').lerp(new THREE.Color('#5B6F9A'),warm*.6);
-  u.hor.value.set('#D9E3EA').lerp(new THREE.Color('#F0C9A2'),warm*.75);
-  scene.fog.color.copy(u.hor.value);
-  updateEnv();
-  const hh=Math.floor(SUN.hour), mm=Math.round((SUN.hour-hh)*60); $('sunOut').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} IST`;
+  const k=DAY.mix, inside=ST.inside!=null; CAMPUS.setMix(k); ROOMS.tone(k);
+  sun.position.copy(sun.target.position).addScaledVector(k<.5?CAMPUS.U.sun.value:CAMPUS.U.sunE.value,600);
+  renderer.toneMapping=THREE.CustomToneMapping; sun.intensity=lerp(1.0,.05,k); sun.color.set('#FFF0DC'); hemi.intensity=0; stepEye(0);
+  sun.castShadow=ST.phase!=='after';
+  const h=CAMPUS.haze; scene.fog.color.setRGB(lerp(h.d.value.x,h.e.value.x,k),lerp(h.d.value.y,h.e.value.y,k),lerp(h.d.value.z,h.e.value.z,k));
+  const q=Math.round(k*4); if(q!==DAY.env&&CAMPUS.ready){ DAY.env=q; updateEnv(); }
 }
+function setEvening(on,now){ DAY.to=on?1:0; if(now){ DAY.mix=DAY.to; applySun(); } for(const [id,v] of [['tDay',false],['tEve',true]]) $(id).setAttribute('aria-pressed',String(on===v)); const b=$('eveBtn'); b.setAttribute('aria-pressed',String(on)); b.querySelector('b').textContent=on?'Evening':'Daylight'; b.querySelector('span').textContent=on?'click for day · E':'click for evening · E'; b.querySelector('i').textContent=on?'dark_mode':'light_mode'; }
+function stepDay(dt){ if(DAY.mix===DAY.to) return; const d=dt/1.8; DAY.mix=DAY.to>DAY.mix?Math.min(DAY.to,DAY.mix+d):Math.max(DAY.to,DAY.mix-d); applySun(); }
 
 /* ---------------- state ---------------- */
 const PHASES={before:['Before','Merryland School'],now:['Now','14 Dec 2026 · under construction'],after:['Complete','March 2027 (planned)']};
-const ST={phase:['before','now'].includes(Q.get('phase'))?Q.get('phase'):'after',labels:SHOT?['1','lvl'].includes(Q.get('labels')):Q.get('labels')==='1',lvlOnly:Q.get('labels')==='lvl',context:Q.get('context')==='1',sat:Q.get('sat')==='1',routes:Q.get('routes')!=='0',model:Q.get('style')==='model'};
+const ST={phase:['before','now'].includes(Q.get('phase'))?Q.get('phase'):'after',labels:SHOT?['1','lvl'].includes(Q.get('labels')):Q.get('labels')==='1',lvlOnly:Q.get('labels')==='lvl',context:Q.get('context')==='1',sat:Q.get('sat')==='1',routes:Q.get('routes')==='1',model:Q.get('style')==='model'};
 function applyVis(){
   const ph=ST.phase;
   G.before.visible=ph==='before'; G.now.visible=ph==='now'; G.after.visible=ph==='after';
-  G.context.visible=ST.context&&!(curView&&VIEWS[curView].noctx);
-  GSAT.visible=ST.sat; GMAP.visible=!ST.sat; GROUTES.visible=ST.routes;
+  G.context.visible=ST.context;
+  GSAT.visible=ST.sat; GENV.visible=!ST.sat; GROUTES.visible=ST.routes; CAMPUS.realtimeGround(ph!=='after');
+  if(ST.sat||ST.context) loadSat(); if(ST.context) loadContext(); applySun();
   syncBtns();
   for(const [k,id] of [['before','phBefore'],['now','phNow'],['after','phAfter']]) $(id).setAttribute('aria-pressed',String(ph===k));
   const pb=$('phaseBadge'); pb.classList.toggle('after',ph!=='before'); pb.querySelector('b').textContent=PHASES[ph][0]; pb.querySelector('span').textContent=PHASES[ph][1];
@@ -1779,15 +1390,17 @@ function updateFacts(){
   const rows=[
     ['Plot area (approx.)',`${fmt(site)} m² · ${(site/4046.86).toFixed(2)} acre`],
     ['Plot depth, Hans Marg to Mahaveer Marg','≈ 97 m'],
-    ['Main block','B1 + G+4 · 58.4 × 26.5 m'],
+    ['Main block','B1 + G+4 · 58.4 × 26.7 m'],
     ['Main block ground floor (drawing)','1,320 m²'],
-    ['Annex block','B1 + G+4 · 23.5 × 23.5 m (walls)'],
+    ['Annex block','B1 + G+4 · 22.0 × 22.6 m (walls)'],
     ['Floor to floor','3.6 m'],
     ['Terrace (roof slab)','+18.6 m (GRC drawing)'],
     ['Front arcade','4 GRC tree columns, 13.6 m, 5 arches'],
-    ['Multi-sport court','≈ 11 × 21 m at ground level, fenced'],
-    ['Vehicles','in at south gate, out at north gate'],
-    ['Swimming pool','≈ 10 × 16.4 m'],
+    ['Multi-sport court','≈ 10 × 21.3 m at ground level, fenced'],
+    ['Main block roof','caged futsal pitch, ≈ 35 × 19 m, and an urban farm'],
+    ['Annex roof','two-lane cricket nets, ≈ 6.7 × 22.6 m'],
+    ['Vehicles','in at Gate 2 (south), out at Gate 1 (north)'],
+    ['Swimming pool','two levels: 8.9 × 6 m shallow, 8.9 × 9 m deep'],
     ['Experience Centre ready','15 Jan 2027'],
     ['Full completion (plan)','31 Mar 2027'],
   ];
@@ -1796,37 +1409,41 @@ function updateFacts(){
 
 /* ---------------- views ---------------- */
 const VIEWS={
-  'aerial-sw':{n:'Aerial',s:'over Yogendra Path',p:[-96,64,72],t:[2,4,10]},
-  'aerial-nw':{n:'Aerial',s:'over Hans Marg',p:[-104,70,-80],t:[2,4,8]},
-  'aerial-ne':{n:'Aerial',s:'from the north-east',p:[90,68,-86],t:[4,4,12]},
-  'aerial-se':{n:'Aerial',s:'from the park',p:[92,62,104],t:[8,5,16]},
-  'front':{n:'Main gate',s:'on Hans Marg',p:[-53.6,1.7,-5],t:[-30,10,0.5],fov:64,near:.3},
-  'facade':{n:'Front facade',s:'from the Hans Marg footpath',p:[-60,2.1,3.0],t:[-31,1.95,0.6],fov:66,near:.3},
-  'gate-drone':{n:'Front drone',s:'over Hans Marg',p:[-80,30,-27],t:[-30,8,1.5],fov:48},
-  'arcade':{n:'Under the arches',s:'GRC tree columns',p:[-36.6,1.7,-4.4],t:[-31.4,10.2,-.4],fov:76,near:.3,maxPolar:125},
-  'area':{n:'1 km area',s:'all roads and parks',p:[-330,520,470],t:[20,0,30],fov:44},
-  'routes':{n:'Vehicle routes',s:'cars and school buses',p:[2,165,62],t:[2,0,16],fov:46},
-  'court':{n:'Sports court',s:'ground level, fenced',p:[-49,17,-23],t:[-38.5,-3,3.5],fov:50,near:.3},
-  'pool':{n:'Pool deck',s:'looking south',p:[31.5,7.5,-3.5],t:[44.5,-.5,8],fov:60,near:.3},
-  'plaza':{n:'Shaded plaza',s:'between the blocks',p:[46,13,15.6],t:[22,2.5,17.6],fov:60,near:.3},
-  'yogendra':{n:'Yogendra Path',s:'street level',p:[-1.5,1.7,64],t:[22,10.5,30],fov:62,near:.3},
-  'mahaveer':{n:'Mahaveer Marg',s:'street level',p:[55.5,1.7,-42],t:[36,8,2],fov:62,near:.3},
-  'park':{n:'From the park',s:'south-east',p:[64,30,98],t:[24,9,28],fov:50},
-  'rooftop':{n:'Rooftops',s:'and neighbours',p:[-14,34,-66],t:[8,12,10],fov:58},
-  'front-tele':{n:'Front elevation',s:'telephoto',p:[-262,11.5,0.3],t:[-30,11.5,0.3],fov:10,near:150,noctx:true,s2:'neighbours hidden'},
-  'plan':{n:'Site plan',s:'top-down',p:[3,250,12.6],t:[3,0,12.5],fov:40,near:2},
+  'aerial-sw':{n:'Aerial',s:'over Yogendra Path',p:[-88,40,84],t:[-1,3,12],fov:38},
+  'aerial-nw':{n:'Aerial',s:'over Hans Marg',p:[-92,32,-64],t:[-13,4,2],fov:38},
+  'aerial-ne':{n:'Aerial',s:'from the north-east',p:[82,44,-74],t:[10,3,8],fov:38},
+  'aerial-se':{n:'Aerial',s:'from the park',p:[100,40,92],t:[21,4,23],fov:38},
+  'west':{n:'Hans Marg side',s:'court, gates and arches',p:[-104,46,4],t:[-10,2,8],fov:38},
+  'north':{n:'North side',s:'fins, ramp and play zones',p:[-4,44,-84],t:[-4,4,2],fov:42},
+  'east':{n:'Pool side',s:'pool, dome and play court',p:[94,47,8],t:[20,3,10],fov:40},
+  'front':{n:'Main gate',s:'on Hans Marg',p:[-59.2,1.75,-13.4],t:[-34,7.4,1.5],fov:62,near:.3,maxPolar:112},
+  'facade':{n:'Front facade',s:'from across Hans Marg',p:[-56.2,5.0,1.2],t:[-31,8.3,.4],fov:64,near:.3,maxPolar:112},
+  'arcade':{n:'Under the arches',s:'GRC tree columns',p:[-27.4,2.3,-7.6],t:[-31.2,5.2,6.5],fov:74,near:.2,maxPolar:125},
+  'court':{n:'Sports court',s:'ground level, fenced',p:[-42.5,9.5,22.5],t:[-37.4,1.6,0],fov:56,near:.3},
+  'pool':{n:'Pool deck',s:'shallow and deep ends',p:[46.2,3.0,14.9],t:[36.8,2.6,0],fov:66,near:.3,maxPolar:112},
+  'plaza':{n:'Shaded plaza',s:'between the blocks',p:[36.6,2.3,16.0],t:[20,3.0,17.0],fov:64,near:.3,maxPolar:112},
+  'play':{n:'Play court',s:'dome, swings, pergola',p:[39.4,2.5,20.6],t:[46.4,2.0,31],fov:66,near:.3,maxPolar:112},
+  'garden':{n:'Learning garden',s:'track, sand, maze',p:[34.4,7.2,-25.6],t:[22,.6,-15.5],fov:58,near:.3},
+  'rooftop':{n:'Rooftop futsal',s:'main block, with urban farm',p:[32.5,29,-19],t:[-3,17.2,3],fov:54},
+  'nets':{n:'Rooftop cricket',s:'annex block',p:[48,29,50],t:[27,18,31],fov:54},
+  'yogendra':{n:'Yogendra Path',s:'street level',p:[-1.2,2.0,57],t:[20,8.6,33],fov:62,near:.3,maxPolar:112},
+  'story':{n:'Storytelling zone',s:'rounded planter corner',p:[2.4,9.5,55.5],t:[11.5,.8,42.5],fov:48,near:.3},
+  'park':{n:'From the park',s:'south-east',p:[70,22,92],t:[25,8,28],fov:46},
+  'plan':{n:'Site plan',s:'top-down',p:[3,250,12.6],t:[3,0,12.5],fov:26,near:2},
 };
 const vbox=$('views');
 for(const k in VIEWS){ const v=VIEWS[k]; const b=document.createElement('button'); b.className='btn'; b.dataset.view=k; b.innerHTML=`${v.n}<small>${v.s}${v.s2?' · '+v.s2:''}</small>`; b.addEventListener('click',()=>{ stopTour(); exitWalk(); goView(k); try{history.replaceState(null,'','#'+k);}catch(e){} }); vbox.appendChild(b); }
 let tween=null, curView=null;
 function fitAspect(o){
-  const a=innerWidth/innerHeight, ref=1.25; if(SHOT||a>=ref) return o;
+  const a=innerWidth/innerHeight, ref=1.25; if(SHOT) return o;
+  if(camera.view&&camera.view.enabled&&o.p.y>=20){ const k=1+.62*(-camera.view.offsetX*2)/innerWidth; o.p=o.t.clone().add(o.p.clone().sub(o.t).multiplyScalar(k)); }
+  if(a>=ref) return o;
   const want=2*Math.atan(Math.tan(o.fov*D2R/2)*ref/a)/D2R, f=Math.min(want,Math.max(o.fov,70));
   if(o.p.y>=20){ const k=Math.tan(want*D2R/2)/Math.tan(f*D2R/2); if(k>1.001) o.p=o.t.clone().add(o.p.clone().sub(o.t).multiplyScalar(k)); }
   o.fov=f; return o;
 }
 function goView(k,dur=2.2,cb){
-  const v=VIEWS[k]; if(!v) return; curView=k; G.context.visible=ST.context&&!v.noctx; controls.maxPolarAngle=(v.maxPolar||88.5)*D2R;
+  const v=VIEWS[k]; if(!v) return; curView=k; controls.maxPolarAngle=(v.maxPolar||88.5)*D2R;
   document.querySelectorAll('#views .btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===k)));
   const to=fitAspect({p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t),fov:v.fov||42,near:v.near||1});
   if(dur<=0||matchMedia('(prefers-reduced-motion: reduce)').matches&&!SHOT){ camera.position.copy(to.p); controls.target.copy(to.t); camera.fov=to.fov; camera.near=to.near; camera.updateProjectionMatrix(); controls.update(); cb&&cb(); return; }
@@ -1844,42 +1461,43 @@ function stepTween(now){
 
 /* ---------------- construction animation ---------------- */
 let build=null;
-function setBuilt(){ PARTS.forEach(p=>{p.g.scale.y=1;p.g.position.y=0;}); GAUGE.visible=ST.labels; }
+function setBuilt(){ PR.g.visible=true; PARTS.forEach(p=>{p.g.scale.y=1;p.g.position.y=0;}); GAUGE.visible=ST.labels; }
 function playBuild(){
   ST.phase='after'; applyVis();
-  PARTS.forEach(p=>{ p.g.scale.y=.001; p.g.position.y=p.yb*(1-.001); });
+  PARTS.forEach(p=>{ if(p.g===PR.g){ p.g.visible=false; return; } p.g.scale.y=.001; p.g.position.y=p.yb*(1-.001); });
   GAUGE.visible=false; build={t0:performance.now()};
 }
 function stepBuild(now){
   if(!build) return; const el=(now-build.t0)/1000; let done=true;
-  PARTS.forEach((p,i)=>{ const t=Math.min(1,Math.max(0,(el-i*.55)/.8)); if(t<1) done=false; const s=Math.max(.001,ease(t)); p.g.scale.y=s; p.g.position.y=p.yb*(1-s); });
+  PARTS.forEach((p,i)=>{ const t=Math.min(1,Math.max(0,(el-i*.55)/.8)); if(t<1) done=false; const s=Math.max(.001,ease(t)); if(p.g===PR.g){ p.g.visible=t>0; p.g.position.y=16*(1-s); return; } p.g.scale.y=s; p.g.position.y=p.yb*(1-s); });
   if(done){ build=null; GAUGE.visible=ST.labels; }
 }
 
 /* ---------------- tour ---------------- */
 const TOUR=[
-  {v:'aerial-sw',phase:'before',c:'Before: the old Merryland School on Hans Marg in Malviya Nagar. The plot runs about 97 m from Hans Marg back to Mahaveer Marg.'},
-  {v:'aerial-sw',phase:'now',c:'Now, 14 Dec 2026: the main block frame is up to the first-floor roof slab. The annex basement roof slab is being cast.'},
-  {v:'aerial-sw',build:true,c:'Complete, March 2027: two blocks, each with a basement and ground plus four floors. The 58.4 m main block runs back from Hans Marg; the annex stands behind it.'},
-  {v:'facade',c:'From the Hans Marg footpath: the stone-clad boundary wall with the lit school sign, conifers behind it, and the timber pergola over the pedestrian gate.'},
-  {v:'front',c:'Closer to the wall: the vehicle entry gate is on the left and the exit on the right, each with a black pergola over the drive.'},
-  {v:'gate-drone',c:'Four GRC tree columns rise 13.6 m and flare into five arches across the front. Timber fins wrap the second and third floors, and the top floor sits back under two deep slabs.'},
-  {v:'arcade',c:'Under the arches: each 12-sided GRC column flares into a fan under the fourth-floor slab. The stone forecourt leads to the double-height entry porch.'},
-  {v:'court',c:'The multi-sport court sits at ground level behind the front wall. It is fenced, with a hoop at each end.'},
-  {v:'routes',c:'Cars enter at the south gate and go down the south ramp to basement parking, then leave up the north ramp. School buses loop round the annex and drop children at the back door by the pool.'},
-  {v:'pool',c:'At the back are the swimming pool, stepped seating, monkey bars and the traffic-learning track.'},
-  {v:'plaza',c:'A shaded seating plaza sits between the main block and the annex. The annex has tree columns and timber fins on all four sides.'},
-  {v:'yogendra',c:'From Yogendra Path, the annex rises above the two- to four-storey houses on the lane.'},
-  {v:'mahaveer',c:'From Mahaveer Marg you see the pool end of the plot.'},
-  {v:'front-tele',c:'Front elevation: the GRC columns carry the fourth-floor slab at +15.0 m, and the roof slab is at +18.6 m.'},
-  {v:'plan',c:'Plan view: every element is placed from the completion-plan site plan, matched to the satellite image of the cleared plot.'},
+  {v:'aerial-sw',phase:'before',eve:false,c:'Before: the old Merryland School on Hans Marg in Malviya Nagar. The plot runs about 97 m from Hans Marg back to Mahaveer Marg.'},
+  {v:'aerial-sw',phase:'now',c:'14 Dec 2026: the main block frame is up to the first-floor roof slab. The annex basement roof slab is being cast.'},
+  {v:'aerial-sw',build:true,c:'Complete, March 2027: two blocks, each with a basement and ground plus four floors. The main block runs back from Hans Marg; the annex stands behind it.'},
+  {v:'facade',c:'The front: a stone-clad wall with the school sign, frangipani trees and hedges, and four tree columns that flare into five arches.'},
+  {v:'court',c:'The multi-sport court sits at ground level behind the front wall, inside a green mesh fence with a hoop at each end.'},
+  {v:'arcade',c:'Under the arches: each column flares into a fan under the fourth-floor slab. Fins wrap the floors above the double-height windows.'},
+  {v:'north',c:'The north side: twenty tall windows, the ramp up from basement parking, and a strip of play zones along the wall.'},
+  {v:'garden',c:'The learning garden: traffic track, sand play, tree house, hopscotch and a timber maze.'},
+  {v:'pool',c:'The pool has two levels: a shallow basin for beginners at the north end and a deeper lap basin beside it. A curved planter and a creeper pergola run along the deck.'},
+  {v:'plaza',c:'A shaded plaza with tables sits between the main block and the annex.'},
+  {v:'play',c:'Beside the annex: a climbing dome with a curved bench, then swings and spring riders under a creeper pergola.'},
+  {v:'story',c:'The south-west corner of the annex: two-tier storytelling seats, a rounded planter and grass-block paving.'},
+  {v:'rooftop',c:'On the main block roof: a caged futsal pitch and an urban farm. The annex roof has two cricket lanes.'},
+  {v:'aerial-nw',eve:true,c:'Evening: the classrooms glow behind the fins, and warm light lines the slabs.'},
+  {v:'west',eve:true,c:'The Hans Marg side after sunset, with the court, both gates and the arches.'},
 ];
 let tour=null;
 function showCap(i){ $('caption').hidden=false; $('capStep').textContent=`${i+1} of ${TOUR.length}`; $('capText').textContent=TOUR[i].c; }
 function tourStep(i){
   if(!tour) return; if(i>=TOUR.length){ stopTour(); return; }
   tour.i=i; const s=TOUR[i]; showCap(i);
-  if(s.phase){ ST.phase=s.phase; setBuilt(); applyVis(); }
+  if(s.phase){ ST.phase=s.phase; setBuilt(); applyVis(); } else if(i>2&&ST.phase!=='after'){ ST.phase='after'; setBuilt(); applyVis(); }
+  if(s.eve!==undefined) setEvening(s.eve);
   const hold=s.build?6200:4400;
   const next=()=>{ if(!tour) return; if(s.build) playBuild(); tour.timer=setTimeout(()=>tourStep(i+1),hold); };
   if(i>0&&TOUR[i-1].v===s.v) next(); else goView(s.v,i===0?1.6:3.2,next);
@@ -1887,81 +1505,113 @@ function tourStep(i){
 function startTour(){ exitWalk(); stopTour(); tour={i:0}; $('tourBtn').setAttribute('aria-pressed','true'); tourStep(0); }
 function stopTour(){ if(!tour) return; clearTimeout(tour.timer); tour=null; $('tourBtn').setAttribute('aria-pressed','false'); $('caption').hidden=true; }
 
-/* ---------------- walk mode ---------------- */
-let walk=null; const KEYS=new Set();
-const SOLIDS=()=>{
-  const s=[[-44.9,-21.4,-40.6,-18.6],[-44.9,18.4,-42.0,22.4]];
-  if(ST.phase==='after') s.push([MB.x0,MB.z0,MB.x1,MB.z1],[AX.x0-1.9,AX.z0-1.9,AX.x1+1.9,AX.z1+1.9],[RAMPN.x0,RAMPN.z0,RAMPN.x1+.3,RAMPN.z1],[RAMPS.x0,RAMPS.z0,RAMPS.x1+.3,RAMPS.z1],[38.3,-3,48.7,13.8],[46.2,16.4,51,19.4]);
-  if(ST.phase==='now') s.push([MB.x0,MB.z0,MB.x1,MB.z1],[AX.x0,AX.z0,AX.x1,AX.z1],[39,-1.2,51,25.4]);
-  if(ST.phase==='before') s.push([-31,-19.5,30,-9.5],[-31,1.5,8,12],[-31,-9.5,-23,1.5],[-3,-9.5,5,1.5],[20,-9.5,32,3],[38.8,-1,51,25]);
-  return s; };
-function enterWalk(){
-  stopTour(); tween=null; walk={yaw:-Math.PI/2,pitch:.08}; controls.enabled=false;
-  camera.position.set(-52,1.65,-15.6); camera.fov=62; camera.near=.2; camera.updateProjectionMatrix();
-  $('walkpad').hidden=false; $('walkBtn').setAttribute('aria-pressed','true'); canvas.focus();
+/* ---------------- walk mode: the finished campus has a map of every place a person can stand, outside, on stairs and in every room ---------------- */
+let walk=null; const KEYS=new Set(), LEVN=['Basement','Ground floor','First floor','Second floor','Third floor','Fourth floor'], LEVS=['B1','G','1','2','3','4'];
+const SOLIDS=()=>ST.phase==='now'?[[MB.x0,MB.z0,MB.x1,MB.z1],[AX.x0,AX.z0,AX.x1,AX.z1],[39,-1.2,51,25.4]]:ST.phase==='before'?[[-31,-19.5,30,-9.5],[-31,1.5,8,12],[-31,-9.5,-23,1.5],[-3,-9.5,5,1.5],[20,-9.5,32,3],[38.8,-1,51,25]]:[];
+const say=t=>{ const w=$('where'); if(w.textContent!==t) w.textContent=t; w.hidden=!t; };
+function enterWalk(at){
+  stopTour(); if(ST.inside!=null) setInside(null,false); tween=null; build=null; setBuilt(); const real=ST.phase==='after'; at=at||{x:-51.2,y:0,z:-10.4,yaw:-Math.PI/2,pitch:.05};
+  walk={yaw:at.yaw,pitch:at.pitch||0,p:{x:at.x,y:at.y,z:at.z},ey:at.y+1.6,vx:0,vz:0,bob:0,k:null,sel:'',real,ready:!real}; controls.enabled=false; document.body.classList.add('walking');
+  camera.position.set(at.x,at.y+1.6,at.z); camera.fov=innerWidth<innerHeight?74:66; camera.near=.06; camera.updateProjectionMatrix(); camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');
+  $('walkpad').hidden=false; $('walkBtn').setAttribute('aria-pressed','true'); canvas.focus({preventScroll:true});
+  if(real){ say('Opening the rooms…'); const w=walk; ROOMS.load().then(async()=>{ if(walk!==w) return; const q=ROOMS.near(w.p.x,w.p.z,w.p.y,3,.8,.8); if(q){ w.p.x=q[0]; w.p.y=q[1]; w.p.z=q[2]; } w.ey=w.p.y+1.6; walkFloors(true); const f=(ROOMS.sel||[])[0]; if(f){ await ROOMS.floor(f).load; if(walk!==w) return; warmRooms(f); } w.ready=true; if(walk===w) say(''); for(const k of ['L00_main','B1_main','L00_annex','B1_annex','L01_main','L02_main','L02_annex','L01_annex','L03_main','L04_main','L03_annex','L04_annex']){ if(LITE||walk!==w) break; await ROOMS.floor(k).load; await new Promise(r=>setTimeout(r,250)); } }).catch(e=>{ console.warn('rooms unavailable',e); if(walk===w){ w.real=false; w.ready=true; say('The rooms could not be loaded; you can still walk outside.'); setTimeout(()=>say(''),5000); } }); }
+}
+let warmed=false;
+function warmRooms(f){       // one picture from inside while the message is up, so the first step through the door does not stutter
+  if(warmed) return; warmed=true; const F=ROOMS.floors[f]; if(!F||!F.state) return; const q=Object.values(F.S.rooms).filter(r=>r.a>20).sort((a,b)=>b.a-a.a)[0]; if(!q) return; const P=camera.position.clone(), Q=camera.quaternion.clone(), v=new THREE.Vector3(q.x,F.y+1.6,q.z);
+  camera.position.copy(v); camera.rotation.set(-.06,-q.t-Math.PI/2,0,'YXZ'); camera.updateMatrixWorld(true); ROOMS.show([f],{full:1,furn:3,fast:true}); ROOMS.update(camera,.01,v); ROOMS.mirror(camera,F.y,PERF.mirror); renderer.render(scene,camera);
+  camera.position.copy(P); camera.quaternion.copy(Q); camera.updateMatrixWorld(true); ROOMS.un.uReflOn.value=0; walkFloors(true);
 }
 function exitWalk(){
-  if(!walk) return; walk=null; KEYS.clear(); controls.enabled=true;
-  const f=new THREE.Vector3(); camera.getWorldDirection(f); controls.target.copy(camera.position).addScaledVector(f,25); controls.target.y=Math.max(0,controls.target.y);
-  camera.fov=42; camera.near=.5; camera.updateProjectionMatrix(); $('walkpad').hidden=true; $('walkBtn').setAttribute('aria-pressed','false');
+  if(!walk) return; const was=walk; walk=null; KEYS.clear(); controls.enabled=true; document.body.classList.remove('walking','menu'); $('wmenu').setAttribute('aria-expanded','false'); $('wmenu').textContent='Menu'; say(''); $('lift').hidden=true; ROOMS.lift=null; CAMPUS.setHole(0); ROOMS.ready&&ROOMS.show([]); ROOMS.un.uReflOn.value=0; document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed','false'));
+  const f=new THREE.Vector3(); camera.getWorldDirection(f); f.y=Math.min(f.y,-.05); if(was.k||camera.position.y<.5||camera.position.y>19){ camera.position.set(-88,40,84); controls.target.set(-1,3,12); camera.fov=38; } else { controls.target.copy(camera.position).addScaledVector(f,25); controls.target.y=Math.max(0,controls.target.y); camera.fov=42; }
+  camera.near=.5; camera.updateProjectionMatrix(); EYE.in=0; applySun(); $('walkpad').hidden=true; $('walkBtn').setAttribute('aria-pressed','false');
 }
+function walkFloors(force){       // the floor one stands on first, then those seen through stair wells and voids
+  const w=walk,p=w.p, k=ROOMS.inside(p.x,p.y,p.z), LV_=ROOMS.LV; let L=[]; w.k=k;
+  if(k){ const [l,b]=k.split('_'), i=LV_.indexOf(l); L=[k]; for(const j of LITE?[1,-1]:[1,-1,2]) if(LV_[i+j]) L.push(LV_[i+j]+'_'+b); }
+  else { const l=p.y<-1.1?'B1':p.y>17?'L04':'L00', dm=Math.max(-30-p.x,p.x-28,-14-p.z,p.z-14.5), da=Math.max(15-p.x,p.x-39,22-p.z,p.z-45), R=[]; if(dm<26) R.push([dm,l+'_main']); if(da<26) R.push([da,l+'_annex']); L=R.sort((a,b)=>a[0]-b[0]).map(q=>q[1]); if(l==='B1'&&L.length) L.push(L[0].replace('B1','L00')); if(l==='L00'&&p.y<.2&&L.length&&!LITE) L.push(L[0].replace('L00','B1')); }
+  const key=L.join(); if(key!==w.sel||force){ w.sel=key; ROOMS.show(L,{full:1,furn:2,fast:SHOT}); }
+  CAMPUS.setHole(L.length&&ROOMS.floors[L[0]]&&ROOMS.floors[L[0]].state?1:0);
+  { const g=n=>L.includes(n)&&ROOMS.floors[n]&&ROOMS.floors[n].state?1:0; CAMPUS.U.hole.g.value.set(g('L00_main'),g('L00_annex')); }
+}
+const niceRoom=n=>n.replace(/\s*-\s*/g,' - ').replace(/\bLS ?(\d)/,'Learning studio $1').toLowerCase().replace(/(^|[\s(/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Kg|Mph|Jc|Vip|Ict|Tc|Eyp|Dg|Mep|Ups)\b/g,m=>m.toUpperCase()).replace(/\bTC\b/,'Teachers’ corner').replace(/ - /g,' · ').replace(/ \/ /g,' / ').trim();
+function placeName(){
+  const p=walk.p; if(walk.k){ const l=ROOMS.LV.indexOf(walk.k.split('_')[0]), r=ROOMS.room(walk.k,p.x,p.z); return LEVN[l]+(walk.k.endsWith('annex')?' · Annex':'')+(r?' · '+niceRoom(r.n):''); }
+  if(p.y>17) return p.x>14&&p.z>20?'Annex roof · Cricket nets':'Main block roof'; if(p.y<-1) return 'Basement ramp';
+  for(const [x0,z0,x1,z1,n] of [[-44.6,-8.4,-34.2,13.3,'Multi-sport court'],[35.4,-3.2,50,14.4,'Pool deck'],[15,14.5,37,21,'Shaded plaza'],[37.5,18,52,45,'Play court'],[7.4,44.4,40,53,'Storytelling zone'],[-34,-8.5,-28.8,8.8,'Under the arches'],[-13,-24.5,36,-16.8,'Learning garden'],[-60,-60,-45.2,60,'Hans Marg']]) if(p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1) return n;
+  return 'School grounds';
+}
+/* lift: the doors close, the car travels, the doors open on the chosen floor */
+let liftAt=null;
+const inCar=S=>{ const c=S&&S.S&&S.S.car, p=walk.p; if(!c) return false; const dx=p.x-c.x, dz=p.z-c.z, a=Math.cos(c.ry), b=Math.sin(c.ry); return Math.abs(dx*a-dz*b)<c.w/2-.05&&Math.abs(dx*b+dz*a)<c.d/2+.05; };
+function liftStep(dt){
+  const w=walk, L=ROOMS.lift, box=$('lift'); if(!w.k&&!L){ box.hidden=true; return; }
+  if(L){ const F=ROOMS.floors[L.k], D=F&&F.doors.find(d=>d.k==='lift'); L.t+=dt; if(L.s===0&&!inCar(F)){ ROOMS.lift=null; liftAt=null; box.hidden=true; return; } if(L.s===0&&(!D||D.t<=0)){ L.s=1; L.t=0; L.T=1+.75*Math.abs(L.to-L.from); ROOMS.floor(ROOMS.LV[L.to]+'_'+L.b).load; }
+    if(L.s===1){ const u=Math.min(1,L.t/L.T); $('liftNow').textContent=LEVS[Math.round(lerp(L.from,L.to,ease(u)))]; w.jolt=Math.sin(L.t*17)*.0016*(u<1?1:0); const G2=ROOMS.floors[ROOMS.LV[L.to]+'_'+L.b]; if(!L.sw&&u>.5&&G2&&G2.state){ L.sw=1; w.p.y+=(ROOMS.LY[L.to]-ROOMS.LY[L.from]); w.ey+=(ROOMS.LY[L.to]-ROOMS.LY[L.from]); walkFloors(true); } if(u>=1&&L.sw){ ROOMS.lift=null; w.jolt=0; liftAt=null; } }
+    return; }
+  const on=inCar(ROOMS.floors[w.k]);
+  if(!on){ box.hidden=true; liftAt=null; return; } const [l,b]=w.k.split('_'), i=ROOMS.LV.indexOf(l); if(liftAt===w.k) return; liftAt=w.k; box.hidden=false; $('liftNow').textContent=LEVS[i];
+  const h=$('liftBtns'); h.textContent=''; for(let j=5;j>=0;j--){ const e=document.createElement('button'); e.className='btn'; e.textContent=LEVS[j]; e.setAttribute('aria-label',LEVN[j]); e.setAttribute('aria-pressed',String(j===i)); e.addEventListener('click',()=>{ if(ROOMS.lift||j===i) return; h.querySelectorAll('.btn').forEach(q=>q.setAttribute('aria-pressed',String(q===e))); ROOMS.lift={k:walk.k,b,from:i,to:j,s:0,t:0}; canvas.focus({preventScroll:true}); }); h.append(e); }
+}
+let nameT=0;
 function stepWalk(dt){
-  if(!walk) return;
-  const sp=(KEYS.has('run')?9:4)*dt, tr=1.6*dt;
-  if(KEYS.has('turnL')) walk.yaw+=tr; if(KEYS.has('turnR')) walk.yaw-=tr;
-  const fx=-Math.sin(walk.yaw), fz=-Math.cos(walk.yaw), rx=Math.cos(walk.yaw), rz=-Math.sin(walk.yaw);
-  let mx=0,mz=0; if(KEYS.has('fwd')){mx+=fx;mz+=fz;} if(KEYS.has('back')){mx-=fx;mz-=fz;} if(KEYS.has('right')){mx+=rx;mz+=rz;} if(KEYS.has('left')){mx-=rx;mz-=rz;}
-  const l=Math.hypot(mx,mz); if(l>0){ camera.position.x+=mx/l*sp; camera.position.z+=mz/l*sp; }
-  for(const s of SOLIDS()){ const x0=s[0]-.4,z0=s[1]-.4,x1=s[2]+.4,z1=s[3]+.4, p=camera.position; if(p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1){ const d=[p.x-x0,x1-p.x,p.z-z0,z1-p.z], m=Math.min(...d); if(m===d[0]) p.x=x0; else if(m===d[1]) p.x=x1; else if(m===d[2]) p.z=z0; else p.z=z1; } }
-  camera.position.x=Math.max(-500,Math.min(500,camera.position.x)); camera.position.z=Math.max(-500,Math.min(500,camera.position.z));
-  const onPorch=ST.phase==='after'&&camera.position.x>-32.6&&camera.position.x<MB.x0&&camera.position.z>MB.z0&&camera.position.z<MB.z1;
-  camera.position.y=1.65+(onPorch?LV.L0:0);
-  camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');
+  if(!walk) return; const w=walk, tr=1.7*dt; if(KEYS.has('turnL')) w.yaw+=tr; if(KEYS.has('turnR')) w.yaw-=tr;
+  const sp=KEYS.has('run')?5.2:2.3, fx=-Math.sin(w.yaw), fz=-Math.cos(w.yaw), rx=Math.cos(w.yaw), rz=-Math.sin(w.yaw); let mx=0,mz=0; if(KEYS.has('fwd')){mx+=fx;mz+=fz;} if(KEYS.has('back')){mx-=fx;mz-=fz;} if(KEYS.has('right')){mx+=rx;mz+=rz;} if(KEYS.has('left')){mx-=rx;mz-=rz;}
+  const l=Math.hypot(mx,mz)||1, a=1-Math.exp(-dt*9); w.vx+=(mx/l*sp-w.vx)*a; w.vz+=(mz/l*sp-w.vz)*a; const p=w.p, x0=p.x, z0=p.z;
+  if(w.real&&w.ready){ if(!ROOMS.lift||ROOMS.lift.s<1){ if(Math.hypot(w.vx,w.vz)>.02) ROOMS.move(p,w.vx*dt,w.vz*dt); } walkFloors(); liftStep(dt); nameT-=dt; if(nameT<0&&w.ready){ nameT=.4; say(placeName()); } }
+  else if(!w.real){ p.x+=w.vx*dt; p.z+=w.vz*dt; for(const s of SOLIDS()){ const a0=s[0]-.4,b0=s[1]-.4,a1=s[2]+.4,b1=s[3]+.4; if(p.x>a0&&p.x<a1&&p.z>b0&&p.z<b1){ const d=[p.x-a0,a1-p.x,p.z-b0,b1-p.z], m=Math.min(...d); if(m===d[0]) p.x=a0; else if(m===d[1]) p.x=a1; else if(m===d[2]) p.z=b0; else p.z=b1; } } p.x=Math.max(-300,Math.min(300,p.x)); p.z=Math.max(-300,Math.min(300,p.z)); p.y=0; }
+  const mv=Math.hypot(p.x-x0,p.z-z0)/Math.max(dt,1e-3); w.bob+=mv*dt*4.4; w.ey+=(p.y+1.6-w.ey)*(1-Math.exp(-dt*11)); camera.position.set(p.x,w.ey+Math.sin(w.bob)*.012*Math.min(1,mv)+(w.jolt||0),p.z); camera.rotation.set(w.pitch,w.yaw,0,'YXZ');
 }
 const KEYMAP={KeyW:'fwd',ArrowUp:'fwd',KeyS:'back',ArrowDown:'back',KeyA:'left',KeyD:'right',ArrowLeft:'turnL',ArrowRight:'turnR',KeyQ:'turnL',KeyE:'turnR',ShiftLeft:'run',ShiftRight:'run'};
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('vplayer').hidden){ closeVideo(); return; } if(!$('lightbox').hidden){ closeLB(); return; } if(!$('gallery').hidden){ $('gallery').hidden=true; return; } exitWalk(); stopTour(); return; } if(walk&&KEYMAP[e.code]){ KEYS.add(KEYMAP[e.code]); e.preventDefault(); } });
-addEventListener('keyup',e=>{ if(KEYMAP[e.code]) KEYS.delete(KEYMAP[e.code]); });
+addEventListener('keyup',e=>{ if(KEYMAP[e.code]) KEYS.delete(KEYMAP[e.code]); }); addEventListener('blur',()=>KEYS.clear());
 let drag=null;
-canvas.addEventListener('pointerdown',e=>{ if(tour) stopTour(); if(curView&&VIEWS[curView].noctx){ curView=null; G.context.visible=ST.context; } if(tween&&!walk) tween=null; if(!walk) return; drag={x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerdown',e=>{ if(tour) stopTour(); if(tween&&!walk) tween=null; if(!walk) return; drag={x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove',e=>{ if(!walk||!drag) return; walk.yaw+=(e.clientX-drag.x)*.0042; walk.pitch=Math.max(-1.2,Math.min(1.2,walk.pitch+(e.clientY-drag.y)*.0042)); drag={x:e.clientX,y:e.clientY}; });
 canvas.addEventListener('pointerup',()=>{ drag=null; });
 document.querySelectorAll('#walkpad [data-k]').forEach(b=>{ const k=b.dataset.k; b.addEventListener('pointerdown',e=>{ e.preventDefault(); KEYS.add(k); b.setPointerCapture(e.pointerId); }); for(const ev of ['pointerup','pointercancel','pointerleave']) b.addEventListener(ev,()=>KEYS.delete(k)); });
 $('walkExit').addEventListener('click',exitWalk);
 
 /* ---------------- gallery ---------------- */
-const SHOTS=[
-  ['photo-aerial-sw.jpg','Aerial over Yogendra Path','photoreal'],
-  ['photo-gate-drone.jpg','Front drone, the tree-column arches','photoreal'],
-  ['photo-front.jpg','Main gate on Hans Marg','photoreal'],
-  ['photo-aerial-se.jpg','Aerial from the park','photoreal'],
-  ['photo-court.jpg','Multi-sport court, ground level','photoreal'],
-  ['photo-pool.jpg','Pool deck','photoreal'],
-  ['photo-aerial-nw.jpg','Aerial over Hans Marg','photoreal'],
-  ['photo-park.jpg','From the park, south-east','photoreal'],
-  ['photo-front-tele.jpg','Front elevation','photoreal'],
-  ['photo-routes.jpg','Vehicle routes, top view','photoreal'],
-  ['photo-aerial-sw-now.jpg','Aerial, under construction','photoreal · now'],
-  ['photo-aerial-sw-before.jpg','Aerial, old Merryland School','photoreal · before'],
-  ['map-1km.jpg','School and every road within about 1 km','model'],
-  ['routes.jpg','Vehicle routes: cars red, school buses blue','model'],
-  ['aerial-sw.jpg','Aerial over Yogendra Path','complete'],
-  ['front.jpg','Main gate on Hans Marg','complete'],
-  ['gate-drone.jpg','Front drone, the tree-column arches','complete'],
-  ['aerial-se.jpg','Aerial from the park','complete'],
-  ['court.jpg','Multi-sport court, ground level','complete'],
-  ['pool.jpg','Pool deck','complete'],
-  ['plaza.jpg','Shaded plaza between the blocks','complete'],
-  ['yogendra.jpg','Yogendra Path, street level','complete'],
-  ['aerial-nw.jpg','Aerial over Hans Marg','complete'],
-  ['front-tele.jpg','Front elevation','complete'],
-  ['plan.jpg','Site plan, top-down','complete'],
-  ['aerial-sw-now.jpg','Aerial over Yogendra Path','now'],
-  ['front-now.jpg','Main gate on Hans Marg','now'],
-  ['aerial-sw-before.jpg','Aerial over Yogendra Path','before'],
-];
+const SHOTS=[["campus-aerial-sw.jpg", "The whole campus from above Yogendra Path", "photoreal · day"],
+  ["campus-front.jpg", "The front from Hans Marg", "photoreal · day"],
+  ["campus-west-eve.jpg", "The Hans Marg side in the evening", "photoreal · evening"],
+  ["campus-gate.jpg", "The gate and wall sign on Hans Marg", "photoreal · day"],
+  ["campus-east-eve.jpg", "Pool, plaza and play court in the evening", "photoreal · evening"],
+  ["campus-court.jpg", "The multi-sport court under the arches", "photoreal · day"],
+  ["campus-aerial-nw-eve.jpg", "Over Hans Marg at dusk", "photoreal · evening"],
+  ["campus-north.jpg", "The north side with its play zones", "photoreal · day"],
+  ["campus-pool.jpg", "The pool, shallow end and deep end", "photoreal · day"],
+  ["campus-pool-levels.jpg", "The two-level pool from above", "photoreal · day"],
+  ["campus-pool-eve.jpg", "The pool after sunset", "photoreal · evening"],
+  ["campus-se-eve.jpg", "The annex from the park side at dusk", "photoreal · evening"],
+  ["campus-plaza.jpg", "The shaded plaza between the blocks", "photoreal · day"],
+  ["campus-play.jpg", "Climbing dome, swings and creeper pergola", "photoreal · day"],
+  ["campus-storytelling.jpg", "Storytelling seats and the rounded planter corner", "photoreal · day"],
+  ["campus-roof.jpg", "Rooftop futsal and urban farm on the main block", "photoreal · day"],
+  ["campus-front-eve.jpg", "The front with the lights on", "photoreal · evening"],
+  ["campus-in-lobby.jpg", "Entry lobby and reception", "photoreal · inside"],
+  ["campus-in-basement-reception.jpg", "Lower reception", "photoreal · inside"],
+  ["campus-in-amphitheatre.jpg", "The amphitheatre", "photoreal · inside"],
+  ["campus-in-kg.jpg", "A KG 1 learning studio", "photoreal · inside"],
+  ["campus-in-open-studio.jpg", "Open studio on the ground floor", "photoreal · inside"],
+  ["campus-in-dining.jpg", "The dining hall", "photoreal · inside"],
+  ["campus-in-indoor-play.jpg", "Indoor play in the annex", "photoreal · inside"],
+  ["campus-in-library.jpg", "Learning resource centre with its triangular ceiling", "photoreal · inside"],
+  ["campus-in-classroom.jpg", "A Grade 3 learning studio", "photoreal · inside"],
+  ["campus-in-lego.jpg", "The Lego lab", "photoreal · inside"],
+  ["campus-in-hall.jpg", "The multi-purpose hall", "photoreal · inside"],
+  ["campus-in-art.jpg", "Art room", "photoreal · inside"],
+  ["campus-in-science.jpg", "Environmental science lab", "photoreal · inside"],
+  ["campus-in-makers.jpg", "Makers space", "photoreal · inside"],
+  ["campus-in-infirmary.jpg", "The infirmary", "photoreal · inside"],
+  ["campus-in-music.jpg", "Music room", "photoreal · inside"],
+  ["photo-aerial-sw-now.jpg", "Aerial, under construction", "photoreal · now"],
+  ["photo-aerial-sw-before.jpg", "Aerial, old Merryland School", "photoreal · before"]];
 function openGallery(){
   stopTour(); exitWalk(); const g=$('galGrid');
-  if(!g.childElementCount){ for(const [f,t,ph] of SHOTS){ const fig=document.createElement('figure'); const img=new Image(); img.loading='lazy'; img.alt=`${t} (${ph})`; img.src='gallery/'+f; img.onerror=()=>fig.remove(); img.addEventListener('click',()=>{ $('lbImg').src=img.src; $('lbImg').alt=img.alt; $('lbCap').textContent=`${t} · ${ph}`; $('lightbox').hidden=false; $('lbClose').focus(); });
+  if(!g.childElementCount){ for(const [f,t,ph] of SHOTS){ const fig=document.createElement('figure'); const img=new Image(); img.loading='lazy'; img.alt=`${t} (${ph})`; img.src='gallery/'+f; img.onerror=()=>fig.remove(); img.tabIndex=0; img.setAttribute('role','button'); img.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); img.click(); } }); img.addEventListener('click',()=>{ $('lbImg').src=img.src; $('lbImg').alt=img.alt; $('lbCap').textContent=`${t} · ${ph}`; $('lightbox').hidden=false; $('lbClose').focus(); });
     fig.append(img); const cap=document.createElement('figcaption'); cap.innerHTML=`<b></b><span></span>`; cap.querySelector('b').textContent=t; cap.querySelector('span').textContent=ph; fig.append(cap); g.append(fig); } }
   $('gallery').hidden=false; $('galClose').focus();
 }
@@ -1979,470 +1629,64 @@ for(const [id,ph] of [['phBefore','before'],['phNow','now'],['phAfter','after']]
 $('buildBtn').addEventListener('click',()=>{ stopTour(); exitWalk(); if(camera.position.y<20) goView('aerial-sw'); playBuild(); });
 $('tourBtn').addEventListener('click',()=>tour?stopTour():startTour());
 $('capBtn').addEventListener('click',stopTour);
-$('walkBtn').addEventListener('click',()=>walk?exitWalk():enterWalk());
+$('wmenu').addEventListener('click',()=>{ const on=document.body.classList.toggle('menu'); $('wmenu').setAttribute('aria-expanded',String(on)); $('wmenu').textContent=on?'Close menu':'Menu'; if(!on) canvas.focus({preventScroll:true}); });
+$('walkBtn').addEventListener('click',()=>{ if(walk) exitWalk(); else { if(ST.phase==='after') enterWalk(); else enterWalk({x:-52,y:0,z:-13.6,yaw:-Math.PI/2,pitch:.08}); } });
 function setNames(on){ ST.labels=on; GAUGE.visible=on&&!build; $('tgLabels').checked=on; const b=$('namesBtn'); b.setAttribute('aria-pressed',String(on)); b.querySelector('b').textContent=on?'Names on':'Names off'; b.querySelector('span').textContent=on?'click to hide · N':'click to show · N'; }
 $('tgLabels').addEventListener('change',e=>setNames(e.target.checked));
 $('namesBtn').addEventListener('click',()=>setNames(!ST.labels));
 addEventListener('keydown',e=>{ if(e.code==='KeyN'&&!walk&&!e.metaKey&&!e.ctrlKey&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))) setNames(!ST.labels); });
 $('tgContext').addEventListener('change',e=>{ ST.context=e.target.checked; applyVis(); });
 $('tgSat').addEventListener('change',e=>{ ST.sat=e.target.checked; applyVis(); });
+$('tDay').addEventListener('click',()=>setEvening(false)); $('tEve').addEventListener('click',()=>setEvening(true)); $('eveBtn').addEventListener('click',()=>setEvening(DAY.to===0));
 $('tgRoutes').addEventListener('change',e=>{ ST.routes=e.target.checked; applyVis(); });
 $('ctxBtn').addEventListener('click',()=>{ ST.context=!ST.context; applyVis(); });
 $('satBtn').addEventListener('click',()=>{ ST.sat=!ST.sat; applyVis(); });
-addEventListener('keydown',e=>{ if(walk||e.metaKey||e.ctrlKey||(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))) return; if(e.code==='KeyB'){ ST.context=!ST.context; applyVis(); } if(e.code==='KeyS'){ ST.sat=!ST.sat; applyVis(); } });
+addEventListener('keydown',e=>{ if(walk||e.metaKey||e.ctrlKey||(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))) return; if(e.code==='KeyE') setEvening(DAY.to===0); if(e.code==='KeyB'){ ST.context=!ST.context; applyVis(); } if(e.code==='KeyS'){ ST.sat=!ST.sat; applyVis(); } });
 $('tgModel').addEventListener('change',e=>{ ST.model=e.target.checked; applyStyle(); });
-const DAYS=[['21 Mar',80],['21 Jun',172],['14 Dec',348],['21 Dec',355]];
-for(const [t,d] of DAYS){ const c=document.createElement('button'); c.className='chip'; c.textContent=t; c.setAttribute('aria-pressed',String(d===SUN.day)); c.addEventListener('click',()=>{ SUN.day=d; document.querySelectorAll('#days .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c))); applySun(); }); $('days').appendChild(c); }
-$('sunTime').addEventListener('input',e=>{ SUN.hour=+e.target.value; applySun(); });
 $('sheetToggle').addEventListener('click',()=>{ const p=$('panel'); const c=p.classList.toggle('collapsed'); $('sheetToggle').setAttribute('aria-expanded',String(!c)); $('sheetToggle').querySelector('span').textContent=c?'tap to show':'tap to hide'; });
 if(matchMedia('(max-width:760px), (max-height:500px)').matches){ $('panel').classList.add('collapsed'); $('sheetToggle').setAttribute('aria-expanded','false'); $('sheetToggle').querySelector('span').textContent='tap to show'; }
 
 
-/* ---------------- inside the school: floors cut open, from the interior drawings ----------------
-   Data: ctx/interiors.json, made from the 26_1711 KGK furniture layouts (Interiors GFC package R1) for the
-   main and annex blocks (walls, glazing, furniture, joinery, fixtures, room names); Level 00 room names
-   of the main block from the EDI spatial zoning (14 Oct 2026). Fourth floor of the main block: furniture only
-   (its drawing has no walls). */
-ST.inside=null;
-const IN={data:null,root:new THREE.Group(),lv:[],tall:[],ceil:[],loading:null,prevNames:null};
-ST.eye=false;
-scene.add(IN.root); IN.root.visible=false;
-const IMAT={
-  wall:M('#F2EFE9',{r:.92,model:'#F2EFE9'}),
-  floor:M('#DDD4C4',{r:.8,model:'#ECE8E1'}),
-  ceil:M('#F7F6F3',{r:.95,model:'#F7F6F3'}),
-  glass:M('#CFE3EC',{r:.06,op:.32,dw:false,noCast:true,model:'#DDE8EE'}),
-  frame:M('#3B403A',{r:.5,m:.3,model:'#9A9E98'}),
-  mill:M('#D8C6A4',{r:.72,model:'#E6DDCC'}),
-  furn:M('#FFFFFF',{r:.7,model:'#ECE8E1'}),
-  fix:M('#FBFBFA',{r:.3,model:'#F6F4F0'}),
-  sage:M('#A7B59D',{r:.85,model:'#E3E6DE'}),
-  wood:M('#CDA676',{r:.6,model:'#E6DDCC'}),
-  pot:M('#F2F0EB',{r:.5,model:'#F2F0EB'}),
-  leaf:M('#4F7A3A',{r:.8,model:'#D9DED2'}),
-};
-const CYLD=new THREE.CylinderGeometry(1,1,1,40), CYL8=new THREE.CylinderGeometry(1,1,1,8);
-const IN_MILL={};
-function inMillMat(hex){ return IN_MILL[hex]||(IN_MILL[hex]=M(hex,{r:.72,model:'#E6DDCC'})); }
-IMAT.ceil.emissive=new THREE.Color('#9C988F');
-const IN_LEVELS=[-3.0,LV.L0,LV.L1,LV.L2,LV.L3,LV.L4];
-function inExtrude(list,y0,h,mat,parent){
-  const P=[],N=[];
-  const tri=(a,b,c,n)=>{ P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]); for(let i=0;i<3;i++) N.push(n[0],n[1],n[2]); };
-  const y1=y0+h;
-  for(const f of list){
-    const pts=[]; for(let i=0;i+1<f.length;i+=2) pts.push(new THREE.Vector2(f[i],f[i+1]));
-    if(pts.length>3&&pts[0].distanceTo(pts[pts.length-1])<.01) pts.pop();
-    if(pts.length<3) continue;
-    if(THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
-    let tris; try{ tris=THREE.ShapeUtils.triangulateShape(pts,[]); }catch(e){ continue; }
-    for(const t of tris){ const a=pts[t[0]],b=pts[t[1]],c=pts[t[2]]; tri([a.x,y1,a.y],[c.x,y1,c.y],[b.x,y1,b.y],[0,1,0]); }
-    for(let i=0;i<pts.length;i++){ const a=pts[i],b=pts[(i+1)%pts.length],dx=b.x-a.x,dz=b.y-a.y,L=Math.hypot(dx,dz); if(L<1e-4) continue; const n=[dz/L,0,-dx/L];
-      tri([a.x,y0,a.y],[b.x,y1,b.y],[b.x,y0,b.y],n); tri([a.x,y0,a.y],[a.x,y1,a.y],[b.x,y1,b.y],n); }
-  }
-  if(!P.length) return;
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
-  const m=new THREE.Mesh(g,mat); m.castShadow=true; m.receiveShadow=true; parent.add(m);
-}
-// canvas-drawn textures for the interior finishes (pegboard, jali, blue-pottery mosaic, block-printed fabric,
-// perforated gypsum, expanded mesh, Jaipur motifs on cabinets and glass)
-function inTex(){
-  if(IN.tx) return IN.tx;
-  const T={};
-  T.peg=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.fillStyle='rgba(60,40,20,.6)'; for(let y=8;y<h;y+=16) for(let x=8;x<w;x+=16){ g.beginPath(); g.arc(x,y,2.6,0,7); g.fill(); } },{repeat:true});
-  T.jali=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(90,70,50,.75)'; g.lineWidth=6; const s=32;
-    for(let k=-h;k<w+h;k+=s){ g.beginPath(); g.moveTo(k,0); g.lineTo(k+h,h); g.stroke(); g.beginPath(); g.moveTo(k,h); g.lineTo(k+h,0); g.stroke(); }
-    g.fillStyle='rgba(90,70,50,.7)'; for(let y=0;y<=h;y+=s) for(let x=0;x<=w;x+=s){ g.beginPath(); g.arc(x,y,5,0,7); g.fill(); } },{repeat:true});
-  T.mosaic=ctex(256,256,(g,w,h)=>{ const r=rng(51); g.fillStyle='#F4F6FA'; g.fillRect(0,0,w,h);
-    for(let i=0;i<320;i++){ const x=r()*w,y=r()*h,q=6+r()*14; g.fillStyle=['#1F4E9E','#2F6CC0','#7EA6DA','#FFFFFF','#173C7A','#9DBBE3'][Math.floor(r()*6)];
-      g.beginPath(); g.moveTo(x,y); g.lineTo(x+q,y+r()*4); g.lineTo(x+q*.7,y+q); g.lineTo(x-r()*3,y+q*.8); g.closePath(); g.fill(); } },{repeat:true});
-  T.fabric=ctex(256,256,(g,w,h)=>{ g.fillStyle='#2B4A82'; g.fillRect(0,0,w,h);
-    for(let y=16;y<h;y+=32) for(let x=(y/32)%2?0:16;x<w;x+=32){ g.fillStyle='rgba(240,236,224,.92)';
-      for(let k=0;k<8;k++){ const q=k*Math.PI/4; g.beginPath(); g.ellipse(x+Math.cos(q)*7,y+Math.sin(q)*7,4.5,2,q,0,7); g.fill(); }
-      g.fillStyle='#E3B43C'; g.beginPath(); g.arc(x,y,3,0,7); g.fill(); }
-    g.fillStyle='rgba(240,236,224,.9)'; g.fillRect(0,0,w,5); g.fillRect(0,h-5,w,5); },{repeat:true});
-  T.perf=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.fillStyle='rgba(80,80,80,.5)'; for(let y=4;y<h;y+=8) for(let x=4;x<w;x+=8){ g.beginPath(); g.arc(x,y,1.5,0,7); g.fill(); }
-    g.fillStyle='rgba(0,0,0,.1)'; g.fillRect(0,0,w,3); g.fillRect(0,0,3,h); },{repeat:true});
-  T.mesh=ctex(128,128,(g,w,h)=>{ g.fillStyle='#202224'; g.fillRect(0,0,w,h); g.strokeStyle='#7A7D82'; g.lineWidth=3;
-    for(let y=-16;y<h+16;y+=16) for(let x=-32;x<w+32;x+=32){ const o=(Math.round(y/16)%2)?16:0; g.beginPath(); g.moveTo(x+o,y); g.lineTo(x+o+16,y+8); g.lineTo(x+o,y+16); g.lineTo(x+o-16,y+8); g.closePath(); g.stroke(); } },{repeat:true});
-  T.motif=ctex(256,256,(g,w,h)=>{ g.fillStyle='#ffffff'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(110,90,70,.4)'; g.lineWidth=3; const q=64;
-    for(let y=0;y<h;y+=q) for(let x=0;x<w;x+=q){ g.beginPath(); g.moveTo(x+q/2,y+8); g.lineTo(x+q-8,y+q/2); g.lineTo(x+q/2,y+q-8); g.lineTo(x+8,y+q/2); g.closePath(); g.stroke();
-      g.beginPath(); g.arc(x+q/2,y+q/2,6,0,7); g.stroke(); } },{repeat:true});
-  T.glass=ctex(512,128,(g,w,h)=>{ g.clearRect(0,0,w,h); g.fillStyle='rgba(255,255,255,.9)'; const q=32;
-    for(let x=0;x<w;x+=q){ g.beginPath(); g.moveTo(x+q/2,h/2-15); g.lineTo(x+q/2+15,h/2); g.lineTo(x+q/2,h/2+15); g.lineTo(x+q/2-15,h/2); g.closePath(); g.fill(); }
-    g.fillRect(0,h/2-30,w,4); g.fillRect(0,h/2+26,w,4); },{repeat:true});
-  IN.tx={T,mats:{},motifM:new THREE.MeshStandardMaterial({color:'#ffffff',map:T.motif,roughness:.7}),
-    glassM:new THREE.MeshStandardMaterial({color:'#ffffff',map:T.glass,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide,roughness:.3}),
-    autexM:new THREE.MeshStandardMaterial({color:'#F7F6F2',roughness:.9,side:THREE.DoubleSide,emissive:new THREE.Color('#3E3C38')}),
-    fabM:new THREE.MeshStandardMaterial({color:'#ffffff',map:T.fabric,roughness:.95,side:THREE.DoubleSide,emissive:new THREE.Color('#1C1B1A')})};
-  return IN.tx;
-}
-// one material per colour (and texture), shared by the extruded arches, panels and ceilings
-function inMat(col,tex,o={}){
-  const X=inTex(), hx=col&&col.isColor?col.getHexString():String(col).replace('#',''), key=hx+'|'+(tex||'')+'|'+(o.side||'');
-  if(!X.mats[key]){ const m=new THREE.MeshStandardMaterial({color:'#'+hx,roughness:o.r??.65,side:o.side||THREE.FrontSide});
-    if(tex){ m.map=X.T[tex]; } if(o.em) m.emissive=new THREE.Color(o.em); X.mats[key]=m; }
-  return X.mats[key];
-}
-function inBuildBlock(B,y,parent,D,isAnnex,li){
-  const types=D.types, themes=D.themes||[], b=new Batch();
-  // floor plate under the block, and a ceiling for the eye-level views
-  const xs=[],zs=[]; for(const w of B.walls) for(let i=0;i<w.length;i+=2){ xs.push(w[i]); zs.push(w[i+1]); }
-  for(const f of B.furn){ xs.push(f[0]); zs.push(f[1]); }
-  if(xs.length){ const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs); b.bb(IMAT.floor,x0-.3,y-.22,z0-.3,x1+.3,y+.005,z1+.3);
-    const cg=new THREE.Mesh(BOX,IMAT.ceil); cg.scale.set(x1-x0+.6,.1,z1-z0+.6); cg.position.set((x0+x1)/2,y+3.05,(z0+z1)/2); cg.visible=false; parent.add(cg); IN.ceil.push(cg); }
-  // finished floors of the furnished rooms, and their inlays (terrazzo circles, stepping dots, octagonal rugs)
-  for(const [th,rects] of (B.floors||[])){ const c=new THREE.Color(themes[th].floor);
-    for(const [x0,z0,x1,z1] of rects) b.add(BOX,IMAT.furn,(x0+x1)/2,y+.012,(z0+z1)/2,x1-x0,.012,z1-z0,0,0,0,'XYZ',c); }
-  for(const [x,z,r,hex,sides,rz] of (B.decals||[])){ if(sides==='ell') b.add(CYLD,IMAT.furn,x,y+.023,z,r,.012,rz,0,0,0,'XYZ',new THREE.Color(hex));
-    else b.add(sides===8?CYL8:CYLD,IMAT.furn,x,y+.024+(r<.6?.002:0),z,r,.012,r,0,sides===8?Math.PI/8:0,0,'XYZ',new THREE.Color(hex)); }
-  // rectangular inlays: carpet bands, art-room borders, blue-pottery tiles, terrazzo motifs, hazard tape, the MPH court lines
-  for(const [x,z,w,dd,a,hex] of (B.rdecals||[])){ const ry=a*Math.PI/180, ux=Math.cos(ry), uz=-Math.sin(ry), vx=Math.sin(ry), vz=Math.cos(ry);
-    if(hex==='hazard'||hex==='hazardB'){ const blue=hex==='hazardB'; b.add(BOX,IMAT.furn,x,y+.02,z,w,.01,dd,0,ry,0,'XYZ',new THREE.Color(blue?'#F4F2EE':'#E9B824'));
-      for(let s=-w/2+.2;s<w/2-.1;s+=.32) b.add(BOX,IMAT.furn,x+ux*s,y+.026,z+uz*s,.1,.01,dd*.8,0,ry+.55,0,'XYZ',new THREE.Color(blue?'#2F5DA8':'#E07A2E')); }
-    else if(hex==='court'){ const c=new THREE.Color('#F4F1EA'), t=.06;
-      for(const s of [-1,1]){ b.add(BOX,IMAT.furn,x+vx*s*dd/2,y+.03,z+vz*s*dd/2,w,.01,t,0,ry,0,'XYZ',c); b.add(BOX,IMAT.furn,x+ux*s*w/2,y+.03,z+uz*s*w/2,t,.01,dd,0,ry,0,'XYZ',c); }
-      b.add(BOX,IMAT.furn,x,y+.03,z,t,.01,dd,0,ry,0,'XYZ',c);
-      for(let i=0;i<28;i++){ const q=i/28*Math.PI*2; b.add(BOX,IMAT.furn,x+Math.cos(q)*1.8,y+.03,z+Math.sin(q)*1.8,.42,.01,t,0,-q+Math.PI/2,0,'XYZ',c); } }
-    else b.add(BOX,IMAT.furn,x,y+.02,z,w,.01,dd,0,ry,0,'XYZ',new THREE.Color(hex));
-  }
-  // walls and glazing go in a 'tall' group: sliced at 1.45 m for the overview (like a plan cut), full height at eye level
-  const tall=new THREE.Group(); tall.position.y=y; parent.add(tall); IN.tall.push(tall);
-  inExtrude(B.walls,0,3.0,IMAT.wall,tall);
-  const byTheme={}; for(const m of B.mill){ const th=m[0]; (byTheme[th]=byTheme[th]||[]).push(m.slice(1)); }
-  for(const th in byTheme) inExtrude(byTheme[th],y,.9,inMillMat((themes[th]&&themes[th].c.mill)||'#D8C6A4'),parent);
-  const gb=new Batch();
-  const gmb=new Batch(), GM=inTex().glassM;
-  for(const [x0,z0,x1,z1] of B.glass){ const dx=x1-x0,dz=z1-z0,L=Math.hypot(dx,dz); if(L<.25) continue; const ry=Math.atan2(-dz,dx);
-    if(L>=.6){ const n=Math.max(1,Math.round(L/1.2)); for(let i=0;i<n;i++){ const f=(i+.5)/n; gmb.add(PLANE,GM,x0+dx*f,1.2,z0+dz*f,L/n-.04,.34,1,0,ry,0); } }
-    gb.add(BOX,IMAT.glass,(x0+x1)/2,1.4,(z0+z1)/2,L,2.6,.03,0,ry,0); gb.add(BOX,IMAT.frame,(x0+x1)/2,2.72,(z0+z1)/2,L,.05,.05,0,ry,0); }
-  gb.build(tall); gmb.build(tall);
-  const colOf=(ti,th)=>{ const t=types[ti]; const hx=(themes[th]&&themes[th].c[t.k])||t.c; return new THREE.Color(hx); };
-  const legs4=(x,z,sw,sd,hh,ry,th=.03)=>{ const cs=Math.cos(ry),sn=Math.sin(ry);
-    for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ const lx=u*(sw/2-.03),lz=v*(sd/2-.03); b.add(BOX,IMAT.frame,x+lx*cs+lz*sn,y+hh/2,z-lx*sn+lz*cs,th,hh,th,0,ry,0); } };
-  // a back panel on the side away from what the seat faces (face = direction to its table, degrees in the x-z plane)
-  const backOf=(x,z,face,len,depth,y0,hgt,c)=>{ const fr=face*Math.PI/180, dx=Math.cos(fr), dz=Math.sin(fr);
-    b.add(BOX,IMAT.furn,x-dx*(depth/2-.03),y+y0+hgt/2,z-dz*(depth/2-.03),len,hgt,.05,0,Math.atan2(-dx,-dz),0,'XYZ',c); };
-  for(const f of B.furn){
-    const [x,z,w,d,a,ti,shape,th,face]=f; const t=types[ti]||types[types.length-1], k=t.k, h=t.h, ry=a*Math.PI/180, c=colOf(ti,th);
-    const theme=(themes[th]&&themes[th].k)||'';
-    if(k.startsWith('table')){
-      if(shape===1){ b.add(CYLD,IMAT.furn,x,y+h-.02,z,w/2,.04,w/2,0,0,0,'XYZ',c); b.add(CYL,IMAT.frame,x,y+(h-.04)/2,z,.04,h-.04,.04); }
-      else if(theme==='reception'&&k==='table-high'){ b.add(BOX,IMAT.furn,x,y+h/2,z,w,h,d,0,ry,0,'XYZ',c); b.add(BOX,IMAT.furn,x,y+h+.02,z,w*1.02,.04,d*1.25,0,ry,0,'XYZ',c); }   // white geometric reception desk
-      else { b.add(BOX,IMAT.furn,x,y+h-.02,z,w,.04,d,0,ry,0,'XYZ',c); legs4(x,z,w,d,h-.04,ry,.035); }
-    } else if(k==='chair'||k==='chair-high'||k==='stool'){
-      if(theme==='reception'&&k==='chair'){ b.add(BOX,IMAT.furn,x,y+.21,z,w,.42,d,0,ry,0,'XYZ',c); if(face!==999) backOf(x,z,face,w,d,.42,.38,c); else b.add(BOX,IMAT.furn,x,y+.6,z-d/2+.06,w,.38,.1,0,ry,0,'XYZ',c); }
-      else {
-        const sw=Math.min(w,.5)*.92, sd=Math.min(d,.5)*.92, sh=k==='chair-high'?.5:h;
-        if(k==='stool'&&theme==='library') b.add(CYL8,IMAT.furn,x,y+h/2,z,sw/2,h,sw/2,0,0,0,'XYZ',c);
-        else { b.add(BOX,IMAT.furn,x,y+sh-.025,z,sw,.05,sd,0,ry,0,'XYZ',c); legs4(x,z,sw,sd,sh-.05,ry,.025); if(face!==999) backOf(x,z,face,sw,sd,sh,k==='chair-high'?.5:.3,c); }
-      }
-    } else if(k==='sofa'){
-      b.add(BOX,IMAT.furn,x,y+.21,z,w,.42,d,0,ry,0,'XYZ',c);
-      if(face!==999) backOf(x,z,face,Math.max(w,d),Math.min(w,d),.42,.36,c);
-    } else if(k==='cushion'){
-      const r=Math.min(w,d)/2; b.add(theme==='library'?CYL8:CYL,IMAT.furn,x,y+h/2,z,r,h,r,0,0,0,'XYZ',c);
-    } else if(k==='board'){ b.add(BOX,IMAT.furn,x,y+.9+h/4,z,w,h/2,Math.min(d,.08),0,ry,0,'XYZ',c); }
-    else b.add(BOX,(k==='storage'||k==='locker')&&/^(kg|kgcommons|primary|pcommons|library|reception|dining)$/.test(theme)?inTex().motifM:IMAT.furn,x,y+h/2,z,w*.96,h,d*.96,0,ry,0,'XYZ',c);
-  }
-  // featured finishes from the interior visuals; ceilings and anything hung from them show only at eye level
-  const cb=new Batch(), cy=y+2.92, cgrp=new THREE.Group(); cgrp.visible=false; parent.add(cgrp); IN.ceil.push(cgrp);
-  if(!IMAT.cfurn){ IMAT.cfurn=IMAT.furn.clone(); IMAT.cfurn.emissive=new THREE.Color('#4A4844'); }
-  const C=h=>new THREE.Color(h);
-  const bar=(bt,col,x0,z0,x1,z1,yy,th,hh)=>{ const L=Math.hypot(x1-x0,z1-z0); if(L<.05) return; bt.add(BOX,IMAT.cfurn,(x0+x1)/2,yy,(z0+z1)/2,L,hh,th,0,Math.atan2(-(z1-z0),x1-x0),0,'XYZ',col); };
-  const clip=(px,pz,dx,dz,x0,z0,x1,z1)=>{ let t0=-1e9,t1=1e9;
-    for(const [p,dv,lo,hi] of [[px,dx,x0,x1],[pz,dz,z0,z1]]){ if(Math.abs(dv)<1e-9){ if(p<lo||p>hi) return null; continue; } let u=(lo-p)/dv, v=(hi-p)/dv; if(u>v)[u,v]=[v,u]; t0=Math.max(t0,u); t1=Math.min(t1,v); }
-    return t1>t0?[t0,t1]:null; };
-  // an arched frame with real depth (or a recessed niche) standing against a wall; ry turns it to the wall
-  IN.archG=IN.archG||{};
-  const archAt=(px,pz,ry,w,hh,c,fill,tex=null,depth=.14,t=.12)=>{
-    const r=w/2, sh=Math.max(.25,hh-r), key=[w,hh,depth,t].map(v=>v.toFixed(2)).join();
-    if(!IN.archG[key]){ const sp=new THREE.Shape(); sp.moveTo(-r,0); sp.lineTo(-r,sh); sp.absarc(0,sh,r,Math.PI,0,true); sp.lineTo(r,0); sp.lineTo(r-t,0); sp.lineTo(r-t,sh); sp.absarc(0,sh,r-t,0,Math.PI,false); sp.lineTo(-r+t,0); sp.closePath();
-      const g=new THREE.ExtrudeGeometry(sp,{depth,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:2,curveSegments:28}); g.translate(0,0,-depth/2);
-      const fs=new THREE.Shape(); fs.moveTo(-r+t,0); fs.lineTo(-r+t,sh); fs.absarc(0,sh,r-t,Math.PI,0,true); fs.lineTo(r-t,0); fs.closePath();
-      IN.archG[key]={g,fg:new THREE.ShapeGeometry(fs,28)}; }
-    const AG=IN.archG[key], nx=Math.sin(ry), nz=Math.cos(ry);
-    const fm=new THREE.Mesh(AG.g,inMat(c)); fm.position.set(px+nx*depth/2,y,pz+nz*depth/2); fm.rotation.y=ry; fm.castShadow=true; fm.receiveShadow=true; parent.add(fm);
-    if(fill){ const m=new THREE.Mesh(AG.fg,inMat(fill,tex)); m.position.set(px+nx*.01,y,pz+nz*.01); m.rotation.y=ry; m.receiveShadow=true; parent.add(m); } };
-  for(const [kind,x,z,w,hh,a,hex,y0] of (B.extras||[])){
-    const ry=a*Math.PI/180, ux=Math.cos(ry), uz=-Math.sin(ry), nx=Math.sin(ry), nz=Math.cos(ry);   // along the wall / into the room
-    if(kind==='feature'){
-      b.add(BOX,IMAT.sage,x,y+hh/2,z,w,hh,.06,0,ry,0);
-      b.add(BOX,IMAT.wood,x-.02,y+2.6,z,w,.45,.08,0,ry,0); b.add(BOX,IMAT.wood,x-.02,y+.45,z,w,.9,.08,0,ry,0);
-      for(let i=0;i<12;i++){ const o=w/2+.15+i*.12; for(const s of [-1,1]) b.add(BOX,IMAT.wood,x+ux*o*s,y+hh/2,z+uz*o*s,.05,hh,.07,0,ry,0); }
-    } else if(kind==='logo'){
-      if(!IN.logoTex) IN.logoTex=ctex(1024,512,(g,cw,ch)=>{ g.clearRect(0,0,cw,ch); const lh=cw*LOGO.naturalHeight/Math.max(1,LOGO.naturalWidth); kgkLogo(g,0,(ch-lh)/2,cw); });
-      const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/2),new THREE.MeshStandardMaterial({map:IN.logoTex,transparent:true,emissive:new THREE.Color('#FFE9C8'),emissiveMap:IN.logoTex,emissiveIntensity:.35,roughness:.5}));
-      m.position.set(x-.06,y+1.85,z); m.rotation.y=ry+Math.PI; parent.add(m);
-    } else if(kind==='plant'){
-      b.add(CYL,IMAT.pot,x,y+.22,z,.22,.44,.22);
-      for(const [ox,oy,oz,r] of [[0,.75,0,.32],[.12,1.0,.05,.24],[-.1,.95,-.08,.22]]) b.add(HEAD,IMAT.leaf,x+ox,y+oy*(hh/1.2),z+oz,r,r*1.1,r);
-    } else if(kind==='arch'){
-      const hx=(hex||'#8FAA88').toUpperCase();
-      if(hx==='#2F5DA8'){ archAt(x,z,ry,w,hh,C(hx),C('#FFFFFF'),'mosaic',.2,.14);                          // dining: recessed niche seat in blue-pottery mosaic
-        b.add(BOX,IMAT.furn,x+nx*.3,y+.23,z+nz*.3,w-.3,.46,.5,0,ry,0,'XYZ',C('#C9A27C')); b.add(BOX,IMAT.furn,x+nx*.3,y+.5,z+nz*.3,w-.35,.08,.46,0,ry,0,'XYZ',C('#2F5DA8')); }
-      else if(hx==='#C9A27C') archAt(x,z,ry,w,hh,C(hx),C('#F4F2EE'),'jali',.16,.1);                    // primary studio: arched jali niche
-      else if(w>=1.5) archAt(x,z,ry,w,hh,C(hx),null,null,.32,.22);                                         // KG commons: deep arched entryway
-      else { archAt(x,z,ry,w,hh,C(hx),C('#D9BF99'),'peg',.12,.1); }                                      // KG suite: arched door with a pegboard leaf
-    }
-    else if(kind==='nook'){                                  // library reading nook: a yellow arch set into white shelving
-      archAt(x+nx*.02,z+nz*.02,ry,w,hh,C('#F3F1EC'),C(hex||'#E8C35B'),null,.42,.16);
-      for(const s of [-1,1]){ const o=s*(w/2+.75); b.add(BOX,IMAT.furn,x+ux*o+nx*.2,y+1.2,z+uz*o+nz*.2,1.4,2.4,.36,0,ry,0,'XYZ',C('#F3F1EC'));
-        for(let k=0;k<4;k++) for(let j=0;j<5;j++) b.add(BOX,IMAT.furn,x+ux*(o-.55+j*.27)+nx*.3,y+.35+k*.55,z+uz*(o-.55+j*.27)+nz*.3,.2,.3,.1,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C'][(j+k)%5])); }
-      b.add(BOX,IMAT.furn,x+nx*.75,y+.22,z+nz*.75,w*.85,.44,.6,0,ry,0,'XYZ',C('#E8C35B'));
-    } else if(kind==='peg'){                                 // makers lab: arched perforated wooden pegboards for tools
-      const pw=w/3; for(let i=0;i<3;i++){ const o=-w/2+pw*(i+.5); archAt(x+ux*o+nx*.02,z+uz*o+nz*.02,ry,pw*.94,hh,C('#B8925E'),C('#D9BE93'),'peg',.06,.06);
-        for(let k=0;k<5;k++) b.add(BOX,IMAT.furn,x+ux*(o-.3+k*.15)+nx*.1,y+1.0+(k%3)*.35,z+uz*(o-.3+k*.15)+nz*.1,.04,.22,.04,0,ry,(k%2?.3:-.2),'YXZ',C(['#C44B3A','#2F5DA8','#3B3D40','#E3B43C'][k%4])); }
-    } else if(kind==='loft'){                                // KG learning commons play house: white platform with arched openings, slide and talk tube
-      const W2=C('#F6F4F0'), sg=C('#A9BFA0');
-      b.add(BOX,IMAT.furn,x,y+.5,z,w,1.0,hh*.9,0,ry,0,'XYZ',W2);
-      b.add(BOX,IMAT.furn,x-ux*w*.18,y+1.0+.75,z-uz*w*.18,w*.58,1.5,hh*.85,0,ry,0,'XYZ',W2);
-      for(const o of [-.9,0,.9]) archAt(x+ux*o+nx*(hh*.45+.02),z+uz*o+nz*(hh*.45+.02),ry,.7,.85,W2,C('#C9B9A6'));
-      for(const o of [-.75,.25]) archAt(x+ux*o+nx*(hh*.43+.02),z+uz*o+nz*(hh*.43+.02),ry,.6,2.3,W2,C('#DCCFC0'));
-      slab(b,IMAT.furn,[x+ux*(w/2),y+1.0,z+uz*(w/2)],[x+ux*(w/2+1.8),y+.15,z+uz*(w/2+1.8)],.55,.06);
-      b.add(BOX,IMAT.sage,x+ux*(w/2+.9),y+.62,z+uz*(w/2+.9),1.9,.04,.6,0,ry,-.44,'YXZ');
-      rod(b,IMAT.wood,[x-ux*w*.45,y+1.0,z-uz*w*.45],[x-ux*w*.45,y+2.6,z-uz*w*.45],.05);
-      for(const o of [-1.2,.2]) b.add(HEAD,IMAT.furn,x+ux*o+nx*(hh*.5+.6),y+.25,z+uz*o+nz*(hh*.5+.6),.25,.25,.25,0,0,0,'XYZ',C('#E7B9A2'));
-    } else if(kind==='swing'){                               // low bench swings hung from the ceiling
-      b.add(CYLD,IMAT.furn,x,y+.38,z,w/2,.14,hh/2,0,ry,0,'XYZ',C('#E9D9C6'));
-      for(const s of [-1,1]) rod(cb,IMAT.frame,[x+ux*s*w*.4,y+.45,z+uz*s*w*.4],[x+ux*s*w*.4,y+2.95,z+uz*s*w*.4],.01);
-    } else if(kind==='amphi'){                               // amphi-style stepped seating in soft finishes
-      for(let i=0;i<9;i++){ const q=(-60+i*15)*Math.PI/180;
-        for(const [r,h,c] of [[w,.42,'#A8949E'],[w+.55,.8,'#C9A2B5']]) b.add(BOX,IMAT.furn,x+Math.cos(q+ry)*r,y+h/2,z-Math.sin(q+ry)*r,.5,h,.5,0,q+ry+Math.PI/2,0,'XYZ',C(c)); }
-    } else if(kind==='island'){                              // interactive digital island
-      b.add(BOX,IMAT.furn,x,y+.45,z,w,.9,hh,0,ry,0,'XYZ',C('#F4F2EE')); b.add(BOX,IMAT.furn,x,y+.905,z,w*.55,.01,hh*.7,0,ry,0,'XYZ',C('#2F5DA8'));
-    } else if(kind==='cart'){                                // mobile book carts
-      b.add(BOX,IMAT.furn,x,y+.45,z,w,.08,hh,0,ry,0,'XYZ',C('#F3F1EC')); b.add(BOX,IMAT.furn,x,y+.85,z,w,.06,hh,0,ry,0,'XYZ',C('#F3F1EC'));
-      for(let j=0;j<6;j++) b.add(BOX,IMAT.furn,x+ux*(-w/2+.1+j*.14),y+.62,z+uz*(-w/2+.1+j*.14),.1,.28,hh*.8,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C','#5B6E8A'][j]));
-      legs4(x,z,w,hh,.45,ry,.03);
-    } else if(kind==='rack'){                                // metal-grid drying wall for freshly block-printed textiles
-      const g=C('#C8A15A'); for(let s=-w/2;s<=w/2+1e-6;s+=.5) b.add(BOX,IMAT.furn,x+ux*s+nx*.12,y+hh/2+.3,z+uz*s+nz*.12,.03,hh,.03,0,ry,0,'XYZ',g);
-      for(let k=0;k<=4;k++) b.add(BOX,IMAT.furn,x+nx*.12,y+.3+k*hh/4,z+nz*.12,w,.03,.03,0,ry,0,'XYZ',g);
-      for(let i=0;i<Math.floor(w/.5);i++) b.add(BOX,IMAT.furn,x+ux*(-w/2+.25+i*.5)+nx*.16,y+.9+((i%3)*.45),z+uz*(-w/2+.25+i*.5)+nz*.16,.42,.38,.01,0,ry,0,'XYZ',C(['#2F4F86','#C44B3A','#E3B43C'][i%3]));
-    } else if(kind==='sink'){                                // project trough sink (brass in the art studio, steel in the makers lab)
-      b.add(BOX,IMAT.furn,x+nx*(hh/2+.02),y+.42,z+nz*(hh/2+.02),w,.84,hh,0,ry,0,'XYZ',C('#F1EFEA'));
-      b.add(BOX,IMAT.furn,x+nx*(hh/2+.02),y+.9,z+nz*(hh/2+.02),w,.14,hh,0,ry,0,'XYZ',C(hex||'#C9CDD2'));
-    } else if(kind==='wheel'){                               // pottery wheel with its stool
-      b.add(CYL,IMAT.furn,x,y+.2,z,.3,.4,.3,0,0,0,'XYZ',C('#2F4F86')); b.add(CYLD,IMAT.furn,x,y+.43,z,.2,.05,.2,0,0,0,'XYZ',C('#B7B2AA'));
-      b.add(CYL,IMAT.furn,x+.6,y+.22,z,.18,.44,.18,0,0,0,'XYZ',C('#D7BB8F'));
-    } else if(kind==='arena'){                               // VEX robotics competition arena
-      for(let i=0;i<6;i++) for(let j=0;j<6;j++) b.add(BOX,IMAT.furn,x-w/2+(i+.5)*w/6,y+.03,z-hh/2+(j+.5)*hh/6,w/6,.02,hh/6,0,0,0,'XYZ',C((i+j)%2?'#8E9196':'#B4B7BB'));
-      for(const s of [-1,1]){ b.add(BOX,IMAT.furn,x+s*w/2,y+.16,z,.04,.3,hh,0,0,0,'XYZ',C('#DDE3E8')); b.add(BOX,IMAT.furn,x,y+.16,z+s*hh/2,w,.3,.04,0,0,0,'XYZ',C('#DDE3E8')); }
-      b.add(BOX,IMAT.furn,x-w*.3,y+.06,z,.25,.06,.25,0,0,0,'XYZ',C('#C44B3A')); b.add(BOX,IMAT.furn,x+w*.3,y+.06,z,.25,.06,.25,0,0,0,'XYZ',C('#2F5DA8'));
-    } else if(kind==='reel'){                                // yellow hose / cable reels hanging over the benches
-      cb.add(CYL,IMAT.cfurn,x,y+2.35,z,.24,.12,.24,Math.PI/2,0,0,'XYZ',C('#E8C23A')); rod(cb,IMAT.frame,[x,y+2.45,z],[x,y+2.95,z],.012);
-    } else if(kind==='court'){                               // dining courtyard: planted bed with a tree
-      b.add(BOX,IMAT.furn,x,y+.22,z,w,.44,hh,0,0,0,'XYZ',C('#ECE8E1')); b.add(BOX,IMAT.furn,x,y+.45,z,w-.3,.04,hh-.3,0,0,0,'XYZ',C('#6F8F4E'));
-      b.add(CYL,IMAT.wood,x,y+1.3,z,.09,1.8,.09); b.add(ICO,IMAT.leaf,x,y+2.35,z,1.1,.6,1.1);
-      for(const [ox,oz] of [[-.8,-1.4],[.7,-.9],[-.6,1.2],[.8,1.6]]) b.add(HEAD,IMAT.leaf,x+ox,y+.7,z+oz,.4,.3,.4);
-    } else if(kind==='panel'||kind==='blind'){              // flat wall finishes: tackable PET, felt, whiteboards, tiles, roller blinds
-      b.add(BOX,IMAT.furn,x+nx*.05,y+(y0||0)+hh/2,z+nz*.05,w,hh,.03,0,ry,0,'XYZ',C(hex||'#F6F4F0'));
-    } else if(kind==='twall'){                              // modular teachers wall: low cabinets, whiteboard, open shelf
-      b.add(BOX,IMAT.furn,x+nx*.25,y+.45,z+nz*.25,w,.9,.45,0,ry,0,'XYZ',C('#F1EEE8'));
-      b.add(BOX,IMAT.furn,x+nx*.05,y+1.55,z+nz*.05,w*.7,1.1,.03,0,ry,0,'XYZ',C('#FFFFFF')); b.add(BOX,IMAT.furn,x+nx*.04,y+1.55,z+nz*.04,w*.7+.06,1.16,.02,0,ry,0,'XYZ',C('#B8B3AA'));
-      b.add(BOX,IMAT.furn,x+nx*.15,y+2.25,z+nz*.15,w,.04,.3,0,ry,0,'XYZ',C('#D9BF99'));
-    } else if(kind==='shelfwall'){                          // shelving against a wall, with books / textiles / work on it
-      const H=hh||2.4, rows=Math.max(2,Math.round(H/.45)), fr=C(hex||'#F3F1EC'), d0=.36;
-      b.add(BOX,IMAT.furn,x+nx*(d0/2+.02),y+H/2,z+nz*(d0/2+.02),w,H,d0,0,ry,0,'XYZ',fr);
-      const n=Math.max(2,Math.floor(w/.3));
-      for(let r=0;r<rows;r++) for(let i=0;i<n;i++){ const o=-w/2+.15+i*(w-.3)/(n-1); if((i*7+r*3)%5===0) continue;
-        b.add(BOX,IMAT.furn,x+ux*o+nx*(d0+.03),y+.12+r*H/rows+.15,z+uz*o+nz*(d0+.03),.18,.28,.04,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C','#5B6E8A','#E9E2D4'][(i+r)%7])); }
-    } else if(kind==='sensory'){                            // sensory tactile activity panels
-      const n=Math.max(2,Math.round(w/.5)); for(let i=0;i<n;i++){ const o=-w/2+(i+.5)*w/n; for(let j=0;j<2;j++) b.add(i%2?CYLD:BOX,IMAT.furn,x+ux*o+nx*.06,y+(y0||.3)+.25+j*.5,z+uz*o+nz*.06,.2,.2,.06,(i%2)?Math.PI/2:0,ry,0,i%2?'YXZ':'XYZ',C(['#E3B43C','#8FAA88','#D27A9C','#7E9CC9','#E8A06A'][(i+j)%5])); }
-      b.add(BOX,IMAT.furn,x+nx*.03,y+(y0||.3)+.5,z+nz*.03,w,1.0,.02,0,ry,0,'XYZ',C('#EFE7DA'));
-    } else if(kind==='lego'){                               // interactive lego and puzzle wall
-      b.add(BOX,IMAT.furn,x+nx*.04,y+(y0||.3)+hh/2,z+nz*.04,w,hh,.03,0,ry,0,'XYZ',C('#E3B43C'));
-      for(let i=0;i<Math.floor(w/.25);i++) for(let j=0;j<Math.floor(hh/.25);j++) if((i+j)%3) b.add(BOX,IMAT.furn,x+ux*(-w/2+.15+i*.25)+nx*.07,y+(y0||.3)+.15+j*.25,z+uz*(-w/2+.15+i*.25)+nz*.07,.16,.08,.04,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#6E8B5A','#F4F2EE'][(i*2+j)%4]));
-    } else if(kind==='fold'){                               // glazed acoustic sliding-fold doors (partly folded)
-      for(let i=0;i<4;i++){ const o=-w/2+(i+.5)*w/4; b.add(BOX,IMAT.glass,x+ux*o+nx*(i%2?.15:0),y+1.2,z+uz*o+nz*(i%2?.15:0),w/4+.05,2.4,.03,0,ry+(i%2?-.5:.5),0); }
-    } else if(kind==='bench'){ b.add(BOX,IMAT.furn,x,y+.23,z,w,.45,hh,0,ry,0,'XYZ',C(hex||'#C9A27C')); }
-    else if(kind==='ball'){ b.add(HEAD,IMAT.furn,x,y+w,z,w,w,w,0,0,0,'XYZ',C(hex||'#8A4E4A')); }
-    else if(kind==='cube'){ b.add(BOX,IMAT.furn,x,y+w/2,z,w,w,w,0,0,0,'XYZ',C(hex||'#2F5DA8')); b.add(HEAD,IMAT.leaf,x,y+w+.15,z,w*.45,.3,w*.45); }
-    else if(kind==='box'){ const H=y0||.9; b.add(BOX,IMAT.furn,x,y+H/2,z,w,H,hh,0,ry,0,'XYZ',C(hex||'#F1EFEA')); }
-    else if(kind==='screen'){                               // collaboration screen / display on the wall
-      b.add(BOX,IMAT.furn,x+nx*.05,y+1.6,z+nz*.05,w,hh,.05,0,ry,0,'XYZ',C('#1F2226')); b.add(BOX,IMAT.furn,x+nx*.08,y+1.6,z+nz*.08,w-.1,hh-.1,.01,0,ry,0,'XYZ',C('#33496B'));
-    } else if(kind==='ldesk'){                              // librarian desk: terrazzo front with a holographic band
-      b.add(BOX,IMAT.furn,x,y+.5,z,w,1.0,hh,0,ry,0,'XYZ',C('#E9E4DA')); b.add(BOX,IMAT.furn,x,y+1.02,z,w+.05,.04,hh+.08,0,ry,0,'XYZ',C('#F7F5F0'));
-      b.add(BOX,IMAT.furn,x+nx*(hh/2+.01),y+.7,z+nz*(hh/2+.01),w,.25,.02,0,ry,0,'XYZ',C('#D8C6E6'));
-      for(let i=0;i<14;i++) b.add(BOX,IMAT.furn,x+ux*(-w/2+.1+i*(w-.2)/13)+nx*(hh/2+.012),y+.25+((i*37)%5)*.06,z+uz*(-w/2+.1+i*(w-.2)/13)+nz*(hh/2+.012),.05,.05,.01,0,ry,0,'XYZ',C(['#8E8A84','#C44B3A','#3C3A37'][i%3]));
-    } else if(kind==='counter'){                            // self-serve line with tray slide and sneeze guard
-      b.add(BOX,IMAT.furn,x,y+.45,z,w,.9,hh,0,ry,0,'XYZ',C('#F1EFEA')); b.add(BOX,IMAT.furn,x+nx*(hh/2+.12),y+.82,z+nz*(hh/2+.12),w,.04,.25,0,ry,0,'XYZ',C('#B8B3AA'));
-      b.add(BOX,IMAT.glass,x,y+1.25,z,w,.04,hh*.8,0,ry,0); b.add(BOX,IMAT.frame,x,y+1.05,z,w,.4,.03,0,ry,0);
-    } else if(kind==='alcove'){                             // multi-height drinking-water alcove in blue mosaic
-      archAt(x+nx*.02,z+nz*.02,ry,w,hh,C('#F4F2EE'),C('#FFFFFF'),'mosaic',.3,.14);
-      for(const [o,h] of [[-.45,.7],[0,.85],[.45,1.0]]){ b.add(BOX,IMAT.furn,x+ux*o+nx*.25,y+h,z+uz*o+nz*.25,.4,.06,.35,0,ry,0,'XYZ',C('#F4F2EE')); b.add(CYL,IMAT.frame,x+ux*o+nx*.12,y+h+.12,z+uz*o+nz*.12,.02,.2,.02); }
-    } else if(kind==='pots'){                               // clear acrylic shelves displaying Jaipur blue pottery
-      for(let r=0;r<3;r++){ const yy=y+.9+r*.4; b.add(BOX,IMAT.glass,x+nx*.15,yy,z+nz*.15,w,.03,.28,0,ry,0);
-        for(let i=0;i<5;i++){ const o=-w/2+.25+i*(w-.5)/4; b.add(HEAD,IMAT.furn,x+ux*o+nx*.15,yy+.13,z+uz*o+nz*.15,.1,.12,.1,0,0,0,'XYZ',C(i%2?'#2F5DA8':'#EAF0F8')); } }
-    } else if(kind==='arcseat'){                            // amphi-style stepped seating along an arc (seats on the side 'a' points to)
-      const a0=(a-90)*Math.PI/180, a1=(a+90)*Math.PI/180, n=9;
-      for(let i=0;i<n;i++){ const q=a0+(a1-a0)*i/(n-1);
-        for(const [r,h,c] of [[w,.4,hex||'#A8949E'],[w+.55,.75,hex?'#B8946A':'#C9A2B5']]) b.add(BOX,IMAT.furn,x+Math.cos(q)*r,y+h/2,z+Math.sin(q)*r,.5,h,w*Math.PI/n+.05,0,-q,0,'XYZ',C(c)); }
-    } else if(kind==='column'){                             // column cased in CNC-cut PET with arched motifs
-      b.add(BOX,IMAT.furn,x,y+1.5,z,w,3.0,hh,0,ry,0,'XYZ',C('#F2EEE6'));
-      for(const o of [-w/3,0,w/3]) archAt(x+nx*(hh/2+.01)+ux*o,z+nz*(hh/2+.01)+uz*o,ry,w/3.4,2.6,C(hex||'#C27A5E'),C('#E7C9B8'));
-    } else if(kind==='house'){                              // window-seat treehouse nook for two, with acoustic lining
-      const c=C('#D9BF99'), hw=w/2, d=1.0;
-      for(const s of [-1,1]) b.add(BOX,IMAT.furn,x+ux*s*hw+nx*d/2,y+.65,z+uz*s*hw+nz*d/2,.06,1.3,d,0,ry,0,'XYZ',c);
-      for(const s of [-1,1]) b.add(BOX,IMAT.furn,x+ux*s*hw/2+nx*d/2,y+1.3+hw*.5,z+uz*s*hw/2+nz*d/2,hw*1.15,.06,d,0,ry,s*.72,'YXZ',c);
-      b.add(BOX,IMAT.furn,x+nx*d/2,y+.25,z+nz*d/2,w-.1,.5,d,0,ry,0,'XYZ',C('#B5473E')); b.add(BOX,IMAT.furn,x+nx*.05,y+1.0,z+nz*.05,w-.1,1.2,.04,0,ry,0,'XYZ',C('#8E8C87'));
-    } else if(kind==='bookisle'){                           // long bookshelf island with round (arched-in-plan) ends, books on both faces
-      const wd=C(hex||'#D9BF99'), H=1.5, L=w-hh;
-      b.add(BOX,IMAT.furn,x,y+H/2,z,L,H,hh,0,ry,0,'XYZ',wd);
-      for(const sg of [-1,1]) b.add(CYLD,IMAT.furn,x+ux*sg*L/2,y+H/2,z+uz*sg*L/2,hh/2,H,hh/2,0,0,0,'XYZ',wd);
-      b.add(BOX,IMAT.furn,x,y+H+.02,z,L,.04,hh+.04,0,ry,0,'XYZ',C('#F4F2EE'));
-      for(const sd of [-1,1]) for(let r=0;r<3;r++) for(let i=0;i<Math.floor(L/.16);i++){ if((i*5+r*3)%7===0) continue;
-        const o=-L/2+.08+i*.16; b.add(BOX,IMAT.furn,x+ux*o+nx*sd*(hh/2+.005),y+.2+r*.45+.12,z+uz*o+nz*sd*(hh/2+.005),.13,.3-((i+r)%3)*.03,.03,0,ry,0,'XYZ',C(['#C44B3A','#2F5DA8','#E3B43C','#6E8B5A','#D27A9C','#5B6E8A','#3C3A37'][(i+r)%7])); }
-    } else if(kind==='alcove2'){                            // arched reading alcove by the windows with a curved upholstered bench
-      archAt(x,z,ry,w,hh,C('#F3F1EC'),C(hex||'#E8C35B'),null,.5,.18);
-      for(let i=0;i<7;i++){ const q=Math.PI*(i+.5)/7, rr=w/2-.35, lx=Math.cos(q)*rr, lz=Math.sin(q)*rr*.55;
-        b.add(BOX,IMAT.furn,x+ux*lx+nx*(lz+.3),y+.22,z+uz*lx+nz*(lz+.3),.42,.44,.42,0,ry-q+Math.PI/2,0,'XYZ',C('#B5473E')); }
-      b.add(CYLD,IMAT.furn,x+nx*.95,y+.03,z+nz*.95,.65,.02,.65,0,0,0,'XYZ',C('#CDB68E'));
-    } else if(kind==='slats'){                              // feature backdrop: natural-wood slats on a sage panel
-      b.add(BOX,IMAT.furn,x+nx*.03,y+hh/2,z+nz*.03,w,hh,.03,0,ry,0,'XYZ',C('#A9BFA0'));
-      for(let o=-w/2+.05;o<=w/2;o+=.11) b.add(BOX,IMAT.furn,x+ux*o+nx*.07,y+hh/2,z+uz*o+nz*.07,.05,hh,.05,0,ry,0,'XYZ',C(hex||'#C9A27C'));
-    }
-  }
-  const X=inTex();
-  for(const [st,x0,z0,x1,z1,hex] of (B.ceilings||[])){
-    const W=x1-x0, D=z1-z0, xc=(x0+x1)/2, zc=(z0+z1)/2; if(W<1||D<1) continue;
-    if(st==='autex'){                                     // Autex 3D acoustic ceiling: shallow triangular pyramids on a dark grid, in a coffer with a cove light
-      const A_=.9, hT=A_*Math.sqrt(3)/2, dep=.17, Y=cy+.02, pos=[], dk=C('#5E5F61');
-      for(let r=0;z0+.35+(r+1)*hT<=z1-.35;r++){ const zr=z0+.35+r*hT;
-        for(let i=0;;i++){ const xs=x0+.35+i*A_/2; if(xs+A_>x1-.35) break; const up=(i+r)%2===0;
-          const P0=up?[xs,zr+hT]:[xs,zr], P1=up?[xs+A_/2,zr]:[xs+A_/2,zr+hT], P2=up?[xs+A_,zr+hT]:[xs+A_,zr];
-          const ax=(P0[0]+P1[0]+P2[0])/3, az=(P0[1]+P1[1]+P2[1])/3;
-          for(const [P,Q] of [[P0,P1],[P1,P2],[P2,P0]]){ pos.push(P[0],Y,P[1],Q[0],Y,Q[1],ax,Y-dep,az); bar(cb,dk,P[0],P[1],Q[0],Q[1],Y-.025,.05,.05); } } }
-      const gq=new THREE.BufferGeometry(); gq.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); gq.computeVertexNormals();
-      const mq=new THREE.Mesh(gq,X.autexM); mq.receiveShadow=true; cgrp.add(mq);
-      cb.add(BOX,IMAT.cfurn,xc,cy+.07,zc,W,.02,D,0,0,0,'XYZ',C('#3C3D40'));
-      for(const [bx,bz,bw,bd] of [[xc,z0+.12,W,.25],[xc,z1-.12,W,.25],[x0+.12,zc,.25,D],[x1-.12,zc,.25,D]]){ cb.add(BOX,IMAT.cfurn,bx,cy-.12,bz,bw,.34,bd,0,0,0,'XYZ',C('#F4F2EE')); }
-      for(const [bx,bz,bw,bd] of [[xc,z0+.28,W-.5,.03],[xc,z1-.28,W-.5,.03],[x0+.28,zc,.03,D-.5],[x1-.28,zc,.03,D-.5]]) cb.add(BOX,MAT.led,bx,cy-.3,bz,bw,.02,bd);
-      continue;
-    }
-    if(st==='perf'){                                      // perforated gypsum ceiling over the rest of the library
-      const tx=X.T.perf.clone(); tx.needsUpdate=true; tx.repeat.set(W/.6,D/.6);
-      const pm=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({color:hex||'#F2F0EB',map:tx,roughness:.95,emissive:new THREE.Color('#3A3936')}));
-      pm.rotation.x=Math.PI/2; pm.position.set(xc,cy+.065,zc); cgrp.add(pm); continue;
-    }
-    if(st==='coffer'){                                    // KG commons: rounded coffer with a cove light and pastel diamond tiles
-      const iw=Math.max(1,W-2.0), id=Math.max(1,D-2.0);
-      for(const [bx,bz,bw,bd] of [[xc,z0+.5,W,1.0],[xc,z1-.5,W,1.0],[x0+.5,zc,1.0,D],[x1-.5,zc,1.0,D]]) cb.add(BOX,IMAT.cfurn,bx,cy-.15,bz,bw,.3,bd,0,0,0,'XYZ',C('#F6F4F0'));
-      for(const s_ of [-1,1]){ for(const q of [0,1]){ const cxq=q?xc+s_*iw/2:xc, czq=q?zc:zc+s_*id/2; cb.add(CYLD,IMAT.cfurn,xc+s_*iw/2,cy-.15,zc+(q?s_:-s_)*id/2,.5,.3,.5,0,0,0,'XYZ',C('#F6F4F0')); } }
-      for(const [bx,bz,bw,bd] of [[xc,z0+1.02,iw,.03],[xc,z1-1.02,iw,.03],[x0+1.02,zc,.03,id],[x1-1.02,zc,.03,id]]) cb.add(BOX,MAT.led,bx,cy-.31,bz,bw,.02,bd);
-      for(let u=xc-iw/2+.45;u<xc+iw/2;u+=.9) for(let v=zc-id/2+.45;v<zc+id/2;v+=.9) if((Math.round((u-x0)/.9)+Math.round((v-z0)/.9))%2===0) cb.add(BOX,IMAT.cfurn,u,cy+.02,v,.6,.03,.6,0,Math.PI/4,0,'XYZ',C(hex));
-      continue;
-    }
-    if(st==='tri'){ const dark=hex!=='#FFFFFF', sp=dark?1.1:1.5;    // triangular acoustic ceiling (library) / faceted ceiling with linear lights (studios)
-      cb.add(BOX,IMAT.cfurn,xc,cy+.06,zc,W,.02,D,0,0,0,'XYZ',C(dark?'#EDEBE6':'#F6F5F2'));
-      for(const q of [0,Math.PI/3,2*Math.PI/3]){ const dx=Math.cos(q),dz=Math.sin(q),px0=-dz,pz0=dx,R=Math.hypot(W,D)/2;
-        for(let o=-R;o<=R;o+=sp){ const px=xc+px0*o, pz=zc+pz0*o, t=clip(px,pz,dx,dz,x0,z0,x1,z1); if(t) bar(cb,C(dark?'#6E6E6E':'#E8E5DE'),px+dx*t[0],pz+dz*t[0],px+dx*t[1],pz+dz*t[1],cy,dark?.09:.04,dark?.18:.05); } }
-      if(!dark) for(let i=0;i<3;i++){ const q=i*Math.PI*2/3+.3; cb.add(BOX,MAT.led,xc+Math.cos(q)*W*.18,cy-.25,zc+Math.sin(q)*D*.18,1.6,.03,.05,0,q,0); }
-    } else if(st==='mesh'){                                  // aluminium expanded-mesh ceiling on a black grid
-      { const tx=X.T.mesh.clone(); tx.needsUpdate=true; tx.repeat.set(W/.5,D/.5); const pm=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tx,roughness:.6,metalness:.4,emissive:new THREE.Color('#202022')})); pm.rotation.x=Math.PI/2; pm.position.set(xc,cy+.06,zc); cgrp.add(pm); }
-      for(let u=x0;u<=x1+1e-6;u+=1.2) cb.add(BOX,IMAT.cfurn,u,cy-.05,zc,.08,.18,D,0,0,0,'XYZ',C('#1E2022'));
-      for(let v=z0;v<=z1+1e-6;v+=1.2) cb.add(BOX,IMAT.cfurn,xc,cy-.05,v,W,.18,.08,0,0,0,'XYZ',C('#1E2022'));
-      for(let u=x0+1.2;u<x1;u+=2.4) cb.add(BOX,MAT.led,u,cy-.16,zc,.05,.03,D*.8);
-    } else if(st==='beams'){                                 // timber battens (art studio: with hanging block-printed fabrics; dining: beams)
-      const alongX=W>D, n=Math.floor((alongX?W:D)/1.0);
-      for(let i=0;i<=n;i++){ const s=(alongX?x0:z0)+i*(alongX?W:D)/n; if(alongX) cb.add(BOX,IMAT.wood,s,cy-.08,zc,.12,.2,D); else cb.add(BOX,IMAT.wood,xc,cy-.08,s,W,.2,.12); }
-      if(hex!=='none') for(let i=1;i<n;i+=2){ const s=(alongX?x0:z0)+(i+.5)*(alongX?W:D)/n, L=(alongX?D:W)*.75, segs=6;   // block-printed fabric hung in waves
-        for(let k=0;k<segs;k++){ const t0=-L/2+k*L/segs, sag=(k%2?-.22:.22), off=t0+L/segs/2, yy=cy-.45+Math.abs(Math.sin((k+.5)*Math.PI/segs))*-.15;
-          if(alongX) cb.add(BOX,X.fabM,s,yy,zc+off,.82,.015,L/segs+.02,sag,0,0); else cb.add(BOX,X.fabM,xc+off,yy,s,L/segs+.02,.015,.82,0,0,sag); } }
-      if(hex==='none'){ for(let i=0;i<=n;i++){ const s=(alongX?x0:z0)+i*(alongX?W:D)/n;
-          for(const e of [-1,1]){ if(alongX) cb.add(BOX,MAT.gold,s,cy-.24,zc+e*D/2*.98,.16,.14,.1); else cb.add(BOX,MAT.gold,xc+e*W/2*.98,cy-.24,s,.1,.14,.16); } }
-        for(let k=0;k<3;k++){ const s=(alongX?zc:xc)+(k-1)*(alongX?D:W)/3; if(alongX) cb.add(BOX,IMAT.wood,xc,cy-.25,s,W,.14,.1); else cb.add(BOX,IMAT.wood,s,cy-.25,zc,.1,.14,D); }
-        let k=0; for(let u=x0+2.5;u<x1-1;u+=5.5) for(let v=z0+2.5;v<z1-1;v+=6,k++){ cb.add(CYLD,IMAT.cfurn,u,cy-.42,v,1.0,.07,1.0,0,0,0,'XYZ',C('#8FB3A8')); cb.add(CYLD,IMAT.cfurn,u,cy-.415,v,.62,.075,.62,0,0,0,'XYZ',C('#EFEDE8'));
-          rod(cb,IMAT.frame,[u+.8,cy-.4,v],[u+.8,cy,v],.008); rod(cb,IMAT.frame,[u-.8,cy-.4,v],[u-.8,cy,v],.008); } }
-    } else if(st==='diamond'){                               // pastel diamond acoustic tiles (KG suites and learning commons)
-      for(let u=x0+.45;u<x1;u+=.9) for(let v=z0+.45;v<z1;v+=.9) if((Math.round((u-x0)/.9)+Math.round((v-z0)/.9))%2===0) cb.add(BOX,IMAT.cfurn,u,cy+.02,v,.6,.03,.6,0,Math.PI/4,0,'XYZ',C(hex));
-    } else if(st==='raft'){                                  // oval timber-slat raft with an LED ring (primary learning commons)
-      for(let i=0;i<48;i++){ const q=i/48*Math.PI*2; cb.add(BOX,IMAT.wood,xc+Math.cos(q)*W/2,cy-.3,zc+Math.sin(q)*D/2,.05,.35,.3,0,-q,0); }
-      for(let i=0;i<48;i++){ const q=(i+.5)/48*Math.PI*2; cb.add(BOX,MAT.led,xc+Math.cos(q)*(W/2+.25),cy-.5,zc+Math.sin(q)*(D/2+.25),.05,.03,.35,0,-q,0); }
-    } else if(st==='baffle'){                                // round acoustic baffles at varied heights (library)
-      let k=0; for(let u=x0+1.2;u<x1;u+=2.6) for(let v=z0+1.2;v<z1;v+=2.6,k++) cb.add(CYLD,IMAT.cfurn,u,cy-.25-(k%3)*.18,v,.45+(k%2)*.25,.04,.45+(k%2)*.25,0,0,0,'XYZ',C([hex,'#F4F1EA','#A9BFA0'][k%3]));
-    }
-  }
-  for(const [kind,x,z,a,len] of (B.lights||[])){
-    if(kind==='fan'){ cb.add(CYL,IMAT.cfurn,x,y+2.72,z,.1,.12,.1,0,0,0,'XYZ',C('#F4F2EE')); rod(cb,IMAT.frame,[x,y+2.78,z],[x,y+2.98,z],.015);
-      for(let k=0;k<3;k++){ const q=k*2*Math.PI/3+.4; cb.add(BOX,IMAT.cfurn,x+Math.cos(q)*.45,y+2.7,z-Math.sin(q)*.45,.78,.015,.13,0,q,0,'XYZ',C('#F4F2EE')); } }
-    else if(kind==='linear'){ const q=a*Math.PI/180; cb.add(BOX,IMAT.cfurn,x,y+2.45,z,len,.05,.07,0,q,0,'XYZ',C('#1E2022')); cb.add(BOX,MAT.led,x,y+2.42,z,len*.96,.01,.03,0,q,0);
-      for(const s_ of [-.4,.4]) rod(cb,IMAT.frame,[x+Math.cos(q)*len*s_,y+2.47,z-Math.sin(q)*len*s_],[x+Math.cos(q)*len*s_,y+2.98,z-Math.sin(q)*len*s_],.006); }
-    else if(kind==='globe'){ cb.add(HEAD,IMAT.cfurn,x,y+2.25,z,.3,.27,.3,0,0,0,'XYZ',C('#D2B98C')); cb.add(HEAD,MAT.led,x,y+2.2,z,.1,.1,.1); rod(cb,IMAT.frame,[x,y+2.5,z],[x,y+2.98,z],.006); }
-    else if(kind==='ledpanel'){ cb.add(BOX,IMAT.cfurn,x,y+2.975,z,.64,.02,.64,0,0,0,'XYZ',C('#D9D6CF')); cb.add(BOX,MAT.led,x,y+2.963,z,.58,.01,.58); }   // recessed 600 x 600 LED panel
-    else if(kind==='dome'){ cb.add(DOME,IMAT.cfurn,x,y+2.3,z,.28,.22,.28,0,0,0,'XYZ',C('#F4F2EE')); cb.add(CYLD,MAT.led,x,y+2.31,z,.2,.01,.2); rod(cb,IMAT.frame,[x,y+2.52,z],[x,y+2.98,z],.008); }
-  }
-  cb.build(cgrp);
-  b.build(parent);
-  for(const [t,x,z] of B.rooms){ const L=label(t.replace(/\s*-\s*/g,' – ').replace(/–\s+–/g,'–'),x,y+2.4,z,{cls:'room'+(isAnnex?' ax':''),ph:'after',maxD:220}); L.inl=li; }
-}
+/* ---------------- inside the school: a floor cut open from above, or a step into any room at eye level ---------------- */
+ST.inside=null; const IN={names:null,prevNames:null};
 function inLoad(){
-  if(IN.loading) return IN.loading;
-  $('inNote').textContent='Loading the interior drawings…';
-  IN.loading=fetch('ctx/interiors.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{
-    IN.data=d;
-    d.levels.forEach((lv,i)=>{ const g=new THREE.Group(); g.visible=false; IN.root.add(g); IN.lv[i]=g;
-      inBuildBlock(lv.main,lv.y,g,d,false,i); inBuildBlock(lv.annex,lv.y,g,d,true,i);
-      VIEWS['in-'+i]={n:'Inside',s:lv.name,p:[-30,lv.y+46,56],t:[5,lv.y,13],fov:46}; });
-    applyStyle();
-    $('inNote').textContent='Each floor is cut open from the school’s interior drawings. Every room is furnished from the furniture layouts and finished after the school’s interior visuals: the reception concept, the walkthrough films and the V04 interior concept. Feature ceilings and light fittings show when you step into a room; drag down to look up at them.';
-  }).catch(e=>{ console.warn('interiors unavailable',e); $('inNote').textContent='The interior drawings could not be loaded.'; IN.loading=null; });
-  return IN.loading;
+  $('inNote').hidden=false; return ROOMS.load().then(()=>{ if(IN.names) return; IN.names=1; ROOMS.LV.forEach((l,i)=>{ VIEWS['in-'+i]={n:'Inside',s:LEVN[i],p:[-30,ROOMS.LY[i]+46,56],t:[5,ROOMS.LY[i],13],fov:46};
+    for(const b of ['main','annex']){ const M=ROOMS.meta.fl[l+'_'+b]; for(const c in M.rooms){ const q=M.rooms[c]; if(!q.c||q.a<4) continue; const L=label(niceRoom(q.n),q.c[0],ROOMS.LY[i]+1.6,q.c[1],{cls:'room'+(b==='annex'?' ax':''),ph:'after',maxD:220}); L.inl=i; } } }); });
 }
-function inCut(cut){ IN.tall.forEach(t=>t.scale.y=cut?.48:1); IN.ceil.forEach(c=>c.visible=!cut); }
+function inFill(){ const e=$('inAll'); if(e.childElementCount>1||!ROOMS.meta) return; ROOMS.LV.forEach((l,i)=>{ for(const b of ['main','annex']){ const g=document.createElement('optgroup'); g.label=LEVN[i]+(b==='annex'?' · Annex':' · Main block'); const M=ROOMS.meta.fl[l+'_'+b]; Object.entries(M.rooms).filter(([c,q])=>q.a>=3&&!/SHAFT|DUCT|^LIFT/.test(q.n)).sort((x,y)=>x[1].n.localeCompare(y[1].n)).forEach(([c,q])=>{ const o=document.createElement('option'); o.value=l+'_'+b+'|'+c; o.textContent=niceRoom(q.n); g.append(o); }); e.append(g); } }); }
+for(const ev of ['pointerdown','focus']) $('inAll').addEventListener(ev,()=>{ ROOMS.load().then(inFill).catch(()=>{}); });
 function inApplyVis(){
-  const k=ST.inside, on=k!=null;
-  IN.root.visible=on; IN.lv.forEach((g,i)=>{ if(g) g.visible=i===k; });
-  const y=on?IN_LEVELS[k]:0;
-  for(const p of PARTS){ const isArcade=p.yb===0; p.g.visible=!on||(isArcade?k===5:p.yb<y-.5); }
-  if(on&&k===0){ G.base.visible=false; G.after.visible=false; GMAP.visible=false; GSAT.visible=false; }
-  else if(!on||k>0){ G.base.visible=true; applyVis(); }
-  document.querySelectorAll('#inBtns .btn').forEach(b=>b.setAttribute('aria-pressed',String(on&&+b.dataset.in===k)));
-  if(!on||!ST.eye) document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed','false'));
-  $('inOut').hidden=!on;
+  const k=ST.inside, on=k!=null, y=on?ROOMS.LY[k]:0;
+  for(const p of PARTS){ const arcs=p.yb===0; p.g.visible=!on||(arcs?k>0:p.yb<y-.5); } { const f=PF[0].g; f.children.forEach(c=>{ c.visible=!(on&&k===1)||/\|granite$/.test(c.name); }); if(on&&k===1) f.visible=true; } if(CAMPUS.arcCut) CAMPUS.arcCut.constant=on?y+1.7:1e4;
+  if(on) { const L=[k,k-1].filter(j=>j>=0).flatMap(j=>[ROOMS.LV[j]+'_main',ROOMS.LV[j]+'_annex']); ROOMS.show(L,{cut:y+1.45,cap:true,full:2,furn:4,nearR:LITE?0:26,fast:SHOT}); } else if(ROOMS.ready&&!walk) ROOMS.show([]); if(!walk) CAMPUS.setHole(on&&k>0?1:0);
+  if(on&&k===0){ G.base.visible=false; G.after.visible=false; applySun(); } else { G.base.visible=true; applyVis(); }
+  document.querySelectorAll('#inBtns .btn').forEach(b=>b.setAttribute('aria-pressed',String(on&&+b.dataset.in===k))); $('inOut').hidden=!on;
 }
 async function setInside(k,view=true){
   if(k===ST.inside&&!view) return;
-  if(k!=null){
-    stopTour(); exitWalk(); build=null; setBuilt();
-    if(ST.phase!=='after'){ ST.phase='after'; applyVis(); }
-    await inLoad(); if(!IN.data) return;
-    if(ST.inside==null){ IN.prevNames=ST.labels; if(!ST.labels) setNames(true); }
-    ST.inside=k; inApplyVis(); if(view){ ST.eye=false; inCut(true); goView('in-'+k); }
-  } else {
-    if(ST.inside==null) return;
-    ST.inside=null; ST.eye=false; inApplyVis(); if(IN.prevNames===false) setNames(false); IN.prevNames=null;
-  }
+  if(k!=null){ stopTour(); exitWalk(); build=null; setBuilt(); if(ST.phase!=='after'){ ST.phase='after'; applyVis(); } const nt=$('inNote'), t0=nt.dataset.t||(nt.dataset.t=nt.textContent); nt.textContent='Loading the floor…';
+    try{ await inLoad(); inFill(); await Promise.all([k,k-1].filter(j=>j>=0).flatMap(j=>['_main','_annex'].map(b=>ROOMS.floor(ROOMS.LV[j]+b).load))); }catch(e){ console.warn('rooms unavailable',e); nt.textContent='The rooms could not be loaded. Check the connection and try again.'; return; } nt.textContent=t0;
+    if(ST.inside==null){ IN.prevNames=ST.labels; if(!ST.labels) setNames(true); } ST.inside=k; inApplyVis(); if(view) goView('in-'+k);
+  } else { if(ST.inside==null) return; ST.inside=null; inApplyVis(); if(IN.prevNames===false) setNames(false); IN.prevNames=null; }
 }
 document.querySelectorAll('#inBtns .btn').forEach(b=>b.addEventListener('click',()=>setInside(+b.dataset.in)));
 $('inOut').addEventListener('click',()=>{ setInside(null); goView('aerial-sw'); });
-// step into the rooms the school's own visuals show (eye level, full-height walls, ceiling on)
-const IN_ROOMS={
-  kg:{l:1,p:[-1.6,1.5,4.75],t:[-3.8,.55,12.2],s:'KG 1 learning studio'},
-  reception:{l:0,p:[-25.1,1.6,7.9],t:[-16.2,1.25,4.6],s:'Reception'},
-  library:{l:3,p:[37.2,1.6,44.8],t:[25,.7,38.5],s:'Learning resource centre'},
-  dining:{l:0,p:[37.4,1.6,44.4],t:[28.5,.7,33],s:'Dining hall'},
-  art:{l:4,p:[23.2,1.6,45.0],t:[17.0,.7,37.5],s:'Art room'},
-  makers:{l:5,p:[23.0,1.6,44.8],t:[17.5,.6,37.5],s:'Makers space'},
-  kgcommons:{l:2,p:[25.3,1.55,-3.3],t:[14.2,.8,1.6],s:'KG 2 learning commons'},
-  studio:{l:5,p:[-22.9,1.55,8.2],t:[-30.6,.8,13.6],s:'Grade 5 project studio'},
-  pcommons:{l:5,p:[-21.3,1.55,8.1],t:[-14.2,.8,13.8],s:'Grade 5 learning commons'},
-};
-document.querySelectorAll('#inRooms .btn').forEach(btn=>btn.addEventListener('click',async()=>{
-  const R=IN_ROOMS[btn.dataset.room]; await setInside(R.l,false); if(!IN.data) return;
-  const y=IN_LEVELS[R.l];
-  VIEWS['in-room']={n:'Inside',s:R.s,p:[R.p[0],y+R.p[1],R.p[2]],t:[R.t[0],y+R.t[1],R.t[2]],fov:74,near:.1,maxPolar:150};
-  ST.eye=true; inCut(false); goView('in-room');
-  document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-}));
-// leaving the cut-open view: any phase, view, tour, walk or construction button goes back outside
-for(const id of ['phBefore','phNow','phAfter','buildBtn','tourBtn','walkBtn']) $(id).addEventListener('click',()=>{ if(ST.inside!=null) setInside(null,false); });
-$('views').addEventListener('click',e=>{ if(e.target.closest('.btn')&&ST.inside!=null) setInside(null,false); });
+// step into a room and walk on from there
+const IN_ROOMS={lobby:['L00_main',/^ENTRY LOBBY/,[-23.0,1.4,-1.35]],reception:['B1_main',/^RECEPTION/],kg:['L00_main',/^KG 1 . LS 2/],commons:['L00_main',/OPEN STUDIO/],amphi:['B1_main',/AMPHI/],dining:['B1_annex',/^DINING/],play:['L01_annex',/^INDOOR PLAY/],library:['L02_annex',/^LEARNING RESOURCE/],classroom:['L02_main',/^GRADE 3- LS 1/],lego:['L02_main',/^LEGO/],mph:['L03_main',/^MPH/],art:['L03_annex',/^ART ROOM-1/],science:['L04_main',/^ENVIRONMENTAL/],makers:['L04_annex',/^MAKERS/]};
+async function stepInto(k,q,at){
+  await ROOMS.load(); const f=ROOMS.floor(k); await f.load; if(q&&!at){ const y=ROOMS.LY[ROOMS.LV.indexOf(k.split('_')[0])], me=(X,Z)=>{ const r=ROOMS.room(k,X,Z); return !!r&&r.n===q.n; }, s=ROOMS.near(q.x,q.z,y,3.2,.5,.5,me)||ROOMS.near((q.c||[q.x])[0],(q.c||[0,q.z])[1],y,3.2,.5,.5,me); if(s) q={...q,x:s[0],z:s[2]}; }
+  if(ST.phase!=='after'){ ST.phase='after'; applyVis(); } const l=ROOMS.LV.indexOf(k.split('_')[0]); enterWalk(at?{x:at[0],y:ROOMS.LY[l],z:at[1],yaw:at[2],pitch:-.03}:{x:q.x,y:ROOMS.LY[l],z:q.z,yaw:-q.t-Math.PI/2,pitch:-.05});
+}
+document.querySelectorAll('#inRooms .btn').forEach(btn=>btn.addEventListener('click',async()=>{ const [k,re,at]=IN_ROOMS[btn.dataset.room]; try{ await ROOMS.load(); }catch(e){ return; } inFill(); const q=Object.values(ROOMS.meta.fl[k].rooms).filter(r=>re.test(r.n)).sort((a,b)=>b.a-a.a)[0]; if(!q&&!at) return; stepInto(k,q,at); document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn))); }));
+$('inAll').addEventListener('change',e=>{ const [k,c]=e.target.value.split('|'); if(c) stepInto(k,ROOMS.meta.fl[k].rooms[c]); e.target.blur(); });
+// leaving the cut-open view: any phase, view, tour or construction button goes back outside
+for(const id of ['phBefore','phNow','phAfter','buildBtn','tourBtn']) $(id).addEventListener('click',()=>{ if(ST.inside!=null) setInside(null,false); exitWalk(); });
+$('views').addEventListener('click',e=>{ if(e.target.closest('.btn')){ if(ST.inside!=null) setInside(null,false); exitWalk(); } });
 
 /* ---------------- per-frame HUD ---------------- */
 const _v=new THREE.Vector3();
 function updateLabels(){
-  const W=innerWidth,H=innerHeight, narrow=W<600||H<500;
+  const W=innerWidth,H=innerHeight, narrow=W<600||H<500, up=[[],[]], put=[];
   for(const L of LBL){
     let show=ST.labels&&!walk&&!build&&(!ST.lvlOnly||L.el.classList.contains('lvl'))&&(L.ph==='all'||L.ph===ST.phase)&&(!L.ctx||ST.context)&&(L.inl===undefined?ST.inside==null:ST.inside===L.inl&&!ST.eye);
     const maxD=narrow?L.maxD*(L.el.classList.contains('lvl')&&!ST.lvlOnly?.45:L.ctx?.6:.85):L.maxD;
@@ -2452,7 +1696,11 @@ function updateLabels(){
     L.el.style.display='block';
     const x=(_v.x*.5+.5)*W, y=(-_v.y*.5+.5)*H;
     L.el.style.transform=L.el.classList.contains('lvl')?(L.el.classList.contains('l')?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(calc(-100% - 6px),-50%)`:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(6px,-50%)`):`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% - 6px))`;
+    if(!L.el.classList.contains('lvl')){ if(L.minor===undefined) L.minor=/toilet|lift|stair|shaft|duct|passage|store|corridor|lobby|w\.?c\b/i.test(L.el.textContent)?1:0; L.x=x; L.y=y; up[L.minor].push(L); }
+    else { if(!L.w){ L.w=L.el.offsetWidth; L.h=L.el.offsetHeight; } const x0=L.el.classList.contains('l')?x-6-L.w:x+6; put.push([x0-2,x0+L.w+2,y-L.h/2-1,y+L.h/2+1]); }
   }
+        // main rooms first, then toilets, lifts and stairs where there is room
+  for(const g of up) for(const L of g){ if(!L.w){ L.w=L.el.offsetWidth; L.h=L.el.offsetHeight; } const a=L.x-L.w/2-2,b=L.x+L.w/2+2,c=L.y-L.h-8,d=L.y-4; const hit=put.some(q=>a<q[1]&&b>q[0]&&c<q[3]&&d>q[2]); L.el.style.visibility=hit?'hidden':''; if(!hit) put.push([a,b,c,d]); }
 }
 function updateHud(){
   const dir=new THREE.Vector3(); camera.getWorldDirection(dir); const ang=Math.atan2(dir.x,-dir.z)/D2R+NORTH_OFFSET;
@@ -2462,78 +1710,21 @@ function updateHud(){
   $('sbBar').style.width=Math.round(m/mpp)+'px'; $('sbTxt').textContent=`${m} m at focus`;
 }
 
-/* ---------------- export for Blender (only with ?shot=1&export=1) ---------------- */
-if(SHOT&&Q.has('export')){
-  for(const k in MAT) if(MAT[k]) MAT[k].name=k;
-  const TREE_MATS=new Set(['leaf','bloom','frond','core','bark','palmBark']);
-  function bake(roots,skip){
-    const buckets=new Map(); const nm=new THREE.Matrix3(), m=new THREE.Matrix4(), mi=new THREE.Matrix4(), v=new THREE.Vector3(), n=new THREE.Vector3();
-    for(const root of roots){ root.updateMatrixWorld(true);
-      root.traverse(o=>{
-        if(!o.isMesh) return; if(skip&&skip(o)) return;
-        const mat=o.material; if(!mat||TREE_MATS.has(mat.name)) return;
-        const g=o.geometry, P=g.attributes.position, N=g.attributes.normal, U=g.attributes.uv, C=g.attributes.color, idx=g.index;
-        const count=o.isInstancedMesh?o.count:1, hasCol=!!(o.instanceColor||C), key=mat.uuid+(hasCol?'c':'');
-        let bk=buckets.get(key); if(!bk){ bk={mat,pos:[],nor:[],uv:[],col:[],ind:[],hasCol}; buckets.set(key,bk); }
-        for(let k=0;k<count;k++){
-          if(o.isInstancedMesh){ o.getMatrixAt(k,mi); m.multiplyMatrices(o.matrixWorld,mi); } else m.copy(o.matrixWorld);
-          nm.getNormalMatrix(m); const base=bk.pos.length/3; const ic=o.instanceColor?[o.instanceColor.getX(k),o.instanceColor.getY(k),o.instanceColor.getZ(k)]:null;
-          for(let i=0;i<P.count;i++){
-            v.fromBufferAttribute(P,i).applyMatrix4(m); bk.pos.push(v.x,v.y,v.z);
-            if(N){ n.fromBufferAttribute(N,i).applyMatrix3(nm).normalize(); bk.nor.push(n.x,n.y,n.z); } else bk.nor.push(0,1,0);
-            if(U) bk.uv.push(U.getX(i),U.getY(i)); else bk.uv.push(0,0);
-            if(hasCol){ if(ic) bk.col.push(ic[0],ic[1],ic[2]); else bk.col.push(C.getX(i),C.getY(i),C.getZ(i)); }
-          }
-          const det=m.determinant();
-          if(idx){ for(let i=0;i<idx.count;i+=3){ const a=idx.getX(i),b=idx.getX(i+1),c=idx.getX(i+2); if(det<0) bk.ind.push(base+a,base+c,base+b); else bk.ind.push(base+a,base+b,base+c);} }
-          else { for(let i=0;i<P.count;i+=3){ if(det<0) bk.ind.push(base+i,base+i+2,base+i+1); else bk.ind.push(base+i,base+i+1,base+i+2);} }
-        }
-      });
-    }
-    const out=new THREE.Scene();
-    for(const bk of buckets.values()){
-      const gg=new THREE.BufferGeometry();
-      gg.setAttribute('position',new THREE.Float32BufferAttribute(bk.pos,3)); gg.setAttribute('normal',new THREE.Float32BufferAttribute(bk.nor,3)); gg.setAttribute('uv',new THREE.Float32BufferAttribute(bk.uv,2));
-      if(bk.hasCol) gg.setAttribute('color',new THREE.Float32BufferAttribute(bk.col,3));
-      gg.setIndex(bk.ind);
-      let mat=bk.mat; if(bk.hasCol&&!mat.vertexColors){ mat=mat.clone(); mat.vertexColors=true; mat.name=bk.mat.name; }
-      if(['ctxRoof','ctxRoofCore','sat','satCore'].includes(mat.name)){ const nm2=mat.name; mat=mat.clone(); mat.map=null; mat.name=nm2; }
-      const me=new THREE.Mesh(gg,mat); me.name=mat.name||'mesh'; out.add(me);
-    }
-    return out;
-  }
-  const inPart=o=>{ for(let p=o;p;p=p.parent){ if(PARTS.some(q=>q.g===p)) return true; } return false; };
-  const inG=(o,g)=>{ for(let p=o;p;p=p.parent){ if(p===g) return true; } return false; };
-  function toGLB(sc){ return new Promise((res,rej)=>{ new THREE.GLTFExporter().parse(sc,r=>{ const u8=new Uint8Array(r); let s=''; for(let i=0;i<u8.length;i+=32768) s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768)); res(btoa(s)); },e=>rej(e),{binary:true,maxTextureSize:2048}); }); }
-  window.__export=async function(layer){
-    await new Promise((res,rej)=>{ if(THREE.GLTFExporter) return res(); const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js'; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
-    setBuilt(); Object.values(G).forEach(g=>g.visible=true);
-    let sc;
-    if(layer==='base') sc=bake([G.base],o=>inG(o,GMAP));
-    else if(layer==='routes') sc=bake([GROUTES]);
-    else if(layer==='context') sc=bake([G.context]);
-    else if(layer==='before') sc=bake([G.before]);
-    else if(layer==='now') sc=bake([G.now]);
-    else if(layer==='after') sc=bake([G.after],o=>inPart(o)||inG(o,GROUTES));
-    else if(/^part\d$/.test(layer)) sc=bake([PARTS[+layer.slice(4)].g]);
-    else if(layer==='parts') return JSON.stringify(PARTS.map(p=>p.yb));
-    else if(layer==='trees') return JSON.stringify({base:TR.base.list,before:TR.before.list,now:TR.now.list,after:TR.after.list,context:TR.context.list});
-    else if(layer==='textures') return JSON.stringify({leaf:TEX.leaf.image.toDataURL('image/png'),bloom:TEX.bloom.image.toDataURL('image/png'),frond:TEX.frond.image.toDataURL('image/png')});
-    else if(layer==='sun') return JSON.stringify(Object.fromEntries([7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.35].map(h=>{ const s=sunVec(SUN.day,h); return [h,[s.v.x,s.v.y,s.v.z]]; })));
-    return toGLB(sc);
-  };
-}
-
 /* ---------------- resize & loop ---------------- */
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; const p=$('panel'), pw=SHOT||w<=900||h<=500||!p?0:p.getBoundingClientRect().right; if(pw>0) camera.setViewOffset(w,h,-Math.round(pw/2),0,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
 let last=performance.now(), frames=0;
+const PERF={at:0,mirror:!LITE,acc:0,n:0,ratio:renderer.getPixelRatio(),tick(dt,now){ if(SHOT||document.hidden) return; this.acc+=dt; if(++this.n<50) return; const f=this.n/this.acc; this.n=0; this.acc=0; if(ROOMS.busy||now-this.at>4e3){ this.at=now; return; } this.at=now; if(f<29){ const lower=r=>{ this.ratio=Math.max(r,this.ratio*.85); renderer.setPixelRatio(this.ratio); resize(); }; if(this.ratio>1.25) lower(1.25); else if(this.mirror&&walk&&walk.k) this.mirror=false; else if(this.ratio>.8) lower(.75); } }};   // keeps walking smooth on slower devices
+let shKey='', shAt=0; renderer.shadowMap.autoUpdate=SHOT;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now;
-  stepTween(now); stepBuild(now);
+  stepTween(now); stepBuild(now); stepDay(dt); CAMPUS.U.time.value=now/1000%3600;
   if(walk) stepWalk(dt); else { controls.update(); if(camera.position.y<.8&&ST.inside!==0&&!(camera.position.x>COURT.x0&&camera.position.x<COURT.x1&&camera.position.z>COURT.z0&&camera.position.z<COURT.z1)) camera.position.y=.8; }
   sky.position.copy(camera.position);
-  renderer.render(scene,camera);
+  stepEye(dt); if(ROOMS.out) ROOMS.out.visible=ST.phase==='after'&&!build&&ST.inside!==0;
+  if(ROOMS.sel&&ROOMS.sel.length){ ROOMS.update(camera,dt,walk?walk.p:null); if(walk&&walk.k){ const fy=ROOMS.LY[ROOMS.LV.indexOf(walk.k.split('_')[0])]; ROOMS.mirror(camera,fy,PERF.mirror&&walk.p.y>fy-.3&&walk.p.y<fy+1.3); } else ROOMS.un.uReflOn.value=0; }
+  { const k=[ST.phase,ST.inside,ST.context,!!walk,walk&&walk.k,DAY.mix.toFixed(2),sun.position.x.toFixed(0),sun.position.y.toFixed(0),ROOMS.out&&ROOMS.out.visible].join(); if(SHOT||build||k!==shKey||now-shAt>1500){ shKey=k; shAt=now; renderer.shadowMap.needsUpdate=true; } }
+  renderer.render(scene,camera); PERF.tick(dt,now);
   updateLabels(); if(!SHOT) updateHud();
   frames++;
   if(frames===2){ $('loading').classList.add('gone'); }
@@ -2548,39 +1739,38 @@ function addPlaces(list){
   const H={road:1.6,park:3.2};
   for(const p of list){ const big=['park','school','worship','landmark','road','sports','hotel'].includes(p.c); label(p.n,p.x,H[p.c]??7,p.z,{cls:'place '+p.c,maxD:big?430:260}); }
 }
+// the satellite photo and the neighbouring houses are heavy and off by default: fetched the first time they are switched on
+let satP=null, ctxP=null;
+function loadSat(){ if(satP) return satP; const [core,wide]=SAT.map(u=>{ const i=new Image(); i.decoding='async'; i.src=u; return i; });
+  const link=(m,from)=>{ m.map=from.map; m.needsUpdate=true; const s=STYLE.find(x=>x.m===m); if(s) s.map=from.map; };
+  return satP=Promise.all([texFromImg(wide,MAT.sat).then(w=>{ if(w) link(MAT.ctxRoof,MAT.sat); else satWide.visible=false; }),texFromImg(core,MAT.satCore).then(c=>{ if(c) link(MAT.ctxRoofCore,MAT.satCore); else satCore.visible=false; })]); }
+function loadContext(){ if(ctxP) return ctxP; return ctxP=Promise.all([getJSON('ctx/buildings.json'),getJSON('ctx/trees.json')]).then(([bl,tr])=>{
+    buildFootprints(bl,G.context); const r=rng(99);
+    const segD=(x,z,pts)=>{ let d=1e9; for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1],vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz; let t=((x-a[0])*vx+(z-a[1])*vz)/L2; t=Math.max(0,Math.min(1,t)); d=Math.min(d,Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)); } return d; };
+    if(ST.model) applyStyle();
+  }).catch(e=>{ ctxP=null; console.warn('neighbourhood unavailable',e); }); }
 async function start(){
   document.fonts.load('24px "Material Symbols Outlined"','label').then(f=>{ if(f.length) document.documentElement.classList.add('icons-ready'); }).catch(()=>{});
-  $('loadMsg').textContent='Loading satellite ground and neighbourhood…';
+  $('loadMsg').textContent='Loading the campus…';
   try{ await Promise.race([Promise.all(['600 150px "Anek Latin"','400 150px "Instrument Serif"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
   try{ await Promise.race([LOGO.decode(),new Promise(r=>setTimeout(r,4000))]); }catch(e){}
-  buildSigns();
-  const wideP=texFromImg(PRE_IMG[1],MAT.sat).then(w=>{
-    if(w){ MAT.ctxRoof.map=MAT.sat.map; MAT.ctxRoof.needsUpdate=true; const s=STYLE.find(x=>x.m===MAT.ctxRoof); if(s) s.map=MAT.sat.map; } else satWide.visible=false; return w; });
-  const c=await texFromImg(PRE_IMG[0],MAT.satCore);
-  if(c){ MAT.ctxRoofCore.map=MAT.satCore.map; MAT.ctxRoofCore.needsUpdate=true; const s=STYLE.find(x=>x.m===MAT.ctxRoofCore); if(s) s.map=MAT.satCore.map; }
-  if(!c) satCore.visible=false;
-  if(SHOT) await wideP;
   try{
-    const [bl,tr]=await Promise.all(PRE_JSON);
-    buildFootprints(bl,G.context);
-    const r=rng(99);
-    const segD=(x,z,pts)=>{ let d=1e9; for(let i=0;i<pts.length-1;i++){ const a=pts[i],b=pts[i+1],vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz; let t=((x-a[0])*vx+(z-a[1])*vz)/L2; t=Math.max(0,Math.min(1,t)); d=Math.min(d,Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)); } return d; };
-    for(const [x,z,rad] of tr){ if(segD(x,z,HANS)<3.2+rad*.4||segD(x,z,YOG)<2.6+rad*.4||segD(x,z,MAHA)<2.6+rad*.4) continue; TR.context.tree(x,z,rad*1.7+1.8+r()*1.8,rad*.82); }
-  }catch(e){ console.warn('context data unavailable',e); }
-  TR.context.build(G.context);
-  $('loadMsg').textContent='Drawing the roads, parks and places within 1 km…';
-  try{ const [rd,pl]=await Promise.all([getJSON('ctx/roads.json'),getJSON('ctx/places.json')]); buildRoads(rd); addPlaces(pl); }catch(e){ console.warn('roads/places unavailable',e); }
-  await new Promise(res=>{ const im=new Image(); im.onload=()=>{ const t=new THREE.Texture(im); t.needsUpdate=true; MAT.park.alphaMap=t; MAT.park.needsUpdate=true; parkPlane.visible=true; res(); }; im.onerror=()=>res(); im.src='ctx/parks.png'; });
-  if(Q.has('day')) SUN.day=+Q.get('day'); if(Q.has('sun')) SUN.hour=+Q.get('sun');
-  $('sunTime').value=SUN.hour; applySun();
+    const data=await PRE_CAMPUS; $('loadMsg').textContent='Building the campus…'; await new Promise(r=>setTimeout(r,20));
+    CAMPUS.progress=(a,b)=>{ $('loadMsg').textContent=`Loading surfaces and light: ${a} of ${b}`; };
+    await CAMPUS.load(data); OLDTREES.forEach(([k,l])=>{ if(l.length) CAMPUS.addPlants(l.map(t=>[t[1],t[2],t[3]]),G[k]); });
+  }catch(e){ console.error('campus could not load',e); $('loadMsg').textContent='The campus could not load. Check the connection and reload.'; return; }
+  getJSON('ctx/places.json').then(addPlaces).catch(e=>console.warn('places unavailable',e));
+  setEvening(Q.get('time')==='evening'||location.hash==='#evening',true);
   applyVis(); if(ST.model){ $('tgModel').checked=true; applyStyle(); }
   GAUGE.visible=ST.labels;
   const hv=(Q.get('view')||location.hash.slice(1));
   goView(VIEWS[hv]?hv:'aerial-sw',0);
   if(SHOT&&Q.has('top')){ const [x0,z0,x1,z1]=Q.get('top').split(',').map(Number); const cx=(x0+x1)/2, cz=(z0+z1)/2, H=4000; scene.fog=null; sky.visible=false; scene.background=new THREE.Color('#ffffff');
     controls.maxDistance=H+200; camera.position.set(cx,H,cz+.001); controls.target.set(cx,0,cz); camera.near=H-60; camera.far=H+20; camera.fov=2*Math.atan((z1-z0)/2/H)/D2R; camera.updateProjectionMatrix(); controls.update(); }
-  addEventListener('hashchange',()=>{ const k=location.hash.slice(1); if(VIEWS[k]){ stopTour(); exitWalk(); goView(k); } });
+  addEventListener('hashchange',()=>{ const k=location.hash.slice(1); if(k==='evening'||k==='day') setEvening(k==='evening'); else if(VIEWS[k]){ stopTour(); exitWalk(); goView(k); } });
+  setTimeout(()=>ROOMS.outdoor().then(g=>scene.add(g)).catch(e=>console.warn('signs and people unavailable',e)),SHOT?0:600);
   requestAnimationFrame(loop);
+  if(SHOT||/[?&]test=1/.test(location.search)) window.__m={ROOMS,enterWalk,exitWalk,KEYS,get walk(){ return walk; },stepWalk,stepEye,EYE,PERF,goView,setEvening,CAMPUS,renderer,camera,controls,scene,ST,DAY,applyVis,setInside,applySun,THREE,playBuild,sky,buildAt:el=>{ if(build) stepBuild(build.t0+el*1000); }};
   if(SHOT){ let n=0; const wait=()=>{ if(++n<6) requestAnimationFrame(wait); else { document.title='READY'; window.__ready=true; } }; requestAnimationFrame(wait); }
 }
 start();
