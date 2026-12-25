@@ -84,7 +84,7 @@ window.KGKCampus = function (o) {
   const FAR_COL = `{ vec2 fu=vec2((vW0.x+600.)/1200.,1.-(vW0.z+600.)/1200.); vec3 f=texture2D(farT,fu).rgb; float gr=smoothstep(.0,.05,f.g-f.r*.98), dst=length(vViewPosition);
       vec3 dd=mix(texture2D(dirtT,vW0.xz*.25).rgb/vec3(.115,.082,.058),texture2D(grassT,vW0.xz*.36).rgb/vec3(.10,.115,.035),gr); float n=fbm(vW0.xz*.075);
       diffuseColor.rgb=f*mix(vec3(1.),clamp(dd,.3,2.2),.62*(1.-smoothstep(60.,420.,dst)))*(.8+.4*n); }`;
-  let D = null;
+  let D = null; const LEAF = [[-11.25, -9.55, -9.65, -1.5, 0], [13.6, 15.875, 13.65, 1.5, 1], [15.875, 18.15, 18.1, -1.5, 1], [-17.65, -15.35, -17.6, 1.5, 2], [-15.35, -13.05, -13.1, -1.5, 2]];      // from z, to z, hinge, swing inwards, gate
   function material(mat, src, rt, env_) {
     const d = D.mats[mat] || {}, p = { color: lin(d.col, d.gain || 1), roughness: d.r || .8, metalness: d.m || 0, side: THREE.DoubleSide };
     if (mat === 'far') {
@@ -108,6 +108,7 @@ window.KGKCampus = function (o) {
   }
   function special(mat) {
     const d = D.mats[mat];
+    if (d.kind === 'ledb') { const m = new THREE.MeshBasicMaterial({ color: '#fff' }), c = lin(d.col); C.glow = C.glow || []; C.glow.push(() => m.color.copy(c).multiplyScalar(6 * U.gain.value)); m.color.copy(c).multiplyScalar(6); return m; }      // lights that are on all day
     if (d.kind === 'led' || d.kind === 'lamp') {
       const m = new THREE.MeshBasicMaterial({ color: '#fff' }), c = lin(d.col), hi = d.kind === 'led' ? 7 : 14, lo = d.kind === 'led' ? 1.1 : 1; C.glow = C.glow || []; C.glow.push((k) => m.color.copy(c).multiplyScalar((lo + (hi - lo) * k) * U.gain.value)); m.color.copy(c).multiplyScalar(lo); return m;
     }
@@ -238,15 +239,15 @@ window.KGKCampus = function (o) {
       if (p.L !== undefined) { const l = new Float32Array(raw, p.L, p.n * 2).slice(); for (let i = 1; i < l.length; i += 2) l[i] = p.g === 'B' ? 1 - l[i] : l[i]; g.setAttribute('uvL', new THREE.BufferAttribute(l, 2)); }
       if (p.D !== undefined) { g.setAttribute('ld', new THREE.BufferAttribute(new Uint8Array(raw, p.D, p.n * 4), 4, true)); g.setAttribute('le', new THREE.BufferAttribute(new Uint8Array(raw, p.E, p.n * 4), 4, true)); }
       if (p.R !== undefined) g.setAttribute('cr', new THREE.BufferAttribute(new Uint8Array(raw, p.R, p.n * 4), 4, true));
-      let I = p.w === 2 ? new Uint16Array(raw, p.I, p.k) : new Uint32Array(raw, p.I, p.k), leaf = null;
-      if (p.p === 'GND' && p.m === 'blk') {      // the walk-in gate is a leaf of its own, so it can swing
-        const on = (i) => { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; return x > -45.05 && x < -44.85 && y < 2.3 && z > -11.25 && z < -9.55; }, A = [], B = []; for (let i = 0; i < I.length; i += 3) (on(I[i]) && on(I[i + 1]) && on(I[i + 2]) ? B : A).push(I[i], I[i + 1], I[i + 2]);
-        if (B.length) { leaf = new THREE.BufferGeometry(); for (const k in g.attributes) leaf.setAttribute(k, g.attributes[k]); leaf.setIndex(B); I = new I.constructor(A); }
+      let I = p.w === 2 ? new Uint16Array(raw, p.I, p.k) : new Uint32Array(raw, p.I, p.k), leaves = [];
+      if (p.p === 'GND' && p.m === 'blk') {      // gate leaves are pieces of their own, so they can swing
+        const on = (i) => { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; return x > -45.05 && x < -44.85 && y < 2.36 ? LEAF.findIndex((l) => z > l[0] && z < l[1]) : -1; }, A = [], B = LEAF.map(() => []); for (let i = 0; i < I.length; i += 3) { const l = on(I[i]); (l >= 0 && on(I[i + 1]) === l && on(I[i + 2]) === l ? B[l] : A).push(I[i], I[i + 1], I[i + 2]); }
+        B.forEach((b, i) => { if (b.length) { const leaf = new THREE.BufferGeometry(); for (const k in g.attributes) leaf.setAttribute(k, g.attributes[k]); leaf.setIndex(b); leaves.push([i, leaf]); } }); if (leaves.length) I = new I.constructor(A);
       }
       g.setIndex(new THREE.BufferAttribute(I, 1)); tris.n += p.k / 3;
       const ev = p.p === 'ENV', key = p.m + '|' + src + (ev ? '|e' : p.p === 'PA' ? '|a' : ''); let m = mc[key];
       if (!m) m = mc[key] = p.m === 'car' ? bake(new THREE.MeshStandardMaterial({ color: '#fff', roughness: .3, metalness: 0, side: THREE.DoubleSide }), 'car', 'V', { vpars: 'attribute vec4 cr; varying vec4 vCR;', vmain: 'vCR=cr;', pars: 'varying vec4 vCR;', color: 'diffuseColor.rgb=vCR.rgb*vCR.rgb;', rough: 'roughnessFactor=vCR.a;', refl: '*1.9' }) : p.g === 'N' ? special(p.m) : material(p.m, src, false, ev);
-      if (leaf) { const q = new THREE.Mesh(leaf, m); q.matrixAutoUpdate = false; q.frustumCulled = false; gnd.add(q); (C.gate = C.gate || []).push(q); }
+      for (const [i, leaf] of leaves) { const q = new THREE.Mesh(leaf, m); q.matrixAutoUpdate = false; q.frustumCulled = false; gnd.add(q); C.gates[LEAF[i][4]].leaves.push([q, LEAF[i][2], LEAF[i][3]]); }
       const me = new THREE.Mesh(g, m); if (p.p === 'PA') m.clippingPlanes = [C.arcCut]; me.name = p.p + '|' + p.m; me.matrixAutoUpdate = false; if (p.m === 'cap') (C.caps = C.caps || []).push(me); if (p.m === 'water') me.renderOrder = 3; else if (d.alpha) me.renderOrder = p.m === 'mesh' ? 4 : 2;
       if (p.p === 'ENV') { env.add(me); if (p.m !== 'car' && p.g !== 'N') { const rk = p.m + '|rt'; C.envPairs.push([me, m, mc[rk] || (mc[rk] = material(p.m, src, true, ev))]); } }
       else (partGroup[p.p] || gnd).add(me);
@@ -264,7 +265,9 @@ window.KGKCampus = function (o) {
   C.addPlants = (rows, parent) => { const r = rng(11); return buildCards(rows.map(([x, z, h]) => [1, x, 0, z, h, r() * 6.28, 1, 0]), parent); };
   C.setHole = (on) => { if (U.hole.on.value === on) return; U.hole.on.value = on; (C.caps || []).forEach((c) => { c.visible = !on; }); };      // slab caps belong to the construction film, not to a walk through the rooms
   C.setMix = (k) => { U.mix.value = k; (C.glow || []).forEach((f) => f(k)); if (C.halo) { C.halo.visible = k > .02; C.halo.material.opacity = k * .8; } };
-  C.gateDoor = { d: { ax: 'z', w: 1.5 }, k: 'gate', x: -44.95, z: -10.4, y: 0, t: 0, want: 0, set(t) { this.t = t; const e = t * t * (3 - 2 * t); for (const q of C.gate || []) { q.matrix.makeTranslation(-44.95, 0, -9.65).multiply(new THREE.Matrix4().makeRotationY(-1.5 * e)).multiply(new THREE.Matrix4().makeTranslation(44.95, 0, 9.65)); q.matrixWorldNeedsUpdate = true; q.updateMatrixWorld(true); } } };
+  // the walk-in gate, the cars' way in (south) and the cars' way out (north)
+  C.gates = [[-10.4, 1.5, 3.8, .9], [15.875, 4.45, 6.6, 1.5], [-15.35, 4.45, 6.6, 1.5]].map(([z, w, r, sp]) => ({ d: { ax: 'z', w }, k: 'gate', x: -44.95, z, y: 0, t: 0, want: 0, hold: 0, r, sp, leaves: [], set(t) { this.t = t; const e = t * t * (3 - 2 * t); for (const [q, h, a] of this.leaves) { q.matrix.makeTranslation(-44.95, 0, h).multiply(new THREE.Matrix4().makeRotationY(a * e)).multiply(new THREE.Matrix4().makeTranslation(44.95, 0, -h)); q.matrixWorldNeedsUpdate = true; q.updateMatrixWorld(true); } } }));
+  C.bake = bake;
   C.realtimeGround = (on) => { for (const [me, a, b] of C.envPairs || []) { me.material = on ? b : a; me.receiveShadow = on; } };
   return C;
 };

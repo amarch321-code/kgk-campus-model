@@ -559,6 +559,7 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="campus/campus.js"></script>
 <script src="campus/rooms.js"></script>
+<script src="campus/cars.js"></script>
 
 <script>
 (function(){
@@ -1177,8 +1178,9 @@ const pf=f=>PF[f].b;
    and loaded here with that light stored in it: campus/campus.js reads campus/campus.json. */
 const GND=new THREE.Group(); G.after.add(GND);
 const CAMPUS=KGKCampus({THREE,LITE,MAXANI,scene,renderer,STYLE,gnd:GND,env:GENV,partGroup:{PB:PB.g,PF0:PF[0].g,PF1:PF[1].g,PF2:PF[2].g,PF3:PF[3].g,PA:PA.g,P4:P4.g,PR:PR.g,GND}});
+let CARS=null;   // cars on their way in by the south gate and out by the north gate
 CAMPUS_HAZE.forEach(m=>CAMPUS.hazeRT(m));
-const ROOMS=KGKRooms({THREE,LITE,MAXANI,scene,renderer,U:CAMPUS.U,ground:PF[0].g,gates:[CAMPUS.gateDoor]});   // the furnished floors, doors, lifts, people and the walkable map
+const ROOMS=KGKRooms({THREE,LITE,MAXANI,scene,renderer,U:CAMPUS.U,ground:PF[0].g,gates:CAMPUS.gates,block:(p,x,z)=>!!CARS&&CARS.on&&CARS.blocks(p,x,z)});   // the furnished floors, doors, lifts, people and the walkable map
 
 /* ---------------- vehicle routes (complete phase), off by default ---------------- */
 const GROUTES=new THREE.Group(); G.after.add(GROUTES);
@@ -1340,12 +1342,13 @@ function updateEnv(){ const prev=envRT, tm=renderer.toneMapping, g=CAMPUS.U.gain
 /* two baked times of day; the live lights (used for the old school, the building site and the interiors) follow the same sun */
 const DAY={mix:0,to:0,env:-1};
 const EYE={v:1,in:0,sh:1,l:1,lt:1};      // how far the eye has opened up: in the shade of the arches, and indoors
-const SHADE=[[9,12.5,38.5,21.5,7,2.0],[38,18.5,52,40,6,1.75],[-33,-14,-23.9,14.5,4.6,1.4],[-12,-26.5,36,-13,8.5,1.45],[26.8,-13,36,-2,7,1.35]];
+const SHADE=[[9,12.5,38.5,21.5,7,2.0],[38,18.5,52,40,6,1.75],[-33,-14,-23.9,14.5,4.6,1.4],[-12,-26.5,36,-13,8.5,1.45],[26.8,-13,36,-2,7,1.35],[-11,-16.9,20.6,-13,.9,2.0]];
 function stepEye(dt,now){
   const p=camera.position, k=DAY.mix, inn=walk&&walk.k?1:0; let sh=1; if(ST.phase==='after'&&!build&&ST.inside==null&&!inn) for(const [x0,z0,x1,z1,y1,f] of SHADE){ const d=Math.max(x0-p.x,p.x-x1,z0-p.z,p.z-z1,(p.y-y1)*1.5); if(d<2.5) sh=Math.max(sh,lerp(f,1,Math.max(0,Math.min(1,d/2.5)))); }
-  const a=now?1:1-Math.exp(-dt*2.6); EYE.sh+=(lerp(sh,1,k)-EYE.sh)*a; EYE.in+=(inn-EYE.in)*a;
+  if(!inn&&ST.phase==='after'&&p.y<-.5&&p.x>15.5&&p.x<33.4&&p.z>-17.2&&p.z<17.5) sh=lerp(.6,1,Math.max(0,Math.min(1,(17.5-p.x)/2)));      // lamps of the basement drive
+  const a=now?1:1-Math.exp(-dt*2.6); EYE.sh+=(lerp(sh,sh<1?.9:1,k)-EYE.sh)*a; EYE.in+=(inn-EYE.in)*a;
   renderer.toneMappingExposure=lerp(1.74,1.87,k)*EYE.sh; CAMPUS.U.gain.value=lerp(1,lerp(1.55,1.25,k),EYE.in);
-  const lu=inn&&ROOMS.ready?ROOMS.lum(walk.k,p.x,p.y,p.z):null; if(lu!=null) EYE.lt=Math.max(.6,Math.min(1.9,Math.pow(.36/Math.max(lu,.02),.6))); if(lu!=null&&EYE.lt>1.15&&inCar(ROOMS.floors[walk.k])) EYE.lt=1.15; EYE.l+=((lu!=null?EYE.lt:1)-EYE.l)*(now?1:1-Math.exp(-dt*2.2));
+  const lu=inn&&ROOMS.ready?ROOMS.lum(walk.k,p.x,p.y,p.z):null; if(lu!=null) EYE.lt=Math.max(.6,Math.min(2.7,Math.pow(.36/Math.max(lu,.02),.6))); if(lu!=null&&EYE.lt>1.15&&inCar(ROOMS.floors[walk.k])) EYE.lt=1.15; EYE.l+=((lu!=null?EYE.lt:1)-EYE.l)*(now?1:1-Math.exp(-dt*2.2));
   ROOMS.un.uGainIn.value=ST.inside!=null?1.0:lerp(.62,1.0*EYE.l,EYE.in);
 }
 function applySun(){
@@ -1530,7 +1533,7 @@ function exitWalk(){
 function walkFloors(force){       // the floor one stands on first, then those seen through stair wells and voids
   const w=walk,p=w.p, k=ROOMS.inside(p.x,p.y,p.z), LV_=ROOMS.LV; let L=[]; w.k=k;
   if(k){ const [l,b]=k.split('_'), i=LV_.indexOf(l); L=[k]; for(const j of LITE?[1,-1]:[1,-1,2]) if(LV_[i+j]) L.push(LV_[i+j]+'_'+b); }
-  else { const l=p.y<-1.1?'B1':p.y>17?'L04':'L00', dm=Math.max(-30-p.x,p.x-28,-14-p.z,p.z-14.5), da=Math.max(15-p.x,p.x-39,22-p.z,p.z-45), R=[]; if(dm<26) R.push([dm,l+'_main']); if(da<26) R.push([da,l+'_annex']); L=R.sort((a,b)=>a[0]-b[0]).map(q=>q[1]); if(l==='B1'&&L.length) L.push(L[0].replace('B1','L00')); if(l==='L00'&&p.y<.2&&L.length&&!LITE) L.push(L[0].replace('L00','B1')); }
+  else { const l=p.y<-1.1?'B1':p.y>17?'L04':p.y>10?'L03':p.y>6?'L02':'L00', dm=Math.max(-30-p.x,p.x-28,-14-p.z,p.z-14.5), da=Math.max(15-p.x,p.x-39,22-p.z,p.z-45), R=[]; if(dm<26) R.push([dm,l+'_main']); if(da<26) R.push([da,l+'_annex']); L=R.sort((a,b)=>a[0]-b[0]).map(q=>q[1]); if(l==='B1'&&L.length) L.push(L[0].replace('B1','L00')); if(l==='L00'&&p.y<.2&&L.length&&!LITE) L.push(L[0].replace('L00','B1')); }
   const key=L.join(); if(key!==w.sel||force){ w.sel=key; ROOMS.show(L,{full:1,furn:2,fast:SHOT}); }
   CAMPUS.setHole(L.length&&ROOMS.floors[L[0]]&&ROOMS.floors[L[0]].state?1:0);
   { const g=n=>L.includes(n)&&ROOMS.floors[n]&&ROOMS.floors[n].state?1:0; CAMPUS.U.hole.g.value.set(g('L00_main'),g('L00_annex')); }
@@ -1538,7 +1541,7 @@ function walkFloors(force){       // the floor one stands on first, then those s
 const niceRoom=n=>n.replace(/\s*-\s*/g,' - ').replace(/\bLS ?(\d)/,'Learning studio $1').toLowerCase().replace(/(^|[\s(/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Kg|Mph|Jc|Vip|Ict|Tc|Eyp|Dg|Mep|Ups)\b/g,m=>m.toUpperCase()).replace(/\bTC\b/,'Teachers’ corner').replace(/ - /g,' · ').replace(/ \/ /g,' / ').trim();
 function placeName(){
   const p=walk.p; if(walk.k){ const l=ROOMS.LV.indexOf(walk.k.split('_')[0]), r=ROOMS.room(walk.k,p.x,p.z); return LEVN[l]+(walk.k.endsWith('annex')?' · Annex':'')+(r?' · '+niceRoom(r.n):''); }
-  if(p.y>17) return p.x>14&&p.z>20?'Annex roof · Cricket nets':'Main block roof'; if(p.y<-1) return 'Basement ramp';
+  if(p.y>17) return p.x>14&&p.z>20?'Annex roof · Cricket nets':'Main block roof'; if(p.y<-1) return p.x>15.5?'Basement drive · Drop-off':'Basement ramp'; if(p.y>6) return (p.y>10?'Third':'Second')+'-floor terrace';
   for(const [x0,z0,x1,z1,n] of [[-44.6,-8.4,-34.2,13.3,'Multi-sport court'],[35.4,-3.2,50,14.4,'Pool deck'],[15,14.5,37,21,'Shaded plaza'],[37.5,18,52,45,'Play court'],[7.4,44.4,40,53,'Storytelling zone'],[-34,-8.5,-28.8,8.8,'Under the arches'],[-13,-24.5,36,-16.8,'Learning garden'],[-60,-60,-45.2,60,'Hans Marg']]) if(p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1) return n;
   return 'School grounds';
 }
@@ -1716,12 +1719,13 @@ addEventListener('resize',resize); resize();
 let last=performance.now(), frames=0;
 const PERF={at:0,mirror:!LITE,acc:0,n:0,ratio:renderer.getPixelRatio(),tick(dt,now){ if(SHOT||document.hidden) return; this.acc+=dt; if(++this.n<50) return; const f=this.n/this.acc; this.n=0; this.acc=0; if(ROOMS.busy||now-this.at>4e3){ this.at=now; return; } this.at=now; if(f<29){ const lower=r=>{ this.ratio=Math.max(r,this.ratio*.85); renderer.setPixelRatio(this.ratio); resize(); }; if(this.ratio>1.25) lower(1.25); else if(this.mirror&&walk&&walk.k) this.mirror=false; else if(this.ratio>.8) lower(.75); } }};   // keeps walking smooth on slower devices
 let shKey='', shAt=0; renderer.shadowMap.autoUpdate=SHOT;
+function stepOut(dt){ const who=walk&&walk.real&&walk.ready?walk.p:null; ROOMS.stepGates(dt,who); if(CARS){ CARS.on=CARS.group.visible=ST.phase==='after'&&!build&&ST.inside==null; CARS.update(dt,who); } }   // gates and cars
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now;
   stepTween(now); stepBuild(now); stepDay(dt); CAMPUS.U.time.value=now/1000%3600;
   if(walk) stepWalk(dt); else { controls.update(); if(camera.position.y<.8&&ST.inside!==0&&!(camera.position.x>COURT.x0&&camera.position.x<COURT.x1&&camera.position.z>COURT.z0&&camera.position.z<COURT.z1)) camera.position.y=.8; }
   sky.position.copy(camera.position);
-  stepEye(dt); if(ROOMS.out) ROOMS.out.visible=ST.phase==='after'&&!build&&ST.inside!==0;
+  stepEye(dt); stepOut(dt); if(ROOMS.out) ROOMS.out.visible=ST.phase==='after'&&!build&&ST.inside!==0;
   if(ROOMS.sel&&ROOMS.sel.length){ ROOMS.update(camera,dt,walk?walk.p:null); if(walk&&walk.k){ const fy=ROOMS.LY[ROOMS.LV.indexOf(walk.k.split('_')[0])]; ROOMS.mirror(camera,fy,PERF.mirror&&walk.p.y>fy-.3&&walk.p.y<fy+1.3); } else ROOMS.un.uReflOn.value=0; }
   { const k=[ST.phase,ST.inside,ST.context,!!walk,walk&&walk.k,DAY.mix.toFixed(2),sun.position.x.toFixed(0),sun.position.y.toFixed(0),ROOMS.out&&ROOMS.out.visible].join(); if(SHOT||build||k!==shKey||now-shAt>1500){ shKey=k; shAt=now; renderer.shadowMap.needsUpdate=true; } }
   renderer.render(scene,camera); PERF.tick(dt,now);
@@ -1758,6 +1762,7 @@ async function start(){
     const data=await PRE_CAMPUS; $('loadMsg').textContent='Building the campus…'; await new Promise(r=>setTimeout(r,20));
     CAMPUS.progress=(a,b)=>{ $('loadMsg').textContent=`Loading surfaces and light: ${a} of ${b}`; };
     await CAMPUS.load(data); OLDTREES.forEach(([k,l])=>{ if(l.length) CAMPUS.addPlants(l.map(t=>[t[1],t[2],t[3]]),G[k]); });
+    KGKCars({THREE,LITE,CAMPUS,parent:scene}).then(c=>{ CARS=c; }).catch(e=>console.warn('cars unavailable',e));
   }catch(e){ console.error('campus could not load',e); $('loadMsg').textContent='The campus could not load. Check the connection and reload.'; return; }
   getJSON('ctx/places.json').then(addPlaces).catch(e=>console.warn('places unavailable',e));
   setEvening(Q.get('time')==='evening'||location.hash==='#evening',true);
@@ -1770,7 +1775,7 @@ async function start(){
   addEventListener('hashchange',()=>{ const k=location.hash.slice(1); if(k==='evening'||k==='day') setEvening(k==='evening'); else if(VIEWS[k]){ stopTour(); exitWalk(); goView(k); } });
   setTimeout(()=>ROOMS.outdoor().then(g=>scene.add(g)).catch(e=>console.warn('signs and people unavailable',e)),SHOT?0:600);
   requestAnimationFrame(loop);
-  if(SHOT||/[?&]test=1/.test(location.search)) window.__m={ROOMS,enterWalk,exitWalk,KEYS,get walk(){ return walk; },stepWalk,stepEye,EYE,PERF,goView,setEvening,CAMPUS,renderer,camera,controls,scene,ST,DAY,applyVis,setInside,applySun,THREE,playBuild,sky,buildAt:el=>{ if(build) stepBuild(build.t0+el*1000); }};
+  if(SHOT||/[?&]test=1/.test(location.search)) window.__m={ROOMS,stepOut,get CARS(){ return CARS; },enterWalk,exitWalk,KEYS,get walk(){ return walk; },stepWalk,stepEye,EYE,PERF,goView,setEvening,CAMPUS,renderer,camera,controls,scene,ST,DAY,applyVis,setInside,applySun,THREE,playBuild,sky,buildAt:el=>{ if(build) stepBuild(build.t0+el*1000); }};
   if(SHOT){ let n=0; const wait=()=>{ if(++n<6) requestAnimationFrame(wait); else { document.title='READY'; window.__ready=true; } }; requestAnimationFrame(wait); }
 }
 start();
