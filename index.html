@@ -386,6 +386,13 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
  body.shot .where, body.shot .lift{display:none!important}
 @media (max-width:900px),(max-height:500px){ .where{left:16px;max-width:calc(100vw - 120px);margin:0} .lift{padding:10px} }
 @media (max-width:760px),(max-height:500px){ body.walking #namesBtn,body.walking #ctxBtn,body.walking #satBtn,body.walking .credit-chip,body.walking .hud{display:none} body.walking .hudbtns{left:auto;right:16px;grid-template-columns:auto} .where{max-width:calc(100vw - 200px)} body.walking .walkpad{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)} }
+
+.mvg{font:600 12.5px/1 var(--f-body);margin:10px 0 4px} .mvr{display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:4px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.2} .mvr .btn{padding:0 8px;min-height:32px;font-size:12px} .mvr.no span{color:var(--muted);text-decoration:line-through}
+#mvText{width:100%;box-sizing:border-box;font:12px/1.4 var(--f-mono);padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical}
+.btn.yes[aria-pressed="true"]{background:#1F7A45;border-color:#1F7A45;color:#fff} .btn.not[aria-pressed="true"]{background:#B3261E;border-color:#B3261E;color:#fff}
+.mvbar{position:fixed;z-index:7;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 88px);display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:14px;background:var(--sheet);border:1px solid var(--line);box-shadow:0 10px 30px var(--shade);max-width:calc(100vw - 32px)} .mvbar[hidden]{display:none} .mvbar b{font-size:15px;line-height:1.2} .mvbar span{display:flex;gap:6px} .mvbar .btn{min-height:44px;padding:0 14px;font-size:14px} body.shot .mvbar,body.video .mvbar{display:none!important}
+@media (max-width:760px),(max-height:500px){ body.walking:has(.panel:not(.collapsed)) .walkpad{display:none} }
+@media (max-width:900px),(max-height:500px){ body:has(.mvbar:not([hidden])) .where{display:none} .mvbar{top:calc(env(safe-area-inset-top,0px) + 62px);left:16px;right:16px;transform:none;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px} .mvbar .btn{padding:0 11px} }
 </style>
 </head>
 <body>
@@ -406,6 +413,7 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
         <div class="is-new"><b>Annex block</b><span>B1 + G+4 · 22.0 × 22.6 m</span></div>
       </div>
     </div>
+
 
     <section class="sec" aria-label="Compare">
       <h2>Compare</h2>
@@ -558,6 +566,8 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="campus/campus.js"></script>
+<script>window.KGKAPPROVED=['trees','clouds'];</script>
+<script src="campus/life.js"></script>
 <script src="campus/rooms.js"></script>
 <script src="campus/cars.js"></script>
 
@@ -1519,7 +1529,7 @@ function enterWalk(at){
   stopTour(); if(ST.inside!=null) setInside(null,false); tween=null; build=null; setBuilt(); const real=ST.phase==='after'; at=at||{x:-51.2,y:0,z:-10.4,yaw:-Math.PI/2,pitch:.05};
   walk={yaw:at.yaw,pitch:at.pitch||0,p:{x:at.x,y:at.y,z:at.z},ey:at.y+1.6,vx:0,vz:0,bob:0,k:null,sel:'',real,ready:!real}; controls.enabled=false; document.body.classList.add('walking');
   camera.position.set(at.x,at.y+1.6,at.z); camera.fov=innerWidth<innerHeight?74:66; camera.near=.06; camera.updateProjectionMatrix(); camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');
-  $('walkpad').hidden=false; $('walkBtn').setAttribute('aria-pressed','true'); canvas.focus({preventScroll:true});
+  $('walkpad').hidden=false; resize(); $('walkBtn').setAttribute('aria-pressed','true'); canvas.focus({preventScroll:true});
   if(real){ say('Opening the rooms…'); const w=walk; ROOMS.load().then(async()=>{ if(walk!==w) return; const q=ROOMS.near(w.p.x,w.p.z,w.p.y,3,.8,.8); if(q){ w.p.x=q[0]; w.p.y=q[1]; w.p.z=q[2]; } w.ey=w.p.y+1.6; walkFloors(true); const f=(ROOMS.sel||[])[0]; if(f){ await ROOMS.floor(f).load; if(walk!==w) return; warmRooms(f); } w.ready=true; if(walk===w) say(''); for(const k of ['L00_main','B1_main','L00_annex','B1_annex','L01_main','L02_main','L02_annex','L01_annex','L03_main','L04_main','L03_annex','L04_annex']){ if(LITE||walk!==w) break; await ROOMS.floor(k).load; await new Promise(r=>setTimeout(r,250)); } }).catch(e=>{ console.warn('rooms unavailable',e); if(walk===w){ w.real=false; w.ready=true; say('The rooms could not be loaded; you can still walk outside.'); setTimeout(()=>say(''),5000); } }); }
 }
 let warmed=false;
@@ -1531,7 +1541,7 @@ function warmRooms(f){       // one picture from inside while the message is up,
 function exitWalk(){
   if(!walk) return; const was=walk; walk=null; KEYS.clear(); controls.enabled=true; document.body.classList.remove('walking','menu'); $('wmenu').setAttribute('aria-expanded','false'); $('wmenu').textContent='Menu'; say(''); $('lift').hidden=true; ROOMS.lift=null; CAMPUS.setHole(0); ROOMS.ready&&ROOMS.show([]); ROOMS.un.uReflOn.value=0; document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed','false'));
   const f=new THREE.Vector3(); camera.getWorldDirection(f); f.y=Math.min(f.y,-.05); if(was.k||camera.position.y<.5||camera.position.y>19){ camera.position.set(-88,40,84); controls.target.set(-1,3,12); camera.fov=38; } else { controls.target.copy(camera.position).addScaledVector(f,25); controls.target.y=Math.max(0,controls.target.y); camera.fov=42; }
-  camera.near=.5; camera.updateProjectionMatrix(); EYE.in=0; applySun(); $('walkpad').hidden=true; $('walkBtn').setAttribute('aria-pressed','false');
+  camera.near=.5; setTimeout(resize,330); camera.updateProjectionMatrix(); EYE.in=0; applySun(); $('walkpad').hidden=true; $('walkBtn').setAttribute('aria-pressed','false');
 }
 function walkFloors(force){       // the floor one stands on first, then those seen through stair wells and voids
   const w=walk,p=w.p, k=ROOMS.inside(p.x,p.y,p.z), LV_=ROOMS.LV; let L=[]; w.k=k;
@@ -1681,9 +1691,10 @@ $('inOut').addEventListener('click',()=>{ setInside(null); goView('aerial-sw'); 
 const IN_ROOMS={lobby:['L00_main',/^ENTRY LOBBY/,[-23.0,1.4,-1.35]],reception:['B1_main',/^RECEPTION/],kg:['L00_main',/^KG 1 . LS 2/],commons:['L00_main',/OPEN STUDIO/],amphi:['B1_main',/AMPHI/],dining:['B1_annex',/^DINING/],play:['L01_annex',/^INDOOR PLAY/],library:['L02_annex',/^LEARNING RESOURCE/],classroom:['L02_main',/^GRADE 3- LS 1/],lego:['L02_main',/^LEGO/],mph:['L03_main',/^MPH/],art:['L03_annex',/^ART ROOM-1/],science:['L04_main',/^ENVIRONMENTAL/],makers:['L04_annex',/^MAKERS/]};
 async function stepInto(k,q,at){
   await ROOMS.load(); const f=ROOMS.floor(k); await f.load; if(q&&!at){ const y=ROOMS.LY[ROOMS.LV.indexOf(k.split('_')[0])], me=(X,Z)=>{ const r=ROOMS.room(k,X,Z); return !!r&&r.n===q.n; }, s=ROOMS.near(q.x,q.z,y,3.2,.5,.5,me)||ROOMS.near((q.c||[q.x])[0],(q.c||[0,q.z])[1],y,3.2,.5,.5,me); if(s) q={...q,x:s[0],z:s[2]}; }
-  if(ST.phase!=='after'){ ST.phase='after'; applyVis(); } const l=ROOMS.LV.indexOf(k.split('_')[0]); enterWalk(at?{x:at[0],y:ROOMS.LY[l],z:at[1],yaw:at[2],pitch:-.03}:{x:q.x,y:ROOMS.LY[l],z:q.z,yaw:-q.t-Math.PI/2,pitch:-.05});
+  if(ST.phase!=='after'){ ST.phase='after'; applyVis(); } const l=ROOMS.LV.indexOf(k.split('_')[0]); enterWalk(at?{x:at[0],y:ROOMS.LY[l],z:at[1],yaw:at[2],pitch:at[3]??-.03}:{x:q.x,y:ROOMS.LY[l],z:q.z,yaw:-q.t-Math.PI/2,pitch:-.05});
 }
 document.querySelectorAll('#inRooms .btn').forEach(btn=>btn.addEventListener('click',async()=>{ const [k,re,at]=IN_ROOMS[btn.dataset.room]; try{ await ROOMS.load(); }catch(e){ return; } inFill(); const q=Object.values(ROOMS.meta.fl[k].rooms).filter(r=>re.test(r.n)).sort((a,b)=>b.a-a.a)[0]; if(!q&&!at) return; stepInto(k,q,at); document.querySelectorAll('#inRooms .btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn))); }));
+
 $('inAll').addEventListener('change',e=>{ const [k,c]=e.target.value.split('|'); if(c) stepInto(k,ROOMS.meta.fl[k].rooms[c]); e.target.blur(); });
 // leaving the cut-open view: any phase, view, tour or construction button goes back outside
 for(const id of ['phBefore','phNow','phAfter','buildBtn','tourBtn']) $(id).addEventListener('click',()=>{ if(ST.inside!=null) setInside(null,false); exitWalk(); });
@@ -1717,7 +1728,7 @@ function updateHud(){
 }
 
 /* ---------------- resize & loop ---------------- */
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; const p=$('panel'), pw=SHOT||w<=900||h<=500||!p?0:p.getBoundingClientRect().right; if(pw>0) camera.setViewOffset(w,h,-Math.round(pw/2),0,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; const p=$('panel'), pw=SHOT||w<=900||h<=500||!p||(walk&&!document.body.classList.contains('menu'))?0:p.getBoundingClientRect().right; if(pw>0) camera.setViewOffset(w,h,-Math.round(pw/2),0,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
 let last=performance.now(), frames=0;
 const PERF={at:0,mirror:!LITE,acc:0,n:0,ratio:renderer.getPixelRatio(),tick(dt,now){ if(SHOT||document.hidden) return; this.acc+=dt; if(++this.n<50) return; const f=this.n/this.acc; this.n=0; this.acc=0; if(ROOMS.busy||now-this.at>4e3){ this.at=now; return; } this.at=now; if(f<29){ const lower=r=>{ this.ratio=Math.max(r,this.ratio*.85); renderer.setPixelRatio(this.ratio); resize(); }; if(this.ratio>1.25) lower(1.25); else if(this.mirror&&walk&&walk.k) this.mirror=false; else if(this.ratio>.8) lower(.75); } }};   // keeps walking smooth on slower devices
@@ -1730,6 +1741,7 @@ function loop(now){
   sky.position.copy(camera.position);
   stepEye(dt); stepOut(dt); if(ROOMS.out) ROOMS.out.visible=ST.phase==='after'&&!build&&ST.inside!==0;
   if(ROOMS.sel&&ROOMS.sel.length){ ROOMS.update(camera,dt,walk?walk.p:null); if(walk&&walk.k){ const fy=ROOMS.LY[ROOMS.LV.indexOf(walk.k.split('_')[0])]; ROOMS.mirror(camera,fy,PERF.mirror&&walk.p.y>fy-.3&&walk.p.y<fy+1.3); } else ROOMS.un.uReflOn.value=0; }
+  CAMPUS.stepSky(); ROOMS.life.update(camera,dt,walk?walk.p:null);
   { const k=[ST.phase,ST.inside,ST.context,!!walk,walk&&walk.k,DAY.mix.toFixed(2),sun.position.x.toFixed(0),sun.position.y.toFixed(0),ROOMS.out&&ROOMS.out.visible].join(); if(SHOT||build||k!==shKey||now-shAt>1500){ shKey=k; shAt=now; renderer.shadowMap.needsUpdate=true; } }
   renderer.render(scene,camera); PERF.tick(dt,now);
   updateLabels(); if(!SHOT) updateHud();
