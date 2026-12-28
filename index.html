@@ -380,10 +380,11 @@ html:not(.icons-ready) .namesbtn{grid-template-columns:1fr}
 .lift[hidden],.where[hidden]{display:none} .lift b{font-size:24px;line-height:1;min-width:44px;text-align:center;font-variant-numeric:tabular-nums} .lift span{display:grid;gap:6px} .lift .btn{width:48px;height:44px;padding:0;display:grid;place-items:center;font-size:16px;text-align:center}
 .inall{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:10px;font-size:13px} .inall select{min-width:0;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:inherit;font:inherit}
 body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display:none}
-@media (min-width:761px) and (min-height:501px){ .panel{transition:transform .3s ease} body.walking:not(.menu) .panel{transform:translateX(calc(-100% - 40px));visibility:hidden} body.walking:not(.menu) .walkpad, body.walking:not(.menu) .caption{left:16px} body.walking:not(.menu) .where{left:16px;max-width:calc(100vw - 760px)}
+@media (min-width:761px) and (min-height:501px){ .panel{transition:transform .3s ease} body.walking:not(.menu) .panel{transform:translateX(calc(-100% - 40px));visibility:hidden} body.walking:not(.menu) .walkpad, body.walking:not(.menu) .caption{left:16px} body.walking:not(.menu) .where{left:96px;right:392px;max-width:calc(100vw - 488px);margin:0 auto}
   body.walking:not(.menu) .walkpad{bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
   body.walking .wmenu{display:block;position:fixed;z-index:7;left:16px;top:16px;min-height:44px;padding:0 18px;background:var(--sheet);box-shadow:0 6px 22px var(--shade)} body.walking.menu .wmenu{left:350px} body.shot .wmenu{display:none!important} }
  body.shot .where, body.shot .lift{display:none!important}
+@media (min-width:761px) and (min-height:501px){ body.walking.menu .where{left:350px;right:auto;top:calc(env(safe-area-inset-top,0px) + 80px);max-width:calc(100vw - 590px);margin:0} }
 @media (max-width:900px),(max-height:500px){ .where{left:16px;max-width:calc(100vw - 120px);margin:0} .lift{padding:10px} }
 @media (max-width:760px),(max-height:500px){ body.walking #namesBtn,body.walking #ctxBtn,body.walking #satBtn,body.walking .credit-chip,body.walking .hud{display:none} body.walking .hudbtns{left:auto;right:16px;grid-template-columns:auto} .where{max-width:calc(100vw - 200px)} body.walking .walkpad{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)} }
 
@@ -441,7 +442,7 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
     <section class="sec" aria-label="Inside the school">
       <h2>Inside</h2>
       <div class="seg seg3" id="inBtns">
-        <button class="btn" data-in="0">Basement<small>reception · dining</small></button>
+        <button class="btn" data-in="0">Basement 1<small>reception · dining</small></button>
         <button class="btn" data-in="1">Ground<small>Pre-K · KG 1</small></button>
         <button class="btn" data-in="2">First<small>KG 2 · Grade 1</small></button>
         <button class="btn" data-in="3">Second<small>Grades 2–3 · library</small></button>
@@ -463,6 +464,8 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
         <button class="btn" data-room="art">Art room<small>annex · third</small></button>
         <button class="btn" data-room="science">Science lab<small>fourth floor</small></button>
         <button class="btn" data-room="makers">Makers space<small>annex · fourth</small></button>
+        <button class="btn" data-room="lounge">Waiting lounge<small>ground floor</small></button>
+        <button class="btn" data-room="park">Car park<small>basement 2</small></button>
       </div>
       <label class="inall">All rooms <select id="inAll" aria-label="Step into any room"><option value="">Choose a room…</option></select></label>
       <div class="row">
@@ -501,7 +504,7 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
     <section class="sec notes" aria-label="How this model was made">
       <h2>How this was built</h2>
       <ul>
-        <li>The building, roofs and grounds follow the school's own physical scale model, photographed from five sides: the arches and fins, rooftop pitch and cricket nets, pool terrace, plaza, play court, climbing dome, traffic track, gates, pergolas, planting and both lawn plots. The grounds and roofs follow the site plan of 22 Dec 2026 and the SketchUp site model of 18 Dec: kerbs, planters, the two-level pool, the storytelling zone, DG sets, ramps and boundary.</li>
+        <li>The building, roofs and grounds follow the school's own physical scale model, photographed from five sides: the arches and fins, rooftop pitch and cricket nets, pool terrace, plaza, play court, climbing dome, traffic track, gates, pergolas, planting and both lawn plots. The grounds and roofs follow the site plan of 22 Dec 2026 and the SketchUp site model of 18 Dec: kerbs, planters, the two-level pool, the storytelling zone, DG sets, ramps and boundary. Six cypress trees stand in a strip inside the front wall, so the school name stays clear from the road, and the transformer and generators stand behind locked grills.</li>
         <li>Sizes come from the drawings. Each block has a basement (B1) and ground plus four floors at 3.6 m floor to floor. The ground floor is at +0.6 m and the terrace slab at +18.6 m. The annex is 22.0 × 22.6 m between walls and the main block is 58.4 m long. The surrounding streets are matched to the satellite image, so expect ±2–3 m there.</li>
         <li>The basement reception with its double-height lounge and the ground-floor entry lobby follow the good-for-construction reception set of 16 Dec 2026.</li>
         <li>The facade details follow the GRC intent drawing (7 Dec 2026) and the main block facade set (28 Sep 2026): 12-sided tree columns, 13.6 m tall, that flare into five arches; fins round the second and third floors; tall double-height windows on a 2.66 m rhythm; and a warm LED line under the slabs.</li>
@@ -515,7 +518,7 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
         <li>Neighbouring houses use only real data: their footprints, estimated heights of mostly two to four floors, and the satellite photo on each roof, which shows the real tanks and solar panels. The Amour Tower high-rises, the malls on JLN Marg and the MNIT blocks use heights seen in Street View. Walls are one plain tone because no source gives real facade colours or windows. Trees are placed where the imagery shows canopy.</li>
         <li>Cars, children and staff are added for scale and life. The children are computer-made figures in the school's uniform, not real pupils.</li>
       </ul>
-      <div class="credit">Imagery: Esri, Vantor, Earthstar Geographics. Buildings: Overture Maps Foundation (Google Open Buildings CC BY 4.0, Microsoft ODbL, OpenStreetMap ODbL). Roads: © OpenStreetMap contributors. Skies, grass, soil, bark and asphalt surfaces: Poly Haven and ambientCG (CC0).</div>
+      <div class="credit">Imagery: Esri, Vantor, Earthstar Geographics. Buildings: Overture Maps Foundation (Google Open Buildings CC BY 4.0, Microsoft ODbL, OpenStreetMap ODbL). Roads: © OpenStreetMap contributors. Skies, leaves, grass, soil, bark and asphalt surfaces: Poly Haven and ambientCG (CC0).</div>
     </section>
   </div>
 </aside>
@@ -568,6 +571,7 @@ body.walking .hud .phase, body.walking .labels{visibility:hidden} .wmenu{display
 <script src="campus/campus.js"></script>
 <script>window.KGKAPPROVED=['trees','clouds','birds','water'];</script>
 <script src="campus/life.js"></script>
+<script src="campus/folk.js"></script>
 <script src="campus/rooms.js"></script>
 <script src="campus/cars.js"></script>
 
@@ -596,7 +600,7 @@ const rr=(a,b)=>a+(b-a)*R();
 const pick=a=>a[Math.floor(R()*a.length)];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
-function getJSON(url){ return new Promise((res,rej)=>{ const x=new XMLHttpRequest(); x.open('GET',url); x.responseType='json'; x.onload=()=>x.status<400&&x.response?res(x.response):rej(new Error(url)); x.onerror=()=>rej(new Error(url)); x.send(); }); }
+function getJSON(url){ return new Promise((res,rej)=>{ let n=0; const no=()=>n++<3?setTimeout(go,500*n):rej(new Error(url)), go=()=>{ const x=new XMLHttpRequest(); x.open('GET',url); x.responseType='json'; x.onload=()=>x.status<400&&x.response?res(x.response):no(); x.onerror=no; x.send(); }; go(); }); }
 // Start the heavy downloads straight away so they overlap with building the campus geometry.
 // Phones and tablets get lighter satellite images; screenshots/exports keep the full-size originals.
 const LITE=/[?&]lite=1/.test(location.search)||matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<440||(navigator.deviceMemory||8)<4;      // phones, tablets and very small machines get lighter pictures
@@ -1130,7 +1134,7 @@ const ARC_X=-31.4, COLZ=[-8.475,-3.325,3.825,8.975], CROWN=14.1, ARC_TOP=14.6;  
 const SLAB4=14.24, GRCH=SLAB4-LV.L0;   // underside of the projecting fourth-floor slab; GRC column height 13.64 m
 const AX={x0:15.1,x1:37.1,z0:21.3,z1:43.9};   // annex walls as drawn on the site plan of 22 Dec 2026
 const SITE=[[-44.99,-21.31],[35.24,-24.2],[36.07,-5.62],[49.93,-6.69],[52.47,50.93],[7.4,53.01],[7.39,22.46],[-44.73,22.35]];   // boundary from the site plan of 22 Dec 2026
-const COURT={x0:-44.45,x1:-34.4,z0:-8.2,z1:13.1};   // multi-sport court at ground level
+const COURT={x0:-43.35,x1:-34.4,z0:-8.2,z1:13.1};   // multi-sport court at ground level
 const RAMPN={x0:-11.6,x1:20.6,z0:-16.9,z1:-13.0}, RAMPS={x0:-11.7,x1:16.2,z0:13.3,z1:17.2};
 const POOL={x0:37.7,x1:46.6,z0:-2.2,z1:12.8};
 const PITS=[RAMPN,RAMPS,POOL];
@@ -1522,7 +1526,7 @@ function startTour(){ exitWalk(); stopTour(); tour={i:0}; $('tourBtn').setAttrib
 function stopTour(){ if(!tour) return; clearTimeout(tour.timer); tour=null; $('tourBtn').setAttribute('aria-pressed','false'); $('caption').hidden=true; }
 
 /* ---------------- walk mode: the finished campus has a map of every place a person can stand, outside, on stairs and in every room ---------------- */
-let walk=null; const KEYS=new Set(), LEVN=['Basement','Ground floor','First floor','Second floor','Third floor','Fourth floor'], LEVS=['B1','G','1','2','3','4'];
+let walk=null; const KEYS=new Set(), LEVN=['Basement 1','Ground floor','First floor','Second floor','Third floor','Fourth floor'], LEVS=['B1','G','1','2','3','4']; LEVN[-1]='Basement 2'; LEVS[-1]='B2';
 const SOLIDS=()=>ST.phase==='now'?[[MB.x0,MB.z0,MB.x1,MB.z1],[AX.x0,AX.z0,AX.x1,AX.z1],[39,-1.2,51,25.4]]:ST.phase==='before'?[[-31,-19.5,30,-9.5],[-31,1.5,8,12],[-31,-9.5,-23,1.5],[-3,-9.5,5,1.5],[20,-9.5,32,3],[38.8,-1,51,25]]:[];
 const say=t=>{ const w=$('where'); if(w.textContent!==t) w.textContent=t; w.hidden=!t; };
 function enterWalk(at){
@@ -1530,7 +1534,7 @@ function enterWalk(at){
   walk={yaw:at.yaw,pitch:at.pitch||0,p:{x:at.x,y:at.y,z:at.z},ey:at.y+1.6,vx:0,vz:0,bob:0,k:null,sel:'',real,ready:!real}; controls.enabled=false; document.body.classList.add('walking');
   camera.position.set(at.x,at.y+1.6,at.z); camera.fov=innerWidth<innerHeight?74:66; camera.near=.06; camera.updateProjectionMatrix(); camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');
   $('walkpad').hidden=false; resize(); $('walkBtn').setAttribute('aria-pressed','true'); canvas.focus({preventScroll:true});
-  if(real){ say('Opening the rooms…'); const w=walk; ROOMS.load().then(async()=>{ if(walk!==w) return; const q=ROOMS.near(w.p.x,w.p.z,w.p.y,3,.8,.8); if(q){ w.p.x=q[0]; w.p.y=q[1]; w.p.z=q[2]; } w.ey=w.p.y+1.6; walkFloors(true); const f=(ROOMS.sel||[])[0]; if(f){ await ROOMS.floor(f).load; if(walk!==w) return; warmRooms(f); } w.ready=true; if(walk===w) say(''); for(const k of ['L00_main','B1_main','L00_annex','B1_annex','L01_main','L02_main','L02_annex','L01_annex','L03_main','L04_main','L03_annex','L04_annex']){ if(LITE||walk!==w) break; await ROOMS.floor(k).load; await new Promise(r=>setTimeout(r,250)); } }).catch(e=>{ console.warn('rooms unavailable',e); if(walk===w){ w.real=false; w.ready=true; say('The rooms could not be loaded; you can still walk outside.'); setTimeout(()=>say(''),5000); } }); }
+  if(real){ say('Opening the rooms…'); const w=walk; ROOMS.load().then(async()=>{ if(walk!==w) return; const q=ROOMS.near(w.p.x,w.p.z,w.p.y,3,.8,.8); if(q){ w.p.x=q[0]; w.p.y=q[1]; w.p.z=q[2]; } w.ey=w.p.y+1.6; walkFloors(true); const f=(ROOMS.sel||[])[0]; if(f){ await ROOMS.floor(f).load; if(walk!==w) return; warmRooms(f); } w.ready=true; if(walk===w) say(''); for(const k of ['L00_main','B1_main','L00_annex','B1_annex',...(ROOMS.meta.fl.B2_main?['B2_main']:[]),'L01_main','L02_main','L02_annex','L01_annex','L03_main','L04_main','L03_annex','L04_annex']){ if(LITE||walk!==w) break; await ROOMS.floor(k).load; await new Promise(r=>setTimeout(r,250)); } }).catch(e=>{ console.warn('rooms unavailable',e); if(walk===w){ w.real=false; w.ready=true; say('The rooms could not be loaded; you can still walk outside.'); setTimeout(()=>say(''),5000); } }); }
 }
 let warmed=false;
 function warmRooms(f){       // one picture from inside while the message is up, so the first step through the door does not stutter
@@ -1544,9 +1548,17 @@ function exitWalk(){
   camera.near=.5; setTimeout(resize,330); camera.updateProjectionMatrix(); EYE.in=0; applySun(); $('walkpad').hidden=true; $('walkBtn').setAttribute('aria-pressed','false');
 }
 function walkFloors(force){       // the floor one stands on first, then those seen through stair wells and voids
-  const w=walk,p=w.p, k=ROOMS.inside(p.x,p.y,p.z), LV_=ROOMS.LV; let L=[]; w.k=k;
-  if(k){ const [l,b]=k.split('_'), i=LV_.indexOf(l); L=[k]; for(const j of LITE?[1,-1]:[1,-1,2]) if(LV_[i+j]) L.push(LV_[i+j]+'_'+b); }
-  else { const l=p.y<-1.1?'B1':p.y>17?'L04':p.y>10?'L03':p.y>6?'L02':'L00', dm=Math.max(-30-p.x,p.x-28,-14-p.z,p.z-14.5), da=Math.max(15-p.x,p.x-39,22-p.z,p.z-45), R=[]; if(dm<26) R.push([dm,l+'_main']); if(da<26) R.push([da,l+'_annex']); L=R.sort((a,b)=>a[0]-b[0]).map(q=>q[1]); if(l==='B1'&&L.length) L.push(L[0].replace('B1','L00')); if(l==='L00'&&p.y<.2&&L.length&&!LITE) L.push(L[0].replace('L00','B1')); }
+  const w=walk,p=w.p, LV_=ROOMS.LV; let k=ROOMS.inside(p.x,p.y,p.z);
+  if(!k&&p.y>17&&p.y<18.45) k=p.x>-21.6&&p.x<-15.6&&p.z>-12.7&&p.z<-8.5||p.x>15.4&&p.x<21.4&&p.z>9&&p.z<13.3?'L04_main':p.x>16.7&&p.x<20.4&&p.z>26.5&&p.z<32.9?'L04_annex':null;      // last flight up to the roof
+  let L=[]; w.k=k;
+  if(k){ const [l,b]=k.split('_'), i=LV_.indexOf(l); L=[k]; const DR=(x0,z0,x1,z1)=>Math.hypot(Math.max(x0-p.x,p.x-x1,0),Math.max(z0-p.z,p.z-z1,0)), wells=Math.min(DR(-21.5,-12.6,-15.7,-8.6),DR(15.5,9.2,21.3,13.2)), b2=!!ROOMS.meta.fl.B2_main&&b==='main';
+    for(const j of LITE?[1,-1]:[1,-1,2]) if(LV_[i+j]&&(i>=0||j===1)&&!(i===0&&j===-1)) L.push(LV_[i+j]+'_'+b);
+    if(b2&&i===0&&(wells<3||DR(-3.2,-.8,33,5.2)<(p.z>5.3||p.z<-.9?6:14)||inCar(ROOMS.floors[k]))) L.splice(1,0,'B2_main');      // the car park shows through the ramp and the stair wells
+    // beside the atrium, the stepped rooms and the stairs one looks down several floors: they are drawn as well, so there is never an empty hole below
+    const D=(x0,z0,x1,z1)=>Math.hypot(Math.max(x0-p.x,p.x-x1,0),Math.max(z0-p.z,p.z-z1,0)), near=b==='main'?Math.min(D(-21.5,-2.5,-10.3,3),i>1?D(.6,-2.5,11.45,3):99)<(LITE?4:16)||Math.min(D(-21.5,-12.6,-15.7,-8.6),D(15.5,9.2,21.3,13.2))<1:D(26.8,28.5,30,32.9)<(LITE?4:12)||D(16.8,26.6,20.3,32.8)<1;
+    if(near) for(let j=i-2;j>=0;j--) L.push(LV_[j]+'_'+b); }
+  else { const l=p.y<-1.1?'B1':p.y>17?'L04':p.y>10?'L03':p.y>6?'L02':'L00', dm=Math.max(-30-p.x,p.x-28,-14-p.z,p.z-14.5), da=Math.max(15-p.x,p.x-39,22-p.z,p.z-45), R=[]; if(dm<26) R.push([dm,l+'_main']); if(da<26) R.push([da,l+'_annex']); L=R.sort((a,b)=>a[0]-b[0]).map(q=>q[1]); if(l==='B1'&&L.length) L.push(L[0].replace('B1','L00')); if(l==='B1'&&ROOMS.meta.fl.B2_main&&p.x>15&&p.x<34&&p.z>-9&&p.z<14) L.splice(1,0,'B2_main'); if(l==='L04'&&L.length){ const D=(x0,z0,x1,z1)=>Math.hypot(Math.max(x0-p.x,p.x-x1,0),Math.max(z0-p.z,p.z-z1,0)); if(Math.min(D(-21.5,-12.6,-15.7,-8.6),D(15.5,9.2,21.3,13.2),D(16.8,26.6,20.3,32.8))<2) for(const j of ['L03','L02','L01']) L.push(L[0].replace('L04',j)); }
+    if(l==='L00'&&(p.y<.2||Math.min(dm,da)<3)&&L.length&&!LITE) L.push(L[0].replace('L00','B1')); }
   const key=L.join(); if(key!==w.sel||force){ w.sel=key; ROOMS.show(L,{full:1,furn:2,fast:SHOT}); }
   CAMPUS.setHole(L.length&&ROOMS.floors[L[0]]&&ROOMS.floors[L[0]].state?1:0);
   { const g=n=>L.includes(n)&&ROOMS.floors[n]&&ROOMS.floors[n].state?1:0; CAMPUS.U.hole.g.value.set(g('L00_main'),g('L00_annex')); }
@@ -1568,7 +1580,7 @@ function liftStep(dt){
     return; }
   const on=inCar(ROOMS.floors[w.k]);
   if(!on){ box.hidden=true; liftAt=null; return; } const [l,b]=w.k.split('_'), i=ROOMS.LV.indexOf(l); if(liftAt===w.k) return; liftAt=w.k; box.hidden=false; $('liftNow').textContent=LEVS[i];
-  const h=$('liftBtns'); h.textContent=''; for(let j=5;j>=0;j--){ const e=document.createElement('button'); e.className='btn'; e.textContent=LEVS[j]; e.setAttribute('aria-label',LEVN[j]); e.setAttribute('aria-pressed',String(j===i)); e.addEventListener('click',()=>{ if(ROOMS.lift||j===i) return; h.querySelectorAll('.btn').forEach(q=>q.setAttribute('aria-pressed',String(q===e))); ROOMS.lift={k:walk.k,b,from:i,to:j,s:0,t:0}; canvas.focus({preventScroll:true}); }); h.append(e); }
+  const h=$('liftBtns'); h.textContent=''; for(let j=5;j>=(b==='main'&&ROOMS.meta.fl.B2_main?-1:0);j--){ const e=document.createElement('button'); e.className='btn'; e.textContent=LEVS[j]; e.setAttribute('aria-label',LEVN[j]); e.setAttribute('aria-pressed',String(j===i)); e.addEventListener('click',()=>{ if(ROOMS.lift||j===i) return; h.querySelectorAll('.btn').forEach(q=>q.setAttribute('aria-pressed',String(q===e))); ROOMS.lift={k:walk.k,b,from:i,to:j,s:0,t:0}; canvas.focus({preventScroll:true}); }); h.append(e); }
 }
 let nameT=0;
 function stepWalk(dt){
@@ -1669,7 +1681,7 @@ function inLoad(){
   $('inNote').hidden=false; return ROOMS.load().then(()=>{ if(IN.names) return; IN.names=1; ROOMS.LV.forEach((l,i)=>{ VIEWS['in-'+i]={n:'Inside',s:LEVN[i],p:[-30,ROOMS.LY[i]+46,56],t:[5,ROOMS.LY[i],13],fov:46};
     for(const b of ['main','annex']){ const M=ROOMS.meta.fl[l+'_'+b]; for(const c in M.rooms){ const q=M.rooms[c]; if(!q.c||q.a<4) continue; const L=label(niceRoom(q.n),q.c[0],ROOMS.LY[i]+1.6,q.c[1],{cls:'room'+(b==='annex'?' ax':''),ph:'after',maxD:220}); L.inl=i; } } }); });
 }
-function inFill(){ const e=$('inAll'); if(e.childElementCount>1||!ROOMS.meta) return; ROOMS.LV.forEach((l,i)=>{ for(const b of ['main','annex']){ const g=document.createElement('optgroup'); g.label=LEVN[i]+(b==='annex'?' · Annex':' · Main block'); const M=ROOMS.meta.fl[l+'_'+b]; Object.entries(M.rooms).filter(([c,q])=>q.a>=3&&!/SHAFT|DUCT|^LIFT/.test(q.n)).sort((x,y)=>x[1].n.localeCompare(y[1].n)).forEach(([c,q])=>{ const o=document.createElement('option'); o.value=l+'_'+b+'|'+c; o.textContent=niceRoom(q.n); g.append(o); }); e.append(g); } }); }
+function inFill(){ const e=$('inAll'); if(e.childElementCount>1||!ROOMS.meta) return; ROOMS.LV.forEach((l,i)=>{ for(const b of ['main','annex']){ const g=document.createElement('optgroup'); g.label=LEVN[i]+(b==='annex'?' · Annex':' · Main block'); const M=ROOMS.meta.fl[l+'_'+b]; Object.entries(M.rooms).filter(([c,q])=>q.a>=3&&!/SHAFT|DUCT|^LIFT/.test(q.n)).sort((x,y)=>x[1].n.localeCompare(y[1].n)).forEach(([c,q])=>{ const o=document.createElement('option'); o.value=l+'_'+b+'|'+c; o.textContent=niceRoom(q.n); g.append(o); }); e.append(g); } }); { const M=ROOMS.meta.fl.B2_main; if(M){ const g=document.createElement('optgroup'); g.label=LEVN[-1]+' · Car park'; for(const c in M.rooms) if(!/^LIFT|STAIR/.test(M.rooms[c].n)){ const o=document.createElement('option'); o.value='B2_main|'+c; o.textContent=niceRoom(M.rooms[c].n); g.append(o); } e.insertBefore(g,e.children[1]); } } }
 for(const ev of ['pointerdown','focus']) $('inAll').addEventListener(ev,()=>{ ROOMS.load().then(inFill).catch(()=>{}); });
 function inApplyVis(){
   const k=ST.inside, on=k!=null, y=on?ROOMS.LY[k]:0;
@@ -1688,7 +1700,7 @@ async function setInside(k,view=true){
 document.querySelectorAll('#inBtns .btn').forEach(b=>b.addEventListener('click',()=>setInside(+b.dataset.in)));
 $('inOut').addEventListener('click',()=>{ setInside(null); goView('aerial-sw'); });
 // step into a room and walk on from there
-const IN_ROOMS={lobby:['L00_main',/^ENTRY LOBBY/,[-23.0,1.4,-1.35]],reception:['B1_main',/^RECEPTION/],kg:['L00_main',/^KG 1 . LS 2/],commons:['L00_main',/OPEN STUDIO/],amphi:['B1_main',/AMPHI/],dining:['B1_annex',/^DINING/],play:['L01_annex',/^INDOOR PLAY/],library:['L02_annex',/^LEARNING RESOURCE/],classroom:['L02_main',/^GRADE 3- LS 1/],lego:['L02_main',/^LEGO/],mph:['L03_main',/^MPH/],art:['L03_annex',/^ART ROOM-1/],science:['L04_main',/^ENVIRONMENTAL/],makers:['L04_annex',/^MAKERS/]};
+const IN_ROOMS={lobby:['L00_main',/^ENTRY LOBBY/,[-23.0,1.4,-1.35]],reception:['B1_main',/^RECEPTION/],kg:['L00_main',/^KG 1 . LS 2/],commons:['L00_main',/OPEN STUDIO/],amphi:['B1_main',/AMPHI/],dining:['B1_annex',/^DINING/],play:['L01_annex',/^INDOOR PLAY/],library:['L02_annex',/^LEARNING RESOURCE/],classroom:['L02_main',/^GRADE 3- LS 1/],lego:['L02_main',/^LEGO/],mph:['L03_main',/^MPH/],art:['L03_annex',/^ART ROOM-1/],science:['L04_main',/^ENVIRONMENTAL/],makers:['L04_annex',/^MAKERS/],lounge:['L00_main',/WAITING|LOUNGE/],park:['B2_main',/^PARKING/]};
 async function stepInto(k,q,at){
   await ROOMS.load(); const f=ROOMS.floor(k); await f.load; if(q&&!at){ const y=ROOMS.LY[ROOMS.LV.indexOf(k.split('_')[0])], me=(X,Z)=>{ const r=ROOMS.room(k,X,Z); return !!r&&r.n===q.n; }, s=ROOMS.near(q.x,q.z,y,3.2,.5,.5,me)||ROOMS.near((q.c||[q.x])[0],(q.c||[0,q.z])[1],y,3.2,.5,.5,me); if(s) q={...q,x:s[0],z:s[2]}; }
   if(ST.phase!=='after'){ ST.phase='after'; applyVis(); } const l=ROOMS.LV.indexOf(k.split('_')[0]); enterWalk(at?{x:at[0],y:ROOMS.LY[l],z:at[1],yaw:at[2],pitch:at[3]??-.03}:{x:q.x,y:ROOMS.LY[l],z:q.z,yaw:-q.t-Math.PI/2,pitch:-.05});
@@ -1731,7 +1743,7 @@ function updateHud(){
 function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; const p=$('panel'), pw=SHOT||w<=900||h<=500||!p||(walk&&!document.body.classList.contains('menu'))?0:p.getBoundingClientRect().right; if(pw>0) camera.setViewOffset(w,h,-Math.round(pw/2),0,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
 let last=performance.now(), frames=0;
-const PERF={at:0,mirror:!LITE,acc:0,n:0,ratio:renderer.getPixelRatio(),tick(dt,now){ if(SHOT||document.hidden) return; this.acc+=dt; if(++this.n<50) return; const f=this.n/this.acc; this.n=0; this.acc=0; if(ROOMS.busy||now-this.at>4e3){ this.at=now; return; } this.at=now; if(f<29){ const lower=r=>{ this.ratio=Math.max(r,this.ratio*.85); renderer.setPixelRatio(this.ratio); resize(); }; if(this.ratio>1.25) lower(1.25); else if(this.mirror&&walk&&walk.k) this.mirror=false; else if(this.ratio>.8) lower(.75); } }};   // keeps walking smooth on slower devices
+const PERF={at:0,mirror:!LITE,grass:!LITE,acc:0,n:0,ratio:renderer.getPixelRatio(),tick(dt,now){ if(SHOT||document.hidden) return; this.acc+=dt; if(++this.n<50) return; const f=this.n/this.acc; this.n=0; this.acc=0; if(ROOMS.busy||now-this.at>4e3){ this.at=now; return; } this.at=now; if(f<29){ if(this.grass&&CAMPUS.grass&&CAMPUS.grass.visible){ this.grass=false; return; } const lower=r=>{ this.ratio=Math.max(r,this.ratio*.85); renderer.setPixelRatio(this.ratio); resize(); }; if(this.ratio>1.25) lower(1.25); else if(this.mirror&&walk&&walk.k) this.mirror=false; else if(this.ratio>.8) lower(.75); } }};   // keeps walking smooth on slower devices
 let shKey='', shAt=0; renderer.shadowMap.autoUpdate=SHOT;
 function stepOut(dt){ const who=walk&&walk.real&&walk.ready?walk.p:null; ROOMS.stepGates(dt,who); if(CARS){ CARS.on=CARS.group.visible=ST.phase==='after'&&!build&&ST.inside==null; CARS.update(dt,who); } }   // gates and cars
 function loop(now){
@@ -1741,7 +1753,7 @@ function loop(now){
   sky.position.copy(camera.position);
   stepEye(dt); stepOut(dt); if(ROOMS.out) ROOMS.out.visible=ST.phase==='after'&&!build&&ST.inside!==0;
   if(ROOMS.sel&&ROOMS.sel.length){ ROOMS.update(camera,dt,walk?walk.p:null); if(walk&&walk.k){ const fy=ROOMS.LY[ROOMS.LV.indexOf(walk.k.split('_')[0])]; ROOMS.mirror(camera,fy,PERF.mirror&&walk.p.y>fy-.3&&walk.p.y<fy+1.3); } else ROOMS.un.uReflOn.value=0; }
-  CAMPUS.stepSky(); ROOMS.life.update(camera,dt,walk?walk.p:null);
+  CAMPUS.stepSky(); if(CAMPUS.stepGrass) CAMPUS.stepGrass(camera,PERF.grass&&ST.phase==='after'&&!build); ROOMS.life.update(camera,dt,walk?walk.p:null);
   { const k=[ST.phase,ST.inside,ST.context,!!walk,walk&&walk.k,DAY.mix.toFixed(2),sun.position.x.toFixed(0),sun.position.y.toFixed(0),ROOMS.out&&ROOMS.out.visible].join(); if(SHOT||build||k!==shKey||now-shAt>1500){ shKey=k; shAt=now; renderer.shadowMap.needsUpdate=true; } }
   renderer.render(scene,camera); PERF.tick(dt,now);
   updateLabels(); if(!SHOT) updateHud();

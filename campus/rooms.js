@@ -4,8 +4,8 @@ window.KGKRooms = function (o) {
   'use strict';
   const { THREE, LITE, MAXANI, scene, renderer, U } = o, DIR = 'campus/in/', M_ = LITE ? '_m.webp' : '.webp';
   const R = { ready: false, floors: {}, meta: null, group: new THREE.Group(), progress: 0 }; scene.add(R.group); R.group.visible = false;
-  const LV = ['B1', 'L00', 'L01', 'L02', 'L03', 'L04'], LY = [-3, .6, 4.2, 7.8, 11.4, 15], KEYS = LV.flatMap((l) => [l + '_main', l + '_annex']);
-  const UN = { uCut: { value: 1e4 }, uSky: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Vector3() }, uGainIn: { value: 1 }, uM: { value: [] }, tA: { value: null }, tS: { value: null }, uRefl: { value: null }, uReflOn: { value: 0 }, uFloorY: { value: -99 }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: U.time, uMix: U.mix, uLed: { value: 3 } };
+  const LV = ['B1', 'L00', 'L01', 'L02', 'L03', 'L04'], LY = [-3, .6, 4.2, 7.8, 11.4, 15], KEYS = LV.flatMap((l) => [l + '_main', l + '_annex']); LV[-1] = 'B2'; LY[-1] = -7.65;      // the car park below B1 stands before the first entry, so no list of floors runs through it by itself
+  const UN = { uCut: { value: 1e4 }, uSky: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Vector3() }, uGainIn: { value: 1 }, uM: { value: [] }, tA: { value: null }, tS: { value: null }, tV: { value: null }, uRefl: { value: null }, uReflOn: { value: 0 }, uFloorY: { value: -99 }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: U.time, uMix: U.mix, uLed: { value: 3 } };
   R.un = UN; R.tone = (k) => {      // k: 0 day … 1 evening
     const d = 1 - k; UN.uSky.value.set(.94 * d + .012 * k, 1.0 * d + .017 * k, 1.08 * d + .040 * k).multiplyScalar(6.4); UN.uSunC.value.set(1, .91, .77).multiplyScalar(5.4 * d); UN.uLamp.value.set(1, .925, .82).multiplyScalar(6.6 + .8 * k); UN.uLed.value = 2.4 + 1.2 * k;
   };
@@ -34,7 +34,7 @@ window.KGKRooms = function (o) {
     return inflate(z, j.n).buffer;
   }
   const getJ = async (f) => { for (let t = 0; ; t++) { try { const r = await fetch(DIR + f); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.json(); } catch (e) { if (t > 1) throw e; await new Promise((s) => setTimeout(s, 600)); } } };
-  const img = (f) => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => rej(new Error('missing ' + f)); i.src = DIR + f; });
+  const img = (f) => new Promise((res, rej) => { let n = 0; const go = () => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => (n++ < 3 ? setTimeout(go, 500 * n) : rej(new Error('missing ' + f))); i.src = DIR + f; }; go(); });
   const TY = [Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Float32Array], arr = (b, r) => new TY[r[2]](b, r[0], r[1]);
   const cols = (a, k, s, T) => { const n = a.length / k, q = new T(n * s); for (let c = 0; c < k; c++) for (let i = 0, b = c * n; i < n; i++) q[i * s + c] = a[b + i]; return q; };
   function decode(b, m) {              // -> plain arrays, y up, metres
@@ -45,9 +45,11 @@ window.KGKRooms = function (o) {
 
   /* ---- surfaces ---- */
   const VERT = `attribute vec4 aN,aC,aL; attribute vec2 aU,aW; varying vec3 vP,vN,vC; varying vec4 vL; varying vec2 vU,vW; flat varying float vK;
-    void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; vN=mat3(modelMatrix)*aN.xyz; vC=aC.rgb; vL=vec4(aL.rgb,aC.a); vU=aU/512.; vW=aW; vK=aN.w; gl_Position=projectionMatrix*viewMatrix*w; }`;
+    void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; vN=mat3(modelMatrix)*aN.xyz; vC=aC.rgb; vL=vec4(aL.rgb,aC.a); vU=aU/512.; vW=aW; vK=aN.w; gl_Position=projectionMatrix*viewMatrix*w;
+      float hs=fract(dot(floor(aC.rgb*255.+.5),vec3(.1357,.2719,.4513))+aN.w*.3187), pt=aN.w==float(K_ATLAS)||aN.w==float(K_ATLASG)?7.:aN.w==float(K_SCREEN)||aN.w==float(K_LED)?3.5:0.;      // surfaces that touch: always the same one in front (int/flicker.py checks it), so nothing flickers
+      gl_Position.z-=(float(LAY)*1.5+pt+hs)*4e-7*gl_Position.w; }`;
   const FRAG = `precision highp sampler2DArray; varying vec3 vP,vN,vC; varying vec4 vL; varying vec2 vU,vW; flat varying float vK;
-    uniform float uCut,uGainIn,uReflOn,uFloorY,uLed,uMix,uTime; uniform vec3 uSky,uLamp,uSunC,LX; uniform vec4 uM[NM]; uniform sampler2DArray tA; uniform sampler2D tS,uRefl; uniform vec2 uRes;
+    uniform float uCut,uGainIn,uReflOn,uFloorY,uLed,uMix,uTime; uniform vec3 uSky,uLamp,uSunC,LX; uniform vec4 uM[NM]; uniform sampler2DArray tA; uniform sampler2D tS,tV,uRefl; uniform vec2 uRes;
     #ifdef LMAP
     uniform sampler2D lmap;
     #endif
@@ -60,13 +62,15 @@ window.KGKRooms = function (o) {
     void main(){
       if(vP.y>uCut) discard;
       int k=int(vK+.5); vec4 M=uM[k]; vec3 V=normalize(cameraPosition-vP), N=normalize(vN); bool bk=dot(N,V)<0.; if(bk) N=-N; vec3 Ng=N; float nv=clamp(dot(N,V),0.,1.), dist=length(cameraPosition-vP);
-      vec4 t=texture(tA,vec3(vU/M.x,float(k))), s=texture(tS,vU*.125); bool sg=k==K_ATLAS||k==K_ATLASG;
+      vec4 t=texture(tA,vec3(vU/M.x,float(k))), s=texture(tS,vU*.125); vec2 gx=dFdx(vU)*.125, gy=dFdy(vU)*.125; bool sg=k==K_ATLAS||k==K_ATLASG, scr=k==K_ATLASG&&min(vC.g,vC.b)<.97, ls=sg&&vC.g<.97&&vC.r>.98&&vC.b>.98, ink=ls&&k==K_ATLAS;
+      if(ls) s=textureGrad(tV,vU*.125,gx,gy);      // lesson pictures have a sheet of their own; on a whiteboard only the ink is drawn
+      if(ink&&1.-min(s.r,min(s.g,s.b))<.11) discard;
       #ifdef LMAP
         vec3 l=texture2D(lmap,vW).rgb; l=l*l*LX;
       #else
         vec3 l=vL.rgb*vL.rgb*LX;
       #endif
-      vec3 alb=pow(vC,vec3(2.2)), tl=pow(t.rgb,vec3(2.2)); if(sg&&bk){ alb=vec3(.16); sg=false; } else alb*=sg?pow(s.rgb,vec3(2.2)):tl*2.; float rough=clamp(M.y+(.5-t.a)*.5,.05,1.);
+      vec3 alb=ls||scr?vec3(1.):pow(vC,vec3(2.2)), tl=pow(t.rgb,vec3(2.2)); if(sg&&bk){ alb=vec3(.16); sg=false; } else alb*=sg?pow(s.rgb,vec3(2.2)):tl*2.; float rough=clamp(M.y+(.5-t.a)*.5,.05,1.);
       if(M.w>0.&&dist<14.){ float h=dot(t.rgb,vec3(.333))*.010*M.w; vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,N),r2=cross(N,dx); float det=dot(dx,r1); vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2); N=normalize(abs(det)*N-clamp(1.-dist/14.,0.,1.)*g); }
       vec3 E=mixL(l)*vL.a; E*=1.+(dot(N,vec3(.28,.92,.28))-dot(Ng,vec3(.28,.92,.28)))*.9;
       vec3 rd=reflect(-V,N); float F0=.04, fr=pow(1.-nv,5.), g=1.-rough;
@@ -83,7 +87,7 @@ window.KGKRooms = function (o) {
       #endif
       if(k==K_LED) c=pow(vC,vec3(2.2))*uLed;
       if(k==K_ATLAS&&vC.b<.97&&vC.r>.98&&distance(s.rgb,vec3(.608,.659,.549))<.085) discard;      // the logo sits straight on the wall, without a plate
-      if(k==K_ATLASG&&!bk) c=pow(s.rgb,vec3(2.2))*(1.5+.5*uMix);
+      if(k==K_ATLASG&&!bk) c=scr?pow(s.rgb,vec3(2.2))*(.86+.24*uMix)+sp*(.035+.5*fr):pow(s.rgb,vec3(2.2))*(1.5+.5*uMix);
       #ifdef CAP
         c=vec3(.62,.60,.57);
       #endif
@@ -97,7 +101,7 @@ window.KGKRooms = function (o) {
     }`;
   let MATS = null, KI = {};
   function mkMat(def, un = {}, extra = {}) {
-    const m = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG.replace(/K_ATLASG/g, KI.atlasg).replace(/K_ATLAS/g, KI.atlas).replace(/K_LED/g, KI.led).replace(/K_JALI/g, KI.jali).replace(/\bNM\b/g, UN.uM.value.length), uniforms: { ...UN, LX: { value: new THREE.Vector3(...R.meta.lmax) }, ...un }, defines: def, side: THREE.DoubleSide, ...extra }); return m;
+    const m = new THREE.ShaderMaterial({ vertexShader: VERT.replace(/K_ATLASG/g, KI.atlasg).replace(/K_ATLAS/g, KI.atlas).replace(/K_LED/g, KI.led).replace(/K_SCREEN/g, KI.screen).replace(/\bLAY\b/g, def.LMAP ? 0 : def.PCS ? 2 : 1), fragmentShader: FRAG.replace(/K_ATLASG/g, KI.atlasg).replace(/K_ATLAS/g, KI.atlas).replace(/K_LED/g, KI.led).replace(/K_JALI/g, KI.jali).replace(/\bNM\b/g, UN.uM.value.length), uniforms: { ...UN, LX: { value: new THREE.Vector3(...R.meta.lmax) }, ...un }, defines: def, side: THREE.DoubleSide, ...extra }); return m;
   }
   const BL = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
   function geo(a) {
@@ -125,7 +129,7 @@ window.KGKRooms = function (o) {
 
   /* ---- pieces ---- */
   const PN = {}, PF = {}, chunk = {};
-  const loadPieces = (c, near) => { const k = (near ? 'n_' : 'f_') + c; return chunk[k] || (chunk[k] = getJ('p' + k + '.json').then(async (j) => { const b = await unpack(j), T = near ? PN : PF; for (const i in j.m) T[i] = { b, m: j.m[i] }; }).catch((e) => { chunk[k] = null; throw e; })); };
+  const loadPieces = (c, near) => { if (c !== 'all' && !R.meta.where.includes(c)) return Promise.resolve(); const k = (near ? 'n_' : 'f_') + c; return chunk[k] || (chunk[k] = getJ('p' + k + '.json').then(async (j) => { const b = await unpack(j), T = near ? PN : PF; for (const i in j.m) T[i] = { b, m: j.m[i] }; }).catch((e) => { chunk[k] = null; throw e; })); };
   const piece = (i, near) => { let q = near && PN[i] || PF[i]; if (!q) return null; if (q.b) { const d = decode(q.b, q.m); q = (near && PN[i] ? PN : PF)[i] = d; } return q; };
   function mergePieces(F, L, near) {       // pieces with their light -> one mesh in world coordinates
     const D = L.map((p) => piece(p[0], near)); let nv = 0, no = 0, nt = 0; D.forEach((d) => { if (d) { nv += d.v; no += d.o * 3; nt += d.t * 3; } }); if (!nv) return null;
@@ -153,7 +157,7 @@ window.KGKRooms = function (o) {
       if (m.lab) F.lab = { ...m.lab, d: arr(b, m.lab.d) };
       const t = new THREE.Texture(lm); t.flipY = false; t.anisotropy = Math.min(4, MAXANI); t.needsUpdate = true; if (renderer.initTexture) renderer.initTexture(t); const pu = {}, df = {};
       if (F.pr && !LITE) { const [nx, nz, nh] = F.pr.n, q = new Uint8Array(nx * nz * nh * 6 * 4); for (let h = 0; h < nh; h++) for (let i = 0; i < nx * nz; i++) for (let d = 0; d < 6; d++) { const s = ((h * nz * nx + i) * 6 + d) * 3, e = ((h * 6 + d) * nz * nx + i) * 4; q[e] = F.pr.d[s]; q[e + 1] = F.pr.d[s + 1]; q[e + 2] = F.pr.d[s + 2]; q[e + 3] = 255; } const ta = new THREE.DataArrayTexture(q, nx, nz, nh * 6); ta.format = THREE.RGBAFormat; ta.magFilter = ta.minFilter = THREE.LinearFilter; ta.needsUpdate = true; Object.assign(pu, { tP: { value: ta }, pO: { value: new THREE.Vector4(F.pr.o[0], F.pr.o[1], F.pr.s, 0) }, pN: { value: new THREE.Vector3(nx, nz, 0) }, pH: { value: new THREE.Vector3(...F.pr.h) } }); df.PROBE = 1; }
-      F.mv = mkMat({ ...df, MIRR: 1 }, pu); F.ml = mkMat({ ...df, LMAP: 1, MIRR: 1 }, { ...pu, lmap: { value: t } }); F.mt = mkMat({ ...df, TRN: 1 }, pu, BL); F.mc = mkMat({ CAP: 1 }, {}, { side: THREE.DoubleSide });
+      F.mv = mkMat({ ...df, MIRR: 1 }, pu); F.mp = mkMat({ ...df, MIRR: 1, PCS: 1 }, pu); F.ml = mkMat({ ...df, LMAP: 1, MIRR: 1 }, { ...pu, lmap: { value: t } }); F.mt = mkMat({ ...df, TRN: 1 }, pu, BL); F.mc = mkMat({ CAP: 1 }, {}, { side: THREE.DoubleSide });
       const dec = (q) => { const d = decode(b, q); for (let i = 0; i < d.v; i++) { d.N[i * 4 + 3] = d.K[i] & 63; d.C[i * 4 + 3] = 255; } if (!d.L) d.L = new Uint8Array(d.v * 4).fill(120); return d; };
       const db = dec(m.b); delete db.L; pair(db, F.ml, F.mt, F.gs); const dm = dec(m.m); pair(dm, F.mv, F.mt, F.gs);
       if (m.g) { const d = dec(m.g); for (let i = 0; i < d.v; i++) probe(F, d.P[i * 3], d.P[i * 3 + 1], d.P[i * 3 + 2], d.N[i * 4] / 127, d.N[i * 4 + 1] / 127, d.N[i * 4 + 2] / 127, d.L, i * 4); pair(d, F.mv, F.mt, F.gs); }
@@ -165,7 +169,7 @@ window.KGKRooms = function (o) {
     return F;
   }
   function buildCell(F, c, lod) {
-    const a = mergePieces(F, c.L, lod > 0); if (c.m) for (const m of c.m) { F.g.remove(m); m.geometry.dispose(); } c.m = a ? pair(a, F.mv, F.mt, F.g) : []; c.lod = lod;
+    const a = mergePieces(F, c.L, lod > 0); if (c.m) for (const m of c.m) { F.g.remove(m); m.geometry.dispose(); } c.m = a ? pair(a, F.mp, F.mt, F.g) : []; c.lod = lod;
   }
 
   /* ---- doors ---- */
@@ -189,32 +193,20 @@ window.KGKRooms = function (o) {
   }
 
   /* ---- people ---- */
-  const PV = `attribute vec4 iP; attribute vec4 iR; attribute vec3 iL; uniform vec4 uv4[NS]; uniform vec4 ft[NF]; uniform vec2 aw; uniform float shd; uniform vec3 uSun; varying vec2 vU; varying vec3 vL; varying float vF, vO; uniform float uCut; uniform int offA, offR;
-    void main(){ int sh=int(iR.y)&31; vec3 d=cameraPosition-iP.xyz; vec3 dd=shd>.5?uSun:d; float az=atan(dd.x,dd.z)-iR.x; az=mod(az+3.14159265,6.2831853)-3.14159265; float s=az>0.?1.:0., a=abs(az)/.78539816; float v=floor(a+.5); int j=sh*6+(v==1.&&s>.5?5:int(v)); bool fl=s>.5&&(v==2.||v==3.);
-      vec4 u=uv4[j]; float fo=ft[j/4][j-(j/4)*4]; vec3 z=vec3((u.z-u.x)*aw.x,(u.y-u.w)*aw.y,fo)*iP.w; vec2 q=position.xy; float fx=(fl?1.:-1.)*fo*z.x; vec3 r=normalize(vec3(dd.z,0.,-dd.x)); float hd=max(length(d.xz),.01), el=clamp(atan(d.y-.9,hd)-.45,0.,.75)*(1.-shd); vec3 f=vec3(d.x/hd,0.,d.z/hd), up=vec3(0.,cos(el),0.)-f*sin(el);
-      vec3 p=iP.xyz+r*((q.x)*z.x+fx)+up*q.y*z.y; if(shd>.5){ vec3 g=iP.xyz+r*((q.x)*z.x+fx); float h=q.y*z.y; p=g-uSun*(h/uSun.y); p.y=iP.y+.014; }
-      vU=vec2(mix(u.x,u.z,fl?.5-q.x:q.x+.5),mix(u.w,u.y,q.y)); vL=iL; vF=iR.z; vO=iR.w; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); if(iP.y+.4>uCut||(shd>.5&&iR.z<.5)||(offR==1&&iR.y>31.5)||(shd<.5&&((offA>>sh)&1)==1)) gl_Position=vec4(2.,2.,2.,1.); }`;
-  const PG = `uniform sampler2D map; varying vec2 vU; varying vec3 vL; varying float vF, vO; uniform float shd,uGainIn,uGain,uMix; uniform vec3 uSky,uLamp,uSunC,sunD,skyD,skyN;
-    void main(){ vec4 t=texture2D(map,vU); if(shd>.5){ if(t.a<.05) discard; gl_FragColor=vec4(0.,0.,0.,t.a*.62*(1.-uMix)); return; }
-      float a=(t.a-.45)/max(fwidth(t.a),1e-4)+.5; if(a<.06) discard; vec3 al=pow(t.rgb,vec3(2.2))*1.12, E=vF<-.5?(uSky*vL.r+uLamp*vL.g+uSunC*vL.b)*uGainIn:mix(sunD*.52*vF+skyD*(.10+.72*vO),skyN*1.3*(.45+.55*vO),uMix)*uGain; gl_FragColor=vec4(al*E,clamp(a,0.,1.));
-      #include <tonemapping_fragment>
-      #include <encodings_fragment>
-    }`;
-  const BV = `attribute vec4 iP; attribute vec4 iR; varying vec2 vQ; uniform float uCut; uniform int offR; void main(){ vQ=position.xy*2.; float r=.34*iP.w; gl_Position=projectionMatrix*viewMatrix*vec4(iP.x+position.x*2.*r,iP.y+.012,iP.z+position.y*2.*r,1.); if(iP.y+.4>uCut||(offR==1&&iR.y>31.5)) gl_Position=vec4(2.); }`, BF = `varying vec2 vQ; void main(){ float d=length(vQ); gl_FragColor=vec4(0.,0.,0.,.42*pow(clamp(1.-d,0.,1.),1.4)); }`;
+  const BV = `attribute vec4 iP; attribute vec4 iR; varying vec2 vQ; uniform float uCut; uniform int offR; void main(){ vQ=position.xy*2.; float r=.32*iP.w; vec2 o=iP.xz-cameraPosition.xz; o*=.1/max(length(o),.1); gl_Position=projectionMatrix*viewMatrix*vec4(iP.x+o.x+position.x*2.*r,iP.y+.012,iP.z+o.y+position.y*2.*r,1.); if(iP.y+.4>uCut||(offR==1&&iR.y>63.5)) gl_Position=vec4(2.); }`, BF = `varying vec2 vQ; void main(){ float d=length(vQ); gl_FragColor=vec4(0.,0.,0.,.42*pow(clamp(1.-d,0.,1.),1.4)); }`;
   const A2C = { alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
   const BLK = [[-34.2, 0, -16.7, 30.5, 20, 17.2], [12.2, 0, 18.4, 40, 20, 46.8], [-22.6, 18, -12.7, -15.6, 21.6, -6.2]];
   const inBox = (p, s, b) => { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const q = 1 / s[i], t1 = (b[i] - p[i]) * q, t2 = (b[i + 3] - p[i]) * q; a = Math.max(a, Math.min(t1, t2)); z = Math.min(z, Math.max(t1, t2)); } return z > a; };
-  let PMAP = null; const quad = (y0) => new THREE.Float32BufferAttribute([-.5, y0, 0, .5, y0, 0, .5, y0 + 1, 0, -.5, y0 + 1, 0], 3);
+  let PMAP = null; const FK = R.folkS = window.KGKFolk({ THREE, R, U, UN, LITE }), quad = (y0) => new THREE.Float32BufferAttribute([-.5, y0, 0, .5, y0, 0, .5, y0 + 1, 0, -.5, y0 + 1, 0], 3);
   function people(k, L, F, parent) {
     if (!L || !L.length) return []; const n = L.length, P = new Float32Array(n * 4), Q = new Float32Array(n * 4), C = new Float32Array(n * 3), tmp = [0, 0, 0], S = U.sun.value.toArray();
     L.forEach((p, i) => { const [s, x, y, z, ry, sc, sn, sk] = p; let op = 1; P.set([x, y, z, sc], i * 4); let f = -1; if (!F) { f = sn != null ? sn : BLK.some((b) => inBox([x, y + 1, z], S, b)) ? 0 : 1; op = sk != null ? sk : 1; } else { let a = [0, 0, 0]; const U1 = y + .8 > F.y + 2.6 && over(k) || F; for (const d of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0]]) { probe(U1, x, y + .8, z, d[0], d[1], d[2], tmp, 0); for (let c = 0; c < 3; c++) a[c] += (tmp[c] / 255) ** 2 * R.meta.lmax[c] / 5; } const L0 = a[0] * 6.355 + a[1] * 6.16 + a[2] * 4.963, L1 = Math.hypot(L0, .23); if (L0 < .02) a = [.012, .024, 0]; else a = a.map((v) => v * L1 / L0); C.set(a, i * 3); } /* nobody stands in the dark: faces and clothes always keep some light */ Q.set([ry, s + R.life.mark(k, p), f, op], i * 4); });
-    const ns = R.meta.sheets.length * 6, uv4 = [], fo = [], ft = []; R.meta.sheets.forEach((s) => s.v.forEach((v) => { uv4.push(new THREE.Vector4(v[0], 1 - v[1], v[2], 1 - v[3])); fo.push(v[6]); })); const v0 = R.meta.sheets[0].v[0], aw = new THREE.Vector2(v0[4] / (v0[2] - v0[0]), v0[5] / (v0[3] - v0[1])); while (fo.length % 4) fo.push(0); for (let i = 0; i < fo.length; i += 4) ft.push(new THREE.Vector4(...fo.slice(i, i + 4)));
-    const sh = R.meta.sheets, stand = L.map((p, i) => i).filter((i) => !/seat|floor|sit|desk|listen/.test(sh[L[i][0]].n)); const inst = (g, nm, A, c, idx) => g.setAttribute(nm, new THREE.InstancedBufferAttribute(idx ? new Float32Array(idx.flatMap((i) => [...A.slice(i * c, i * c + c)])) : A, c));
-    const mk = (idx, y0, mat, ro) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', quad(y0)); g.setIndex([0, 1, 2, 0, 2, 3]); inst(g, 'iP', P, 4, idx); inst(g, 'iR', Q, 4, idx); inst(g, 'iL', C, 3, idx); g.instanceCount = idx ? idx.length : n; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = ro; parent.add(m); return m; };
-    const un = { map: { value: PMAP }, uv4: { value: uv4 }, ft: { value: ft }, aw: { value: aw }, offA: UN.offA, offR: UN.offR, uSun: U.sun, uGain: U.gain, uMix: U.mix, uCut: UN.uCut, uGainIn: UN.uGainIn, uSky: UN.uSky, uLamp: UN.uLamp, uSunC: UN.uSunC, sunD: { value: new THREE.Vector3(.86, .83, .76) }, skyD: { value: new THREE.Vector3(.30, .35, .42) }, skyN: { value: new THREE.Vector3(.19, .18, .22) } }, vs = PV.replace(/NS/g, ns).replace(/NF/g, ft.length), out = [];
-    out.push(mk(null, 0, new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: PG, uniforms: { ...un, shd: { value: 0 } }, side: THREE.DoubleSide, ...A2C }), 1));
+    const sh = R.meta.sheets, stand = L.map((p, i) => i).filter((i) => !/seat|floor|sit|desk|listen/.test(sh[L[i][0]].n)); const GZ = R.meta.gaze && R.meta.gaze[k], G4 = new Float32Array(n * 4); L.forEach((p, i) => { const g = GZ && GZ[i], h = Math.abs(Math.sin(p[1] * 12.9898 + p[3] * 78.233) * 43758.5453) % 1; G4.set(g ? [g[0], g[1], g[2] + h * .98, g[3]] : [0, 0, 6, 0], i * 4); }); const inst = (g, nm, A, c, idx) => g.setAttribute(nm, new THREE.InstancedBufferAttribute(idx ? new Float32Array(idx.flatMap((i) => [...A.slice(i * c, i * c + c)])) : A, c));
+    const mk = (idx, y0, mat, ro) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', quad(y0)); g.setIndex([0, 1, 2, 0, 2, 3]); inst(g, 'iP', P, 4, idx); inst(g, 'iR', Q, 4, idx); inst(g, 'iL', C, 3, idx); inst(g, 'iG', G4, 4, idx); g.instanceCount = idx ? idx.length : n; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = ro; parent.add(m); return m; };
+    const un = FK.uniforms(PMAP), out = [];
+    out.push(mk(null, 0, new THREE.ShaderMaterial({ vertexShader: FK.VS, fragmentShader: FK.FS, uniforms: un, side: THREE.DoubleSide, ...A2C }), 1));
     if (stand.length) out.push(mk(stand, -.5, new THREE.ShaderMaterial({ vertexShader: BV, fragmentShader: BF, uniforms: { uCut: UN.uCut, offR: UN.offR }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), 4));
-    if (!F && stand.length) { const m = mk(stand, 0, new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: PG, uniforms: { ...un, shd: { value: 1 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false }), 4); out.push(m); }
+    if (!F && stand.length) { const m = mk(stand, 0, new THREE.ShaderMaterial({ vertexShader: FK.SV, fragmentShader: FK.SF, uniforms: un, side: THREE.DoubleSide, transparent: true, depthWrite: false }), 4); out.push(m); }
     if (R.life.D) R.life.reg(k, L, parent, { P, Q, C }); return out;
   }
 
@@ -229,18 +221,18 @@ window.KGKRooms = function (o) {
     return mv; };
 
   /* ---- where am I ---- */
-  let MSK = null; R.inside = (x, y, z) => { if (!MSK) return null; const l = Math.floor((y + .5 + 3.35) / 3.6), i = Math.floor((x + 32) * 10), j = Math.floor((z + 17) * 10); if (l < 0 || l > 5 || i < 0 || j < 0 || i >= 720 || j >= 640) return null; return (MSK[j * 720 + i] >> l) & 1 ? LV[l] + (z > 19 && x > 14 ? '_annex' : '_main') : null; };
+  let MSK = null; R.inside = (x, y, z) => { if (!MSK) return null; const l = Math.floor((y + .5 + 3.35) / 3.6), i = Math.floor((x + 32) * 10), j = Math.floor((z + 17) * 10); if (l < 0) return y > -8.4 && x > -31.2 && x < 31.9 && z > -17 && z < 17.1 && R.meta.fl.B2_main ? 'B2_main' : null; if (l < 0 || l > 5 || i < 0 || j < 0 || i >= 720 || j >= 640) return null; return (MSK[j * 720 + i] >> l) & 1 ? LV[l] + (z > 19 && x > 14 ? '_annex' : '_main') : null; };
 R.room = (k, x, z) => { const F = R.floors[k], q = F && F.lab; if (!q) return null; for (const [a, b] of [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]]) { const i = Math.floor((x - q.o[0]) / q.s) + a, j = Math.floor((z - q.o[1]) / q.s) + b; if (i < 0 || j < 0 || i >= q.w || j >= q.h) continue; const c = q.d[j * q.w + i]; if (c) return F.S.rooms[c - 1] || null; } return null; };
 
   /* ---- loading ---- */
   R.load = () => R._l || (R._l = (async () => {
-    const [meta, nav, tex, gl, atl, ppl, msk] = await Promise.all([getJ('meta.json'), getJ('nav.json'), img('tex' + M_), img('gloss' + M_), img('atlas' + M_), img('people' + M_), img('mask.webp')]); R.meta = meta;
+    const [meta, nav, tex, gl, atl, les, ppl, msk, rlf] = await Promise.all([getJ('meta.json'), getJ('nav.json'), img('tex' + M_), img('gloss' + M_), img('atlas' + M_), img('lessons' + M_), img('people' + M_), img('mask.webp'), img('relief.webp')]); R.meta = meta;
     const px = (im) => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
     { const d = px(msk); MSK = new Uint8Array(d.length / 4); for (let i = 0; i < MSK.length; i++) MSK[i] = d[i * 4]; const t = new THREE.DataTexture(new Uint8Array(MSK), 720, 640, THREE.RedFormat); t.magFilter = t.minFilter = THREE.NearestFilter; t.unpackAlignment = 1; t.needsUpdate = true; U.hole.tex.value = t; meta.mask.doors.forEach((b, i) => { U.hole.a.value[i].set(b[0], b[1], b[2]); U.hole.b.value[i].set(b[3], b[4], b[5]); });
       const W = meta.mask.win0 || [], c = new THREE.Vector3(), v = new THREE.Vector3(); const G0 = o.ground; if (G0) G0.updateMatrixWorld(true), G0.traverse((m) => { if (!m.isMesh || !/winroom/.test(m.name)) return; const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count, g = new Float32Array(p.count); for (let i = 0; i < n; i += 3) { const T = [0, 1, 2].map((q) => ix ? ix.getX(i + q) : i + q); c.set(0, 0, 0); T.forEach((q) => c.add(v.fromBufferAttribute(p, q).applyMatrix4(m.matrixWorld))); c.divideScalar(3); const w = W.find((b) => c.x > b[0] - .04 && c.y > b[1] - .04 && c.z > b[2] - .04 && c.x < b[3] + .04 && c.y < b[4] + .04 && c.z < b[5] + .04); if (w) T.forEach((q) => { g[q] = w[6]; }); } m.geometry.setAttribute('aG', new THREE.BufferAttribute(g, 1)); }); }
     { const n = meta.mats.length, S = LITE ? 256 : 512, a = px(tex), g = px(gl), W = 2 * S, q = new Uint8Array(S * S * 4 * n); for (let m = 0; m < n; m++) { const ox = m % 2 * S, oy = (m >> 1) * S; for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const s = ((oy + y) * W + ox + x) * 4, e = ((m * S + y) * S + x) * 4; q[e] = a[s]; q[e + 1] = a[s + 1]; q[e + 2] = a[s + 2]; q[e + 3] = g[(((oy + y) >> 1) * S + ((ox + x) >> 1)) * 4]; } }
       const t = new THREE.DataArrayTexture(q, S, S, n); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(MAXANI, LITE ? 2 : 8); t.needsUpdate = true; UN.tA.value = t; UN.uM.value = meta.mats.map((m) => new THREE.Vector4(m[1], m[2], m[3], m[4])); meta.mats.forEach((m, i) => { KI[m[0]] = i; }); }
-    { const t = new THREE.Texture(atl); t.flipY = false; t.anisotropy = Math.min(MAXANI, 8); t.needsUpdate = true; UN.tS.value = t; const p = new THREE.Texture(ppl); p.anisotropy = 4; p.needsUpdate = true; PMAP = p; }
+    { const t = new THREE.Texture(atl); t.flipY = false; t.anisotropy = Math.min(MAXANI, 8); t.needsUpdate = true; UN.tS.value = t; const tv = new THREE.Texture(les); tv.flipY = false; tv.anisotropy = t.anisotropy; tv.needsUpdate = true; UN.tV.value = tv; const p = new THREE.Texture(ppl); p.anisotropy = 4; p.needsUpdate = true; PMAP = p; FK.setup(meta.sheets, meta.rig, rlf); }
     { const b = await unpack(nav); NAV.o = nav.o; NAV.s = nav.s; NAV.b = nav.b.map(([a, e, w, h, y, r]) => { const s = arr(b, r), g = new Uint16Array(w * h); for (let i = 0; i < w; i++) { let v = 0; for (let j = 0; j < h; j++) { v = (v + s[i * h + j]) & 65535; g[i * h + j] = v; } } return [a, e, w, h, y, g]; }); }
     R.tone(U.mix.value); await R.life.info().catch((e) => { console.warn('moving people unavailable', e); }); R.ready = true; return R;
   })().catch((e) => { R._l = null; throw e; }));
@@ -260,13 +252,14 @@ R.room = (k, x, z) => { const F = R.floors[k], q = F && F.lab; if (!q) return nu
   const near3 = (c) => (R.life.OF ? R.life.OF.folk : R.life.folk('OUT')).filter((p) => Math.abs(p[0] - c.x) < 3 && Math.abs(p[2] - c.z) < 3);
   let queue = [], acc = 0;
   function over(k) { const [l, b] = k.split('_'), U = R.floors[R.LV[R.LV.indexOf(l) + 1] + '_' + b]; return U && U.pr ? U : null; }      // the floor above, once its light is there
-  R.stepGates = (dt, who) => { for (const D of o.gates || []) { const e = who && Math.abs(who.y - D.y) < 2 ? Math.hypot(D.x - who.x, 2.5 * Math.max(0, Math.abs(D.z - who.z) - D.d.w / 2)) : 99; D.want = D.hold || e < D.r + (D.want ? .4 : 0) ? 1 : 0; if (D.t !== D.want) D.set(D.want > D.t ? Math.min(1, D.t + dt / D.sp) : Math.max(0, D.t - dt / D.sp / 1.2)); } };      // gates open for whoever comes near, on foot or by car
+  R.stepGates = (dt, who) => { for (const D of o.gates || []) { const e = who && Math.abs(who.y - D.y) < 2 ? (D.d.ax === 'x' ? Math.hypot(D.z - who.z, 2.5 * Math.max(0, Math.abs(D.x - who.x) - D.d.w / 2)) : Math.hypot(D.x - who.x, 2.5 * Math.max(0, Math.abs(D.z - who.z) - D.d.w / 2))) : 99; D.want = D.hold || e < D.r + (D.want ? .4 : 0) ? 1 : 0; if (D.t !== D.want) D.set(D.want > D.t ? Math.min(1, D.t + dt / D.sp) : Math.max(0, D.t - dt / D.sp / 1.2)); } };      // gates open for whoever comes near, on foot or by car
   R.update = (cam, dt, who) => {         // near pieces in full detail, doors, people; a few milliseconds per frame
     if (!R.ready || !R.sel || !R.sel.length) { R.shut = who ? (o.gates || []).filter((D) => D.t < .35) : []; R.folk = R.out && who ? near3(cam.position) : []; return; } const NR = (R.opt.nearR || (LITE ? 4.5 : 9)), c = cam.position; acc += dt; const t0 = performance.now();
     R.sel.forEach((k, r) => {
       const F = R.floors[k]; if (!F || !F.state) return; if (F.cap) F.cap.visible = !!R.opt.cap && r < (R.opt.full || 1); const main = r < (R.opt.full || 1) && Math.abs(c.y - F.y) < (R.opt.cut < 1e3 ? 60 : 5);
       if (!F.ppl && (k !== 'B1_main' || !R.sel.includes('L00_main') || over(k))) { F.ppl = people(k, R.meta.people[k] || [], F, F.g); F.folk = R.life.folk(k).slice(); }
-      for (const q of F.cells) { const d = Math.hypot(q.x - c.x, q.z - c.z, R.opt.cut < 1e3 ? c.y - F.y : 0), show = r < (R.opt.furn || 3); let w = show ? 0 : -2; if (main && d < NR + (q.lod === 1 ? 2.5 : 0)) w = F.near === 2 ? 1 : (F.near || (F.near = 1, Promise.all([loadPieces('all', true), loadPieces(k, true)]).then(() => { F.near = 2; }).catch(() => { F.near = 0; })), 0); if (w === -2) { if (q.m) q.m.forEach((m) => { m.visible = false; }); continue; } if (q.m) q.m.forEach((m) => { m.visible = true; }); if (q.lod !== w && !(q.lod === 1 && w === 0 && d < NR + 2.5)) queue.push([d + r * 8 + (q.lod < 0 ? 0 : 6), F, q, w]); }
+      if (F.S.cars) { if (!F.park && window.KGKPark && F.pr) F.park = window.KGKPark(F, R); F.park && F.park(c); }
+      for (const q of F.cells) { const d = Math.hypot(q.x - c.x, q.z - c.z, R.opt.cut < 1e3 ? c.y - F.y : 0), show = r < (R.opt.furn || 3) || (c.y - F.y > 4 && (LITE ? c.y - F.y < 7 && d < 11 : d < 24) && (F.k.endsWith('main') ? q.x > -26 && q.x < 15 && Math.abs(q.z) < 7 : q.x > 23 && q.x < 34 && q.z > 25 && q.z < 36)); let w = show ? 0 : -2; if (main && d < NR + (q.lod === 1 ? 2.5 : 0)) w = F.near === 2 ? 1 : (F.near || (F.near = 1, Promise.all([loadPieces('all', true), loadPieces(k, true)]).then(() => { F.near = 2; }).catch(() => { F.near = 0; })), 0); if (w === -2) { if (q.m) q.m.forEach((m) => { m.visible = false; }); continue; } if (q.m) q.m.forEach((m) => { m.visible = true; }); if (q.lod !== w && !(q.lod === 1 && w === 0 && d < NR + 2.5)) queue.push([d + r * 8 + (q.lod < 0 ? 0 : 6), F, q, w]); }
       for (const D of F.doors) {
         const d = Math.hypot(D.x - c.x, D.z - c.z), v = d < 26 && r < 3; D.L.forEach((l) => l.m.forEach((m) => { m.visible = v || R.opt.cut < 1e3; })); if (v && d < 7 && main && F.near === 2 && D.built === 1) { D.make(true); }
         if (who) { const e = Math.hypot(D.x - who.x, D.z - who.z), same = Math.abs(D.y - who.y) < 1.4; if (D.d.lock) D.want = 0; else if (D.k === 'lift') D.want = R.lift ? 0 : same && e < 1.75 ? 1 : 0; else D.want = same && e < (D.want ? 2.1 : 1.85) ? 1 : 0; } else D.want = R.opt.cut < 1e3 && !D.d.lock && D.k !== 'lift' ? .55 : 0;
@@ -284,7 +277,7 @@ R.room = (k, x, z) => { const F = R.floors[k], q = F && F.lab; if (!q) return nu
     if (!RT || RT.width !== w || RT.height !== h) { RT && RT.dispose(); RT = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); }
     UN.uRes.value.set(s.x, s.y); UN.uRefl.value = null; cam.updateMatrixWorld(); mc.projectionMatrix.copy(cam.projectionMatrix); const M = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, 2 * y, 0, 0, 1, 0, 0, 0, 0, 1); mc.matrixAutoUpdate = false; mc.matrixWorld.multiplyMatrices(M, cam.matrixWorld); mc.matrixWorldInverse.copy(mc.matrixWorld).invert(); mc.matrix.copy(mc.matrixWorld);
     pl.set(new THREE.Vector3(0, 1, 0), -(y + .012)); pl.applyMatrix4(mc.matrixWorldInverse); cp.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const p = mc.projectionMatrix.elements; q4.set((Math.sign(cp.x) + p[8]) / p[0], (Math.sign(cp.y) + p[9]) / p[5], -1, (1 + p[10]) / p[14]); cp.multiplyScalar(2 / cp.dot(q4)); p[2] = cp.x; p[6] = cp.y; p[10] = cp.z + 1; p[14] = cp.w; mc.projectionMatrixInverse.copy(mc.projectionMatrix).invert();
-    const vis = []; for (const ch of scene.children) if (ch !== R.group && ch.visible && !(R.opt.keep || []).includes(ch)) { vis.push(ch); ch.visible = false; } const bg = scene.background, au = scene.autoUpdate, ma = mc.matrixWorldAutoUpdate; mc.matrixWorldAutoUpdate = false; const cc = new THREE.Color(), ca = renderer.getClearAlpha(); renderer.getClearColor(cc); const d = 1 - U.mix.value; renderer.setClearColor(new THREE.Color(1.9 * d + .03, 2.1 * d + .035, 2.4 * d + .05), 1);
+    const vis = []; for (const ch of scene.children) if (ch !== R.group && ch.visible && !(R.opt.keep || []).includes(ch)) { vis.push(ch); ch.visible = false; } const bg = scene.background, ma = mc.matrixWorldAutoUpdate; mc.matrixWorldAutoUpdate = false; const cc = new THREE.Color(), ca = renderer.getClearAlpha(); renderer.getClearColor(cc); const d = 1 - U.mix.value; renderer.setClearColor(new THREE.Color(1.9 * d + .03, 2.1 * d + .035, 2.4 * d + .05), 1);
     const rt = renderer.getRenderTarget(), sh = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(RT); renderer.clear(); renderer.render(scene, mc); renderer.setRenderTarget(rt); renderer.setClearColor(cc, ca); renderer.shadowMap.autoUpdate = sh; mc.matrixWorldAutoUpdate = ma; vis.forEach((c) => { c.visible = true; }); scene.background = bg; UN.uRefl.value = RT.texture; UN.uReflOn.value = 1; UN.uFloorY.value = y;
   };
   R.floor = floor; R.LV = LV; R.LY = LY; R.KEYS = KEYS; R.kit = { UN, unpack, getJ, img, arr, probe, A2C, shade: (p) => BLK.some((b) => inBox(p, U.sun.value.toArray(), b)) }; R.life = window.KGKLife({ THREE, LITE, MAXANI, R, U, renderer, scene }); R.live = window.KGKLive ? window.KGKLive({ THREE, LITE, MAXANI, R, U, renderer }) : null; return R;
